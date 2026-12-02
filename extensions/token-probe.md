@@ -1,7 +1,7 @@
 # Extension: token-level probe for early exit
 
-> **Status: not implemented yet.** `extensions/token-probe.py` is a skeleton. The commands and
-> output format below describe how it is meant to run; the results section is a placeholder.
+> **Status: the linear probe has been run with and without `--force`.** Both runs pick tau 0.99 on dev.
+> MLP rows are still empty.
 
 ## Idea
 The strong baseline (`baselines/strong-baseline.py`) can only stop at the end of a chunk that
@@ -66,8 +66,9 @@ python extensions/token-probe.py --data <cis530 folder> --probe linear --tune \
 
 Options: `--probe linear|mlp`, `--tune`, `--alpha`, `--lr`, `--weight-decay`, `--hidden`
 (probe settings, as in the strong baseline), `--tau` (taus to sweep), `--consecutive m`
-(default 1), `--max-drop`, `--force`, `--backend mlx|vllm`, `--train` / `--dev` / `--test`
-(file names under `hidden_tokens/` and `labeled/`).
+(default 1), `--max-drop`, `--force`, `--backend mlx|vllm`, `--dtype` (vLLM only, default
+`half`), `--seed`, `--train` / `--dev` / `--test` (file names under `hidden_tokens/` and
+`labeled/`).
 
 Each run writes `<out-dir>/token_probe_<name>_tau<tau>.jsonl` (predictions for
 `eval/score.py`), `<out-dir>/summary.json` (the chosen tau, and dev and test metrics for every
@@ -96,20 +97,26 @@ brier            x.xxxx
 
 ## Results
 
-To be filled in once the extension runs. Planned tables:
+Position-level probe quality. These rows weight every saved position, so they are not comparable
+to the one-row-per-chunk numbers in `baselines/strong-baseline.md`.
 
 | Probe | GSM8K AUC / ECE / Brier | MATH-500 AUC / ECE / Brier | AIME 2024 AUC / ECE / Brier |
 |---|---|---|---|
-| token linear | | | |
+| token linear | 0.755 / 0.026 / 0.196 | 0.774 / 0.026 / 0.194 | 0.626 / 0.133 / 0.135 |
 | token mlp | | | |
 
-Early exit at the dev-picked tau (accuracy, token reduction vs. full reasoning):
+Early exit at the dev-picked tau (accuracy, token reduction vs. full reasoning). Both linear runs
+use lr 1e-4, weight decay 0, alpha 1, and 13 epochs, and dev picks tau 0.99. Without `--force`, a
+mid-chunk stop uses the latest answer already written, or counts as wrong if none has been written.
+With `--force`, the trace is cut at the stop and the model writes an answer. Forcing raises
+accuracy at low tau, but the 1-point rule still picks 0.99, so the probe almost never stops early.
+From `results/token_probe_linear/summary.json` and `results/token_probe_linear_forced/summary.json`.
 
 | Method | GSM8K | MATH-500 | AIME 2024 |
 |---|---|---|---|
 | full reasoning | 84.8%, 0% | 85.2%, 0% | 30.0%, 0% |
 | strong baseline (probe linear, chunk ends) | 84.3%, 47% | 82.6%, 37% | 30.0%, 1% |
-| token probe linear | | | |
-| token probe linear, forced | | | |
+| token probe linear, no force, tau 0.99 | 84.1%, 5% | 82.6%, 4% | 30.0%, 0% |
+| token probe linear, forced, tau 0.99 | 84.5%, 5% | 83.4%, 5% | 30.0%, 0% |
 | token probe mlp | | | |
 | token probe mlp, forced | | | |

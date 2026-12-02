@@ -71,19 +71,35 @@ def load_backend(name, budget, dtype, seed):
 
 
 def force_answers(backend, traces, budget, batch_size=256):
-    """Cut each trace at `budget` tokens, close the thinking, and decode the boxed answer greedily.
-    Returns {id: answer or None}."""
+    """Cut each trace, close the thinking, and decode the boxed answer greedily.
+
+    budget is an int (the same cut for every trace), a {id: int} map, or a list of ints
+    aligned with traces. The list may repeat an id at several cut points and returns
+    {(id, n): answer}. The other two forms return {id: answer or None}, which is what
+    the budget baseline uses.
+    """
     from generate_traces import decode, force_suffix, last_boxed
+    if isinstance(budget, list):
+        cuts = list(budget)
+        assert len(cuts) == len(traces), "a budget list has to line up with traces"
+        multi = True
+    elif isinstance(budget, dict):
+        cuts = [budget[t["id"]] for t in traces]
+        multi = False
+    else:
+        cuts = [budget] * len(traces)
+        multi = False
     answers, t0 = {}, time.time()
     for b in range(0, len(traces), batch_size):
-        batch = traces[b:b + batch_size]
+        batch = list(zip(traces[b:b + batch_size], cuts[b:b + batch_size]))
         id_lists = []
-        for t in batch:
-            cut = t["token_ids"][:budget]
+        for t, n in batch:
+            cut = t["token_ids"][:n]
             suffix = force_suffix(decode(backend.tok, cut))  # no second </think> if already there
             id_lists.append(t["prompt_token_ids"] + cut + backend.tok.encode(suffix, add_special_tokens=False))
-        for t, text in zip(batch, backend.force(id_lists)):
-            answers[t["id"]] = last_boxed("\\boxed{" + text)
+        for (t, n), text in zip(batch, backend.force(id_lists)):
+            ans = last_boxed("\\boxed{" + text)
+            answers[(t["id"], n) if multi else t["id"]] = ans
         print(f"forced {len(answers)}/{len(traces)} answers, {time.time() - t0:.0f} s", flush=True)
     return answers
 

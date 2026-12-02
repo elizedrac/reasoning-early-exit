@@ -1,7 +1,8 @@
 """
 Plot accuracy vs. token reduction on each test set, for the probes and the simple baselines.
 
-Reads results/probe_{linear,mlp}/summary.json (test accuracy and token reduction per tau) and
+Reads results/probe_{linear,mlp}/summary.json and, when present,
+results/token_probe_linear_forced/summary.json (test accuracy and token reduction per tau), plus
 results/simple/*.metrics.json (full, first, budget N). Writes one figure with a panel per test set
 to results/figures/tradeoff.png (and .pdf).
 
@@ -19,7 +20,11 @@ import matplotlib.pyplot as plt  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SETS = [("gsm8k_test", "GSM8K"), ("math500_test", "MATH-500"), ("aime2024_test", "AIME 2024")]
-PROBES = [("probe_linear", "probe (linear)", "tab:blue", "o"), ("probe_mlp", "probe (MLP)", "tab:orange", "s")]
+PROBES = [
+    ("probe_linear", "probe (linear)", "tab:blue", "o"),
+    ("probe_mlp", "probe (MLP)", "tab:orange", "s"),
+    ("token_probe_linear_forced", "token probe (forced)", "tab:purple", "P"),
+]
 
 
 def load(path):
