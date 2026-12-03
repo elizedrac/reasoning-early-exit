@@ -2,7 +2,8 @@
 Early exit using a probe on hidden states saved every 8 tokens.
 
 Trains the linear or MLP probe from baselines/strong-baseline.py on the rows written by
-scripts/extract_hidden.py --every 8. Each row is labeled with its chunk's label. For each
+scripts/extract_hidden.py --every 8. Each row is labeled by the answer already written at that
+position (see written_answer_labels), not by its chunk's future answer. For each
 trace, stop at the first saved position with score >= tau. --consecutive m means the last m
 saved positions (8 tokens apart) are all >= tau. If none are, use the full trace.
 
@@ -76,18 +77,47 @@ def load_hidden_tokens(shard_dir, layer=-1):
     return torch.cat(xs), torch.tensor(labels, dtype=torch.float32), keys, ends
 
 
+def written_answer_labels(traces, keys, ends):
+    """Label each position by whether the answer already written there is correct.
+
+    The shards store each row's chunk label, but mid-chunk that chunk's answer has not been
+    written yet, so a probe trained on it learns to fire before any answer exists. Instead:
+    - chunk end: that chunk's own answer (correct -> 1, else 0)
+    - mid-chunk: the latest answer whose chunk ended by that token, i.e. what answers_at_stops
+      returns without --force (correct -> 1, else 0)
+    - no answer written yet, or an unjudged one (correct is None): 0, since it is scored as wrong.
+    """
+    chunks_by_id = {t["id"]: sorted(t["chunks"], key=lambda c: c["k"]) for t in traces}
+    labels = []
+    for key in keys:
+        tid, k, token = key
+        chunks = chunks_by_id[tid]
+        if key in ends:
+            c = next(c for c in chunks if c["k"] == k)
+            labels.append(int(c["correct"] is True))
+            continue
+        written = None
+        for c in chunks:
+            if c.get("answer") is not None and c.get("end_token") and c["end_token"] <= token:
+                written = c
+        labels.append(int(written is not None and written["correct"] is True))
+    return labels
+
+
 def load_split(data, names, mean=None, std=None):
     """Same as strong.load_split, reading hidden_tokens/ through load_hidden_tokens.
 
+    Labels come from written_answer_labels (the labeled/ files), not the shards' chunk labels.
     Returns standardized X, y, keys, the chunk-end key set, and the train mean and std.
     """
     parts = [load_hidden_tokens(os.path.join(data, "hidden_tokens", n)) for n in names]
     X = torch.cat([p[0] for p in parts])
-    y = torch.cat([p[1] for p in parts])
     keys, ends = [], set()
     for _, _, part_keys, part_ends in parts:
         keys.extend(part_keys)
         ends |= part_ends
+    traces = sum((strong.load_labeled(os.path.join(data, "labeled", f"{n}.jsonl")) for n in names), [])
+    y = torch.tensor(written_answer_labels(traces, keys, ends), dtype=torch.float32)
     # Train mean and std, computed once and reused for dev and test. Same rule as the chunk probe.
     if mean is None:
         mean, std = X.mean(0), X.std(0) + 1e-6
@@ -126,7 +156,7 @@ def stop_positions(traces, scores, tau, consecutive=1, chunk_ends=None):
     return out
 
 
-def answers_at_stops(traces, stops, scores, tau, forced=None):
+def answers_at_stops(traces, stops, scores, tau, forced=None, labels=None):
     """Answer and tokens_used for each trace.
 
     - no stop: full reasoning (strong.simulate_early_exit's fallback)
@@ -135,7 +165,9 @@ def answers_at_stops(traces, stops, scores, tau, forced=None):
       chunk ends by that token (simple.fixed_budget without --force). None if none, scored as wrong.
 
     tokens_used is the stop token. A forced decode (at most 32 tokens) is not added, matching
-    fixed_budget. probe_scores / chunk_labels cover every saved position, in token order.
+    fixed_budget. probe_scores / chunk_labels cover every saved position, in token order;
+    chunk_labels are the training labels (labels: {(id, k, token): label}), so score.py's probe
+    metrics match what the probe was trained on.
     """
     by_id = {}
     for (tid, k, token), prob in scores.items():
@@ -148,10 +180,7 @@ def answers_at_stops(traces, stops, scores, tau, forced=None):
         chunks = {c["k"]: c for c in t["chunks"]}
         rows = by_id.get(t["id"], [])
         probe_scores = [prob for _, _, prob in rows]
-        chunk_labels = []
-        for _, k, _ in rows:
-            label = chunks[k]["correct"] if k in chunks else None
-            chunk_labels.append(None if label is None else int(label))
+        chunk_labels = [labels.get((t["id"], k, token)) if labels else None for token, k, _ in rows]
         stop = stops.get(t["id"])
         if stop is None:
             answer = t["forced_answer"] if t["truncated"] else t["final_answer"]
@@ -277,6 +306,7 @@ def main():
     # resident at once (float32 is 4 bytes x 1536 per row).
     X_tr, y_tr, _, _, mean, std = load_split(args.data, args.train)
     X_dev, y_dev, keys_dev, ends_dev, _, _ = load_split(args.data, args.dev, mean, std)
+    dev_labels = dict(zip(keys_dev, y_dev.int().tolist()))
     print(f"train {len(X_tr)} positions ({y_tr.mean():.1%} correct), dev {len(X_dev)} ({y_dev.mean():.1%})")
 
     def fit(cfg):
@@ -312,12 +342,13 @@ def main():
 
     test_pack = {}
     for name in args.test:
-        X, _, keys, ends, _, _ = load_split(args.data, [name], mean, std)
+        X, y, keys, ends, _, _ = load_split(args.data, [name], mean, std)
         scores = {(i, k, tok): float(s) for (i, k, tok), s in zip(keys, strong.predict(probe, X))}
         del X
         traces = strong.load_labeled(os.path.join(args.data, "labeled", f"{name}.jsonl"))
         stops = {tau: stop_positions(traces, scores, tau, args.consecutive, ends) for tau in args.tau}
-        test_pack[name] = {"scores": scores, "ends": ends, "traces": traces, "stops": stops}
+        test_pack[name] = {"scores": scores, "ends": ends, "traces": traces, "stops": stops,
+                           "labels": dict(zip(keys, y.int().tolist()))}
 
     forced = None
     if args.force:
@@ -345,7 +376,7 @@ def main():
 
     dev_golds = gold_answers(dev_traces)
     dev_full = strong.full_accuracy(dev_traces, dev_golds)
-    dev_rows = {tau: score(answers_at_stops(dev_traces, dev_stops[tau], dev_scores, tau, forced), dev_golds)
+    dev_rows = {tau: score(answers_at_stops(dev_traces, dev_stops[tau], dev_scores, tau, forced, dev_labels), dev_golds)
                 for tau in args.tau}
     best_tau = pick_tau(dev_rows, dev_full, args.max_drop)
     print(f"dev full accuracy {dev_full:.4f}; picked tau = {best_tau}")
@@ -357,14 +388,9 @@ def main():
                "dev": {str(tau): m for tau, m in dev_rows.items()}, "test": {}}
     for name, pack in test_pack.items():
         traces, golds = pack["traces"], gold_answers(pack["traces"])
-        labels_by_chunk = {(t["id"], c["k"]): c["correct"] for t in traces for c in t["chunks"]}
-        probs, labels = [], []
-        for (tid, k, _), prob in pack["scores"].items():
-            lab = labels_by_chunk.get((tid, k))
-            if lab is None:
-                continue
-            probs.append(prob)
-            labels.append(int(lab))
+        # Probe metrics against the same written-answer labels the probe was trained on.
+        probs = list(pack["scores"].values())
+        labels = [pack["labels"][key] for key in pack["scores"]]
         rows = {"full_accuracy": strong.full_accuracy(traces, golds)}
         if probs and len(set(labels)) == 2:
             rows["probe"] = probe_metrics(probs, labels)
@@ -373,7 +399,7 @@ def main():
         else:
             print(f"\n{name}: full accuracy {rows['full_accuracy']:.4f}")
         for tau in args.tau:
-            preds = answers_at_stops(traces, pack["stops"][tau], pack["scores"], tau, forced)
+            preds = answers_at_stops(traces, pack["stops"][tau], pack["scores"], tau, forced, pack["labels"])
             m = score(preds, golds)
             rows[str(tau)] = {k: m[k] for k in ("accuracy", "avg_tokens", "token_reduction")}
             out_path = os.path.join(args.out_dir, f"token_probe_{name}_tau{tau}.jsonl")

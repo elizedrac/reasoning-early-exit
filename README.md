@@ -13,6 +13,9 @@ correct or incorrect. The hidden state at each chunk's last token is saved. A pr
 (hidden state, label) pairs predicts whether the model's current answer is correct. At test time we
 stop at the first chunk where the probe is confident enough.
 
+**Extension 1 (token-level probe):** the same probe on hidden states saved every 8 tokens, so
+reasoning can stop mid-chunk instead of only at chunk ends (`extensions/token-probe.md`).
+
 ## Repo layout
 
 ```
@@ -22,8 +25,9 @@ scripts/       make_splits.py, sample_inputs.py, generate_traces.py, label_chunk
                extract_hidden.py, make_handcheck.py, run_all.sh
 eval/          score.py, scoring.md
 baselines/     simple-baseline.py/.md (stopping rules), strong-baseline.py/.md (probe)
+extensions/    token-probe.py/.md (Extension 1: probe every 8 tokens, stops mid-chunk)
 pilot/         pilot traces, script, Colab notebook, labeling hand-check (see pilot/README.md)
-results/       outputs of baselines and scoring
+results/       outputs of baselines, extensions and scoring; plot_tradeoff.py and figures/
 ```
 
 ## Pipeline
@@ -35,11 +39,14 @@ Run from the repo root, in this order:
 3. `scripts/generate_traces.py`: generate traces (`--backend vllm` on NVIDIA, `mlx` on Apple silicon)
 4. `scripts/label_chunks.py`: split at reflection markers, extract answers with Qwen2.5-7B-Instruct, judge with math-verify
 5. `scripts/relabel.py`: re-ground, re-merge and re-judge labeled files in place, without the LLM. Fixes files labeled before answer grounding existed; harmless on newer ones.
-6. `scripts/extract_hidden.py`: save chunk-end hidden states (`--device cuda|mps|cpu`)
+6. `scripts/extract_hidden.py`: save chunk-end hidden states (`--device cuda|mps|cpu`).
+   With `--every 8`, save one every 8 tokens instead, for Extension 1 (to `hidden_tokens/`)
 7. `baselines/simple-baseline.py`, `baselines/strong-baseline.py`: stopping rules and probe
-8. `eval/score.py`: accuracy, tokens, token reduction, probe metrics
+8. `extensions/token-probe.py`: Extension 1, the token-level probe
+9. `eval/score.py`: accuracy, tokens, token reduction, probe metrics
 
-Steps 7 and 8 are under [Baselines and scoring](#baselines-and-scoring).
+Steps 7 to 9 are under [Baselines and scoring](#baselines-and-scoring) and
+[Extension 1](#extension-1-token-level-probe).
 
 `scripts/run_all.sh` runs steps 3 to 6 for every file in `data/trace_inputs/` (train, then dev,
 then test). All steps are resumable: rerun the same command after a disconnect and finished
@@ -123,10 +130,42 @@ python eval/score.py --pred results/simple/first_gsm8k_test.jsonl --gold "$D/lab
     --out results/simple/first_gsm8k_test.metrics.json
 ```
 
+**Plot** accuracy vs. token reduction for the probes and simple baselines
+(`results/figures/tradeoff.png` and `.pdf`):
+
+```bash
+python results/plot_tradeoff.py
+```
+
 Per-question predictions (`results/**/*.jsonl`) are not in git; rerun the commands above or get
 `results.zip` from the shared Milestone 2 folder. Summaries and `*.metrics.json` are tracked.
 
+## Extension 1: token-level probe
+
+Trains the strong baseline's probe on hidden states saved every 8 tokens and stops at the first
+position whose score is at least tau, so it can stop mid-chunk. Each position is labeled by
+whether the answer already written at that point is correct. A mid-chunk stop uses the latest
+written answer, or with `--force` cuts the trace there and makes the model answer (MLX or vLLM).
+Details and results: `extensions/token-probe.md`.
+
+Extract the hidden states (once per file; all 7 are already in `cis530/hidden_tokens/`, about
+4.6 GB and 8 hours on an M4):
+
+```bash
+python scripts/extract_hidden.py --every 8 --device mps --traces "$D/labeled/gsm8k_train.jsonl" \
+    --out-dir "$D/hidden_tokens/gsm8k_train"
+```
+
+Train, pick tau on dev and evaluate (about 15 minutes; `--force` adds 1 to 3 hours on a Mac):
+
+```bash
+python extensions/token-probe.py --data "$D" --probe linear --lr 1e-4 --weight-decay 0 --alpha 1 \
+    --out-dir results/token_probe_linear_relabel
+python extensions/token-probe.py --data "$D" --probe linear --lr 1e-4 --weight-decay 0 --alpha 1 \
+    --tau 0.9 0.95 0.975 0.99 --force --backend mlx --out-dir results/token_probe_linear_relabel_forced
+```
+
 ## Large files
 
-Traces (`traces/`, `labeled/`) and hidden states (`hidden/`, `*.pt`) live in our **shared Google Drive**, not
+Traces (`traces/`, `labeled/`) and hidden states (`hidden/`, `hidden_tokens/`, `*.pt`) live in our **shared Google Drive**, not
 in git. They are listed in `.gitignore`. On Colab, mount Drive and point `--out` / `--out-dir` there.
