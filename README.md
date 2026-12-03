@@ -156,13 +156,14 @@ python scripts/extract_hidden.py --every 8 --device mps --traces "$D/labeled/gsm
     --out-dir "$D/hidden_tokens/gsm8k_train"
 ```
 
-Train, pick tau on dev and evaluate (about 15 minutes; `--force` adds 1 to 3 hours on a Mac):
+Tune, pick tau on dev and evaluate (linear about 3 minutes, MLP about 36; `--force` adds 1 to 2
+hours on a Mac). The forced run reuses the config `--tune` picked; see
+[extensions/token-probe.md](extensions/token-probe.md) for the MLP commands and results.
 
 ```bash
-python extensions/token-probe.py --data "$D" --probe linear --lr 1e-4 --weight-decay 0 --alpha 1 \
-    --out-dir results/token_probe_linear_relabel
-python extensions/token-probe.py --data "$D" --probe linear --lr 1e-4 --weight-decay 0 --alpha 1 \
-    --tau 0.9 0.95 0.975 0.99 --force --backend mlx --out-dir results/token_probe_linear_relabel_forced
+python extensions/token-probe.py --data "$D" --probe linear --tune --out-dir results/token_probe_linear_tuned
+python extensions/token-probe.py --data "$D" --probe linear --lr 1e-4 --weight-decay 1e-4 --alpha 0.5 \
+    --tau 0.9 0.95 0.975 0.99 --force --backend mlx --out-dir results/token_probe_linear_tuned_forced
 ```
 
 ## Large files

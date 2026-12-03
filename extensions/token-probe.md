@@ -1,7 +1,7 @@
 # Extension: token-level probe for early exit
 
-> **Status: the linear probe has been run with and without `--force`, with fixed labels** (see
-> Labels). Both runs pick tau 0.975 on dev. MLP rows are still empty.
+> **Status: tuned linear and MLP probes have been run with and without `--force`, with fixed
+> labels** (see Labels). Dev picks tau 0.95 for the linear probe and 0.99 for the MLP.
 
 ## Idea
 The strong baseline (`baselines/strong-baseline.py`) can only stop at the end of a chunk that
@@ -66,25 +66,31 @@ within `--max-drop` (default 0.01) of full reasoning.
 
 ## How to run
 
-No model needed (mid-chunk stops use the latest stated answer):
+No model needed (mid-chunk stops use the latest stated answer); `--tune` grid-searches the probe
+on dev (27 linear configs, 81 MLP configs) and picks by dev Brier:
 
 ```bash
-python extensions/token-probe.py --data <cis530 folder> --probe linear --lr 1e-4 --weight-decay 0 \
-    --alpha 1 --out-dir results/token_probe_linear_relabel
+python extensions/token-probe.py --data <cis530 folder> --probe linear --tune \
+    --out-dir results/token_probe_linear_tuned
+python extensions/token-probe.py --data <cis530 folder> --probe mlp --tune \
+    --out-dir results/token_probe_mlp_tuned
 ```
 
-With forced answers (Mac, MLX):
+With forced answers (Mac, MLX), using the configs `--tune` picked:
 
 ```bash
-python extensions/token-probe.py --data <cis530 folder> --probe linear --lr 1e-4 --weight-decay 0 \
-    --alpha 1 --tau 0.9 0.95 0.975 0.99 --force --backend mlx \
-    --out-dir results/token_probe_linear_relabel_forced
+python extensions/token-probe.py --data <cis530 folder> --probe linear --lr 1e-4 --weight-decay 1e-4 \
+    --alpha 0.5 --tau 0.9 0.95 0.975 0.99 --force --backend mlx \
+    --out-dir results/token_probe_linear_tuned_forced
+python extensions/token-probe.py --data <cis530 folder> --probe mlp --lr 1e-4 --weight-decay 1e-4 \
+    --alpha 1 --hidden 128 --tau 0.9 0.95 0.975 0.99 --force --backend mlx \
+    --out-dir results/token_probe_mlp_tuned_forced
 ```
 
-Without `--force` a run takes about 15 minutes on a laptop. With `--force` on an M4 it forced
-3,832 mid-chunk answers in about 100 minutes; we sweep only tau >= 0.9 because lower tau never
-comes within 1 point of full accuracy on dev. Add `--tune` to grid-search the probe on dev
-(27 configs). The settings above are the ones `--tune` picked for the first version.
+On an M4: linear `--tune` about 3 minutes, MLP `--tune` about 36 minutes. With `--force`, the
+linear run forced 2,945 mid-chunk answers in about 70 minutes and the MLP run 3,987 in about 85
+minutes. We sweep only tau >= 0.9 with `--force` because lower tau never comes within 1 point of
+full accuracy on dev.
 
 Options: `--probe linear|mlp`, `--tune`, `--alpha`, `--lr`, `--weight-decay`, `--hidden`
 (probe settings, as in the strong baseline), `--tau` (taus to sweep), `--consecutive m`
@@ -100,9 +106,9 @@ reruns).
 Score one predictions file (probe AUC / ECE / Brier are over positions):
 
 ```bash
-python eval/score.py --pred results/token_probe_linear_relabel_forced/token_probe_gsm8k_test_tau0.975.jsonl \
+python eval/score.py --pred results/token_probe_linear_tuned_forced/token_probe_gsm8k_test_tau0.95.jsonl \
     --gold <cis530 folder>/labeled/gsm8k_test.jsonl \
-    --out results/token_probe_linear_relabel_forced/token_probe_gsm8k_test_tau0.975.metrics.json
+    --out results/token_probe_linear_tuned_forced/token_probe_gsm8k_test_tau0.95.metrics.json
 ```
 
 Example output format (the numbers are placeholders, not results):
@@ -125,30 +131,39 @@ position, so they are not comparable to the one-row-per-chunk numbers in
 
 | Probe | GSM8K AUC / ECE / Brier | MATH-500 AUC / ECE / Brier | AIME 2024 AUC / ECE / Brier |
 |---|---|---|---|
-| token linear | 0.790 / 0.117 / 0.198 | 0.751 / 0.091 / 0.199 | 0.647 / 0.216 / 0.129 |
-| token mlp | | | |
+| token linear, untuned | 0.790 / 0.117 / 0.198 | 0.751 / 0.091 / 0.199 | 0.647 / 0.216 / 0.129 |
+| token linear, tuned | 0.794 / 0.033 / 0.183 | 0.749 / 0.027 / 0.188 | 0.639 / 0.142 / 0.093 |
+| token mlp, tuned | 0.821 / 0.120 / 0.187 | 0.775 / 0.079 / 0.189 | 0.635 / 0.209 / 0.126 |
 
-Early exit at the dev-picked tau = 0.975 (accuracy, token reduction vs. full reasoning). Both
-linear runs use lr 1e-4, weight decay 0, alpha 1 (15 epochs). Without `--force`, a mid-chunk stop
-uses the latest answer already written. With `--force`, the trace is cut at the stop and the
-model writes an answer. From `results/token_probe_linear_relabel/summary.json` and
-`results/token_probe_linear_relabel_forced/summary.json`.
+Early exit at the dev-picked tau (accuracy, token reduction vs. full reasoning). Without
+`--force`, a mid-chunk stop uses the latest answer already written. With `--force`, the trace is
+cut at the stop and the model writes an answer. Configs:
+
+- linear, untuned: lr 1e-4, weight decay 0, alpha 1 (the first version's tune), tau 0.975;
+- linear, tuned: lr 1e-4, weight decay 1e-4, alpha 0.5, tau 0.95;
+- mlp, tuned: lr 1e-4, weight decay 1e-4, alpha 1, hidden 128, tau 0.99.
+
+From `results/token_probe_{linear_relabel,linear_tuned,mlp_tuned}{,_forced}/summary.json`
+(`linear_relabel` is the untuned linear run).
 
 | Method | GSM8K | MATH-500 | AIME 2024 |
 |---|---|---|---|
 | full reasoning | 84.8%, 0% | 85.2%, 0% | 30.0%, 0% |
 | strong baseline (probe linear, chunk ends, tau 0.85) | 84.3%, 47% | 82.6%, 37% | 30.0%, 1% |
-| token probe linear, no force | 83.9%, 32% | 82.2%, 17% | 30.0%, 0.5% |
-| token probe linear, forced | 85.2%, 31% | 82.6%, 18% | 30.0%, 0.3% |
-| token probe mlp | | | |
-| token probe mlp, forced | | | |
+| token linear, untuned, no force | 83.9%, 32% | 82.2%, 17% | 30.0%, 0.5% |
+| token linear, untuned, forced | 85.2%, 31% | 82.6%, 18% | 30.0%, 0.3% |
+| token linear, tuned, no force | 83.0%, 38% | 80.4%, 22% | 30.0%, 0.6% |
+| token linear, tuned, forced | 85.2%, 38% | 82.2%, 22% | 30.0%, 0.6% |
+| token mlp, tuned, no force | 83.9%, 23% | 83.6%, 13% | 30.0%, 0% |
+| token mlp, tuned, forced | 85.4%, 23% | 83.6%, 12% | 30.0%, 0% |
 
-The token probe saves fewer tokens than the chunk-level strong baseline at similar accuracy.
-Forcing raises accuracy by 0.4 to 1.3 points at the picked tau, and by up to 10 points at tau 0.9
-(GSM8K 72.7% to 80.5%, MATH-500 65.2% to 75.0%), since a forced answer can use reasoning written
-after the last stated answer. Looking across tau on test (not a tuned result), the forced probe
-at tau 0.95 gets 84.5% with 52% fewer tokens on GSM8K, but dev rejects 0.95 (2.8 points below
-full reasoning on dev).
+Tuning the linear probe mostly improves calibration (GSM8K ECE 0.117 to 0.033), which lets dev pick
+a lower tau: forced, it keeps 85.2% on GSM8K and saves 38% of tokens instead of 31%. The MLP ranks
+better (AUC 0.821 vs. 0.794) but is worse calibrated, so dev picks tau 0.99 and it saves fewer
+tokens. All token probes still save fewer tokens than the chunk-level strong baseline on GSM8K and
+MATH-500. Forcing raises accuracy by up to 2.2 points at the picked tau, and by up to 10 points at
+tau 0.9, since a forced answer can use reasoning written after the last stated answer. Nothing
+helps on AIME 2024: the probe almost never fires.
 
-Before the label fix (same settings, tau 0.99 picked on dev): no force 84.1%, 5% / 82.6%, 4%;
-forced 84.5%, 5% / 83.4%, 5% (GSM8K / MATH-500), in `results/token_probe_linear{,_forced}/`.
+Before the label fix (lr 1e-4, weight decay 0, alpha 1, tau 0.99 picked on dev): no force 84.1%, 5% /
+82.6%, 4%; forced 84.5%, 5% / 83.4%, 5% (GSM8K / MATH-500), in `results/token_probe_linear{,_forced}/`.
