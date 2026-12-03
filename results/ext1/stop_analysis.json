@@ -1,0 +1,106 @@
+{
+  "gsm8k_test": {
+    "positions_per_trace": {
+      "anywhere_median": 150,
+      "chunk_ends_median": 5
+    },
+    "by_tau": {
+      "0.7": {
+        "none": {
+          "share": 0.001516300227445034,
+          "accuracy": 0.5,
+          "token_reduction": 0.0
+        },
+        "chunk end": {
+          "share": 0.3775587566338135,
+          "accuracy": 0.9056224899598394,
+          "token_reduction": 0.7125610069355253
+        },
+        "mid-chunk, answered": {
+          "share": 0.3100833965125095,
+          "accuracy": 0.6528117359413202,
+          "token_reduction": 0.794306689100228
+        },
+        "mid-chunk, no answer": {
+          "share": 0.310841546626232,
+          "accuracy": 0.0,
+          "token_reduction": 0.869312258558199
+        }
+      },
+      "0.95": {
+        "none": {
+          "share": 0.20773313115996966,
+          "accuracy": 0.6459854014598541,
+          "token_reduction": 0.0
+        },
+        "chunk end": {
+          "share": 0.3169067475360121,
+          "accuracy": 0.8971291866028708,
+          "token_reduction": 0.6473818054998777
+        },
+        "mid-chunk, answered": {
+          "share": 0.45943896891584535,
+          "accuracy": 0.8976897689768977,
+          "token_reduction": 0.584346579328376
+        },
+        "mid-chunk, no answer": {
+          "share": 0.01592115238817286,
+          "accuracy": 0.0,
+          "token_reduction": 0.51602694149152
+        }
+      }
+    }
+  },
+  "math500_test": {
+    "positions_per_trace": {
+      "anywhere_median": 287,
+      "chunk_ends_median": 6
+    },
+    "by_tau": {
+      "0.7": {
+        "none": {
+          "share": 0.02,
+          "accuracy": 0.1,
+          "token_reduction": 0.0
+        },
+        "chunk end": {
+          "share": 0.192,
+          "accuracy": 0.9270833333333334,
+          "token_reduction": 0.74237840911816
+        },
+        "mid-chunk, answered": {
+          "share": 0.306,
+          "accuracy": 0.7516339869281046,
+          "token_reduction": 0.7360412511430194
+        },
+        "mid-chunk, no answer": {
+          "share": 0.482,
+          "accuracy": 0.0,
+          "token_reduction": 0.8497630646985057
+        }
+      },
+      "0.95": {
+        "none": {
+          "share": 0.294,
+          "accuracy": 0.5986394557823129,
+          "token_reduction": 0.0
+        },
+        "chunk end": {
+          "share": 0.274,
+          "accuracy": 0.948905109489051,
+          "token_reduction": 0.5791841721045261
+        },
+        "mid-chunk, answered": {
+          "share": 0.398,
+          "accuracy": 0.9246231155778895,
+          "token_reduction": 0.5010452133192871
+        },
+        "mid-chunk, no answer": {
+          "share": 0.034,
+          "accuracy": 0.0,
+          "token_reduction": 0.5065260519995823
+        }
+      }
+    }
+  }
+}

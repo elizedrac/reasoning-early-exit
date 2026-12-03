@@ -2,7 +2,8 @@
 Plot accuracy vs. token reduction on each test set, for the probes and the simple baselines.
 
 Reads results/probe_{linear,mlp}/summary.json and, when present,
-results/token_probe_{linear,mlp}_tuned_forced/summary.json (test accuracy and token reduction per tau), plus
+results/token_probe_{linear,mlp}_tuned_forced/summary.json and results/ext1/token_chunkend/summary.json
+(scripts/run_ext1_diagnostics.sh) (test accuracy and token reduction per tau), plus
 results/simple/*.metrics.json (full, first, budget N). Writes one figure with a panel per test set
 to results/figures/tradeoff.png (and .pdf).
 
@@ -26,6 +27,7 @@ PROBES = [
     ("probe_mlp", "probe (MLP)", "tab:orange", "s"),
     ("token_probe_linear_tuned_forced", "token probe, linear (forced)", "tab:purple", "P"),
     ("token_probe_mlp_tuned_forced", "token probe, MLP (forced)", "tab:brown", "X"),
+    ("ext1/token_chunkend", "token probe, chunk-end stops", "tab:cyan", "v"),
 ]
 
 
@@ -107,6 +109,7 @@ def main_slide():
         ("probe_linear", "chunk probe", "#d4f57a", "o"),
         ("token_probe_linear_tuned_forced", "token probe, linear (forced)", "#b58cff", "P"),
         ("token_probe_mlp_tuned_forced", "token probe, MLP (forced)", "#ff9f5a", "X"),
+        ("ext1/token_chunkend", "token probe, chunk-end stops", "#5ad1ff", "v"),
     ]
     plt.style.use("dark_background")
     plt.rcParams.update({"font.size": 15, "axes.facecolor": "black", "figure.facecolor": "black"})

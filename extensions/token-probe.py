@@ -11,7 +11,11 @@ The answer is the chunk's extracted answer when the stop is a chunk end. A mid-c
 no extracted answer: --force decodes one there (MLX or vLLM); without it, the answer is the
 latest one whose chunk already ended, or None. tau is picked on dev as the value with the
 largest token reduction whose accuracy is within --max-drop of full reasoning. Writes one
-predictions file per tau for eval/score.py, plus summary.json.
+predictions file per tau for eval/score.py, plus summary.json and probe.pt.
+
+Diagnostics: --train-on chunk-ends trains on chunk-end rows only (the strong baseline's data);
+--stop-at chunk-ends stops only at chunk ends, with the strong baseline's simulate_early_exit;
+--load-probe reuses a probe.pt so several stopping rules share one trained probe.
 
     python extensions/token-probe.py --data <cis530 folder> --probe linear --out-dir results/token_probe
     python extensions/token-probe.py --data <cis530 folder> --probe linear --force --backend mlx \
@@ -104,24 +108,38 @@ def written_answer_labels(traces, keys, ends):
     return labels
 
 
-def load_split(data, names, mean=None, std=None):
+def load_split(data, names, mean=None, std=None, only_ends=False):
     """Same as strong.load_split, reading hidden_tokens/ through load_hidden_tokens.
 
     Labels come from written_answer_labels (the labeled/ files), not the shards' chunk labels.
-    Returns standardized X, y, keys, the chunk-end key set, and the train mean and std.
+    only_ends keeps only chunk-end rows (--train-on chunk-ends). Returns standardized X, y, keys,
+    the chunk-end key set, and the train mean and std. Standardizes in place and frees each
+    split's tensor once concatenated, so peak memory is about twice the train set, not three times.
     """
-    parts = [load_hidden_tokens(os.path.join(data, "hidden_tokens", n)) for n in names]
-    X = torch.cat([p[0] for p in parts])
-    keys, ends = [], set()
-    for _, _, part_keys, part_ends in parts:
+    Xs, keys, ends = [], [], set()
+    for n in names:
+        X, _, part_keys, part_ends = load_hidden_tokens(os.path.join(data, "hidden_tokens", n))
+        if only_ends:
+            idx = [i for i, key in enumerate(part_keys) if key in part_ends]
+            X, part_keys = X[idx], [part_keys[i] for i in idx]
+        Xs.append(X)
         keys.extend(part_keys)
         ends |= part_ends
+        del X
+    X = torch.cat(Xs) if len(Xs) > 1 else Xs[0]
+    del Xs
     traces = sum((strong.load_labeled(os.path.join(data, "labeled", f"{n}.jsonl")) for n in names), [])
     y = torch.tensor(written_answer_labels(traces, keys, ends), dtype=torch.float32)
     # Train mean and std, computed once and reused for dev and test. Same rule as the chunk probe.
     if mean is None:
         mean, std = X.mean(0), X.std(0) + 1e-6
-    return (X - mean) / std, y, keys, ends, mean, std
+    X.sub_(mean).div_(std)
+    return X, y, keys, ends, mean, std
+
+
+def chunk_end_scores(scores, ends):
+    """{(id, k): score} at chunk ends only, the input strong.simulate_early_exit expects."""
+    return {(i, k): s for (i, k, tok), s in scores.items() if (i, k, tok) in ends}
 
 
 def stop_positions(traces, scores, tau, consecutive=1, chunk_ends=None):
@@ -290,6 +308,11 @@ def main():
     p.add_argument("--tune", action="store_true", help="grid-search the probe on dev (strong.GRID)")
     p.add_argument("--tau", type=float, nargs="+", default=strong.TAUS)
     p.add_argument("--consecutive", type=int, default=1, help="stop only after m positions in a row >= tau")
+    p.add_argument("--train-on", choices=["all", "chunk-ends"], default="all",
+                   help="train on every saved position, or only chunk ends (the strong baseline's rows)")
+    p.add_argument("--stop-at", choices=["anywhere", "chunk-ends"], default="anywhere",
+                   help="stop at any saved position, or only at chunk ends (strong.simulate_early_exit)")
+    p.add_argument("--load-probe", help="reuse a probe.pt from an earlier run instead of training")
     p.add_argument("--max-drop", type=float, default=0.01, help="max dev accuracy drop when picking tau")
     p.add_argument("--force", action="store_true", help="force answers at mid-chunk stops (needs the model)")
     p.add_argument("--backend", choices=["vllm", "mlx"], default="mlx", help="for --force")
@@ -300,23 +323,47 @@ def main():
     args = p.parse_args()
     if args.consecutive < 1:
         p.error("--consecutive must be >= 1")
+    if args.stop_at == "chunk-ends" and (args.force or args.consecutive != 1):
+        p.error("--stop-at chunk-ends has no mid-chunk stops: drop --force and --consecutive")
+    if args.load_probe and args.tune:
+        p.error("--load-probe reuses a trained probe; drop --tune")
 
-    # Train on train positions, standardize dev and test with the train mean and std.
-    # Test is loaded one split at a time after training so the full hidden_tokens set is not
-    # resident at once (float32 is 4 bytes x 1536 per row).
-    X_tr, y_tr, _, _, mean, std = load_split(args.data, args.train)
-    X_dev, y_dev, keys_dev, ends_dev, _, _ = load_split(args.data, args.dev, mean, std)
-    dev_labels = dict(zip(keys_dev, y_dev.int().tolist()))
-    print(f"train {len(X_tr)} positions ({y_tr.mean():.1%} correct), dev {len(X_dev)} ({y_dev.mean():.1%})")
-
-    def fit(cfg):
-        probe = strong.linear_probe(X_tr.shape[1]) if args.probe == "linear" else strong.mlp_probe(X_tr.shape[1], cfg["hidden"])
-        probe, history = strong.train_probe(probe, X_tr, y_tr, X_dev, y_dev, alpha=cfg["alpha"], lr=cfg["lr"],
-                                            weight_decay=cfg["weight_decay"])
-        return probe, history, probe_metrics(strong.predict(probe, X_dev), y_dev.numpy())
+    def make_probe(kind, dim, hidden):
+        return strong.linear_probe(dim) if kind == "linear" else strong.mlp_probe(dim, hidden)
 
     cfg = {"lr": args.lr, "weight_decay": args.weight_decay, "alpha": args.alpha, "hidden": args.hidden}
     grid_results = []
+    if args.load_probe:
+        # Same probe for several stopping rules (--consecutive, --stop-at) without retraining.
+        saved = torch.load(args.load_probe, weights_only=False)
+        args.probe, args.train_on, cfg = saved["probe"], saved["train_on"], saved["config"]
+        mean, std, history = saved["mean"], saved["std"], saved["history"]
+        probe = make_probe(args.probe, len(mean), cfg["hidden"])
+        probe.load_state_dict(saved["state_dict"])
+        X_dev, y_dev, keys_dev, ends_dev, _, _ = load_split(args.data, args.dev, mean, std)
+        print(f"loaded {args.probe} probe from {args.load_probe} (trained on {args.train_on}, config {cfg})")
+    else:
+        # Train on train positions, standardize dev and test with the train mean and std.
+        # Test is loaded one split at a time after training so the full hidden_tokens set is not
+        # resident at once (float32 is 4 bytes x 1536 per row).
+        X_tr, y_tr, _, _, mean, std = load_split(args.data, args.train, only_ends=args.train_on == "chunk-ends")
+        X_dev, y_dev, keys_dev, ends_dev, _, _ = load_split(args.data, args.dev, mean, std)
+        # Early stopping and --tune use the same kind of rows as training; tau is picked on all of dev.
+        if args.train_on == "chunk-ends":
+            idx = [i for i, key in enumerate(keys_dev) if key in ends_dev]
+            X_fit, y_fit = X_dev[idx], y_dev[idx]
+        else:
+            X_fit, y_fit = X_dev, y_dev
+        print(f"train {len(X_tr)} {args.train_on} rows ({y_tr.mean():.1%} correct), "
+              f"dev {len(X_fit)} ({y_fit.mean():.1%})")
+    dev_labels = dict(zip(keys_dev, y_dev.int().tolist()))
+
+    def fit(cfg):
+        probe = make_probe(args.probe, X_tr.shape[1], cfg["hidden"])
+        probe, history = strong.train_probe(probe, X_tr, y_tr, X_fit, y_fit, alpha=cfg["alpha"], lr=cfg["lr"],
+                                            weight_decay=cfg["weight_decay"])
+        return probe, history, probe_metrics(strong.predict(probe, X_fit), y_fit.numpy())
+
     if args.tune:
         hiddens = strong.GRID["hidden"] if args.probe == "mlp" else [args.hidden]
         grid = [dict(lr=lr, weight_decay=wd, alpha=a, hidden=h)
@@ -331,14 +378,31 @@ def main():
             if m["brier"] < best_brier:
                 best_brier, cfg, probe, history = m["brier"], c, probe_c, history_c
         print(f"best config {cfg} (dev Brier {best_brier:.4f})")
-    else:
+    elif not args.load_probe:
         probe, history, _ = fit(cfg)
-    print(f"trained {len(history)} epochs, best dev loss {min(history):.4f}")
+    os.makedirs(args.out_dir, exist_ok=True)
+    if not args.load_probe:
+        del X_tr, y_tr, X_fit, y_fit
+        probe_path = os.path.join(args.out_dir, "probe.pt")
+        torch.save({"probe": args.probe, "train_on": args.train_on, "config": cfg, "state_dict": probe.state_dict(),
+                    "mean": mean, "std": std, "history": history}, probe_path)
+        print(f"trained {len(history)} epochs, best dev loss {min(history):.4f}; saved {probe_path}")
+
+    def stops_for(traces, scores, ends):
+        if args.stop_at == "chunk-ends":
+            return {}  # simulate_early_exit finds its own stops
+        return {tau: stop_positions(traces, scores, tau, args.consecutive, ends) for tau in args.tau}
+
+    def predictions(traces, scores, ends, stops, labels, tau):
+        if args.stop_at == "chunk-ends":
+            # Exactly the strong baseline's rule: first chunk end >= tau, tokens = that chunk's end_token.
+            return strong.simulate_early_exit(traces, chunk_end_scores(scores, ends), tau)
+        return answers_at_stops(traces, stops[tau], scores, tau, forced, labels)
 
     dev_scores = {(i, k, tok): float(s) for (i, k, tok), s in zip(keys_dev, strong.predict(probe, X_dev))}
-    del X_tr, y_tr, X_dev, y_dev
+    del X_dev, y_dev
     dev_traces = sum((strong.load_labeled(os.path.join(args.data, "labeled", f"{n}.jsonl")) for n in args.dev), [])
-    dev_stops = {tau: stop_positions(dev_traces, dev_scores, tau, args.consecutive, ends_dev) for tau in args.tau}
+    dev_stops = stops_for(dev_traces, dev_scores, ends_dev)
 
     test_pack = {}
     for name in args.test:
@@ -346,7 +410,7 @@ def main():
         scores = {(i, k, tok): float(s) for (i, k, tok), s in zip(keys, strong.predict(probe, X))}
         del X
         traces = strong.load_labeled(os.path.join(args.data, "labeled", f"{name}.jsonl"))
-        stops = {tau: stop_positions(traces, scores, tau, args.consecutive, ends) for tau in args.tau}
+        stops = stops_for(traces, scores, ends)
         test_pack[name] = {"scores": scores, "ends": ends, "traces": traces, "stops": stops,
                            "labels": dict(zip(keys, y.int().tolist()))}
 
@@ -376,12 +440,12 @@ def main():
 
     dev_golds = gold_answers(dev_traces)
     dev_full = strong.full_accuracy(dev_traces, dev_golds)
-    dev_rows = {tau: score(answers_at_stops(dev_traces, dev_stops[tau], dev_scores, tau, forced, dev_labels), dev_golds)
+    dev_rows = {tau: score(predictions(dev_traces, dev_scores, ends_dev, dev_stops, dev_labels, tau), dev_golds)
                 for tau in args.tau}
     best_tau = pick_tau(dev_rows, dev_full, args.max_drop)
-    print(f"dev full accuracy {dev_full:.4f}; picked tau = {best_tau}")
+    print(f"dev full accuracy {dev_full:.4f}; picked tau = {best_tau} "
+          f"(dev acc {dev_rows[best_tau]['accuracy']:.4f}, reduction {dev_rows[best_tau]['token_reduction']:.3f})")
 
-    os.makedirs(args.out_dir, exist_ok=True)
     summary = {"args": vars(args), "config": cfg, "grid": grid_results,
                "epochs": len(history), "best_dev_loss": min(history),
                "dev_full_accuracy": dev_full, "best_tau": best_tau,
@@ -399,7 +463,7 @@ def main():
         else:
             print(f"\n{name}: full accuracy {rows['full_accuracy']:.4f}")
         for tau in args.tau:
-            preds = answers_at_stops(traces, pack["stops"][tau], pack["scores"], tau, forced, pack["labels"])
+            preds = predictions(traces, pack["scores"], pack["ends"], pack["stops"], pack["labels"], tau)
             m = score(preds, golds)
             rows[str(tau)] = {k: m[k] for k in ("accuracy", "avg_tokens", "token_reduction")}
             out_path = os.path.join(args.out_dir, f"token_probe_{name}_tau{tau}.jsonl")
