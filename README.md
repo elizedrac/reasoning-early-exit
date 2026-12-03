@@ -25,7 +25,7 @@ scripts/       make_splits.py, sample_inputs.py, generate_traces.py, label_chunk
                extract_hidden.py, make_handcheck.py, run_all.sh
 eval/          score.py, scoring.md
 baselines/     simple-baseline.py/.md (stopping rules), strong-baseline.py/.md (probe)
-extensions/    token-probe.py/.md (Extension 1: probe every 8 tokens, stops mid-chunk)
+extensions/    token-probe.py/.md (Extension 1: probe every 8 tokens, stops mid-chunk), lynx.py/.md
 reports/       milestone write-ups (milestone3.md)
 pilot/         pilot traces, script, Colab notebook, labeling hand-check (see pilot/README.md)
 results/       outputs of baselines, extensions and scoring; plot_tradeoff.py and figures/
@@ -153,6 +153,10 @@ Details and results: `extensions/token-probe.md`.
 chunk ends) with stopping positions (anywhere vs. chunk ends). The token-trained probe stopping only
 at chunk ends is our best method (GSM8K 84.5% with 57% fewer tokens). `results/ext1_table.py` and
 `results/ext1_stop_analysis.py` summarize it.
+
+**Comparison with LYNX** (`extensions/lynx.py`, `extensions/lynx.md`): LYNX's MLP probe and its
+conformal exit threshold on our chunk-end cues, against our probes. Stage 1 done; stage 2 (forced
+labels at every cue) needs a GPU.
 
 Extract the hidden states (once per file; all 7 are already in `cis530/hidden_tokens/`, about
 4.6 GB and 8 hours on an M4):

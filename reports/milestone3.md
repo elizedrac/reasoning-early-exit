@@ -147,6 +147,32 @@ about to revise that answer. This is the case where forcing the model to answer 
 TODO: two or three qualitative examples (a no-answer stop and a stale-answer stop), e.g. from
 `results/ext1/token_m1/token_probe_gsm8k_test_tau0.7.jsonl`.
 
+### Comparison with LYNX (stage 1)
+
+LYNX (Akgül et al. 2025) also probes at reflection cues ("hmm", "wait", "alternatively"), labels
+each cue by whether an answer forced there is correct, and exits when the score passes a
+split-conformal threshold for a confidence level c. As a first step we ran its MLP probe and its
+threshold rule on our chunk ends, which are the cue positions right after a stated answer, with
+our labels and last-layer features (`extensions/lynx.py`, details in `extensions/lynx.md`).
+
+Table 6. Test accuracy and token reduction.
+
+| Probe | Threshold | GSM8K | MATH-500 |
+|---|---|---|---|
+| LYNX MLP | LYNX c = 0.95 | 84.4%, 44% | 82.4%, 36% |
+| LYNX MLP | LYNX c = 0.90 | 84.2%, 55% | 81.4%, 47% |
+| ours, token-trained linear | LYNX c = 0.95 | 85.6%, 39% | 84.0%, 25% |
+| ours, token-trained linear | our dev rule | 84.5%, 57% | 82.4%, 38% |
+| Largest saving within 1 pt (τ chosen on test) | LYNX MLP / ours, token-trained / ours, chunk-trained | 58% / 62% / 52% | 19% / 24% / 6% |
+
+Our token-trained probe has the best accuracy-vs-savings curve, ahead of LYNX's MLP, which in turn
+beats our chunk-trained linear probe. LYNX's conformal rule at c = 0.90 to 0.95 lands near our
+dev-accuracy rule. Two caveats about LYNX itself. Its printed threshold formula runs in the
+opposite direction from its text and Table 2; its code uses a two-sided rule that does match the
+table, and we use that. And c is not the accuracy of exits: at c = 0.97, 90% to 96% of our exits
+are correct. Stage 2, forced-answer labels at every cue from three layers, needs about 122K forced
+decodes on a GPU. It is the direct test of whether forced labels fix the early firing in Table 5.
+
 ### Discussion
 
 The extension's original hypothesis, that stopping mid-chunk would save more tokens, is not
@@ -165,9 +191,8 @@ latest written answer, not forced answers.
 
 ## Next steps
 
-1. **Comparison with LYNX.** LYNX probes only at reflection cues ("hmm", "wait") and calibrates its
-   threshold with conformal prediction. Our chunk ends are close to its cue positions, so we can run
-   its stopping rule on our hidden states and compare at matched accuracy.
+1. **LYNX stage 2.** Hidden states at every cue (layers 9, 16, 28) and forced-answer labels at
+   every cue, on a Colab GPU; then LYNX's full method against our token probe on the same traces.
 2. **Build on the chunk-end result.** Train on every position and stop at chunk ends as the main
    method; try the MLP probe and forced answers when it fires before an answer is written.
 3. **Extension 2 (Milestone 4).** TODO: SAE-feature probes with EleutherAI's public SAE for
