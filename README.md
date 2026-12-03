@@ -26,6 +26,7 @@ scripts/       make_splits.py, sample_inputs.py, generate_traces.py, label_chunk
 eval/          score.py, scoring.md
 baselines/     simple-baseline.py/.md (stopping rules), strong-baseline.py/.md (probe)
 extensions/    token-probe.py/.md (Extension 1: probe every 8 tokens, stops mid-chunk)
+reports/       milestone write-ups (milestone3.md)
 pilot/         pilot traces, script, Colab notebook, labeling hand-check (see pilot/README.md)
 results/       outputs of baselines, extensions and scoring; plot_tradeoff.py and figures/
 ```
@@ -147,6 +148,11 @@ position whose score is at least tau, so it can stop mid-chunk. Each position is
 whether the answer already written at that point is correct. A mid-chunk stop uses the latest
 written answer, or with `--force` cuts the trace there and makes the model answer (MLX or vLLM).
 Details and results: `extensions/token-probe.md`.
+
+`scripts/run_ext1_diagnostics.sh` (about 25 minutes) crosses training data (every position vs.
+chunk ends) with stopping positions (anywhere vs. chunk ends). The token-trained probe stopping only
+at chunk ends is our best method (GSM8K 84.5% with 57% fewer tokens). `results/ext1_table.py` and
+`results/ext1_stop_analysis.py` summarize it.
 
 Extract the hidden states (once per file; all 7 are already in `cis530/hidden_tokens/`, about
 4.6 GB and 8 hours on an M4):
