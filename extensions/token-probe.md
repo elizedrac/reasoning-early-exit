@@ -96,7 +96,16 @@ Options: `--probe linear|mlp`, `--tune`, `--alpha`, `--lr`, `--weight-decay`, `-
 (probe settings, as in the strong baseline), `--tau` (taus to sweep), `--consecutive m`
 (default 1), `--max-drop`, `--force`, `--backend mlx|vllm`, `--dtype` (vLLM only, default
 `half`), `--seed`, `--train` / `--dev` / `--test` (file names under `hidden_tokens/` and
-`labeled/`).
+`labeled/`), and for the diagnostics below:
+
+- `--train-on all|chunk-ends`: train on every saved position (default), or only on chunk-end rows,
+  the strong baseline's training data. Early stopping uses the same kind of dev rows; tau is
+  still picked on the stopping rule's own dev results.
+- `--stop-at anywhere|chunk-ends`: stop at any saved position (default), or only at chunk ends,
+  using the strong baseline's `simulate_early_exit` (so tokens used is the chunk's `end_token`).
+  Not with `--force` or `--consecutive`.
+- `--load-probe <dir>/probe.pt`: skip training and reuse a probe saved by an earlier run, so
+  several stopping rules share one probe. Every run now saves `<out-dir>/probe.pt` (not in git).
 
 Each run writes `<out-dir>/token_probe_<name>_tau<tau>.jsonl` (predictions for
 `eval/score.py`), `<out-dir>/summary.json` (the chosen tau, and dev and test metrics for every
@@ -167,3 +176,66 @@ helps on AIME 2024: the probe almost never fires.
 
 Before the label fix (lr 1e-4, weight decay 0, alpha 1, tau 0.99 picked on dev): no force 84.1%, 5% /
 82.6%, 4%; forced 84.5%, 5% / 83.4%, 5% (GSM8K / MATH-500), in `results/token_probe_linear{,_forced}/`.
+
+## Diagnostics: why does stopping anywhere save less?
+
+`scripts/run_ext1_diagnostics.sh` trains two linear probes and reuses each (`--load-probe`) under
+several stopping rules, all without `--force`:
+
+- **token probe**: every position (the tuned config above);
+- **chunk probe**: chunk-end rows only (`--train-on chunk-ends`, the strong baseline's tuned config
+  lr 1e-4, weight decay 1e-3, alpha 2), standardized with chunk-end train statistics.
+
+Each is evaluated stopping anywhere (`--consecutive m`) or only at chunk ends
+(`--stop-at chunk-ends`, the strong baseline's rule). Outputs are in `results/ext1/`;
+`python results/ext1_table.py` prints this table (accuracy, token reduction at the dev-picked tau):
+
+| trained on | stops at | m | tau | dev | GSM8K | MATH-500 | AIME 2024 |
+|---|---|---|---|---|---|---|---|
+| chunk ends | chunk ends | 1 | 0.85 | 86.8%, 47% | 84.2%, 47.2% | 82.4%, 36.2% | 33.3%, 3.5% |
+| chunk ends | anywhere | 1 | 0.99 | 62.5%, 52% | 74.1%, 38.6% | 45.6%, 56.7% | 10.0%, 59.9% |
+| chunk ends | anywhere | 3 | 0.99 | 87.0%, 1% | 84.8%, 0.6% | 84.8%, 1.7% | 30.0%, 0.0% |
+| all positions | chunk ends | 1 | 0.7 | 86.2%, 54% | **84.5%, 56.7%** | **82.4%, 37.9%** | 30.0%, 3.0% |
+| all positions | anywhere | 1 | 0.95 | 86.8%, 33% | 83.1%, 38.6% | 80.4%, 22.8% | 30.0%, 0.6% |
+| all positions | anywhere | 2 | 0.9 | 87.2%, 31% | 84.0%, 34.4% | 82.0%, 21.4% | 30.0%, 0.4% |
+| all positions | anywhere | 3 | 0.85 | 86.5%, 27% | 84.2%, 30.8% | 82.0%, 19.4% | 30.0%, 0.5% |
+| all positions | anywhere | 4 | 0.8 | 87.0%, 25% | 84.1%, 27.2% | 82.2%, 17.4% | 30.0%, 0.5% |
+| all positions | anywhere | 6 | 0.8 | 87.2%, 11% | 84.5%, 11.8% | 84.0%, 7.0% | 30.0%, 0.0% |
+| all positions | anywhere | 8 | 0.7 | 86.8%, 15% | 84.5%, 16.3% | 83.0%, 11.2% | 30.0%, 0.0% |
+
+Full reasoning: dev 87.25%, GSM8K 84.8%, MATH-500 85.2%, AIME 30.0%. The first row reproduces the
+strong baseline (84.3%, 47% / 82.6%, 37% in `results/probe_linear`) from `hidden_tokens/`.
+
+- **Training on every position helps; stopping anywhere hurts.** The token probe restricted to
+  chunk ends is the best method we have: on GSM8K it saves 57% of tokens at 84.5% against the
+  chunk probe's 47% at 84.2%, and its test curve is above the chunk probe's at every operating
+  point (e.g. 85.0% at 48% vs. 84.7% at 39%; `results/figures/tradeoff.png`). On MATH-500 the gain is small (37.9% vs.
+  36.2% at the picked tau, 84.2% at 24% vs. 84.0% at 14% at tau 0.9). The same probe allowed to
+  stop anywhere needs tau 0.95 to keep dev accuracy and saves only 39% / 23%.
+- **Requiring m confident positions in a row does not fix it.** Larger m lets dev pick a lower tau
+  but saves fewer tokens at every m > 1. (An earlier sweep with a separately trained probe, whose
+  dev loss differed in the fourth decimal, had m = 3 slightly ahead of m = 1. Here dev's pick moves
+  by one tau step and the gain disappears: tau picking near the 1-point line is noisy at this dev
+  size, 400 questions.)
+- **A chunk-trained probe cannot stop anywhere.** It has never seen mid-chunk states: at m = 1 it
+  fires early and loses 10 to 40 points, and at m = 3 dev picks tau 0.99 and it saves nothing.
+
+### Where do anywhere-stops go wrong?
+
+`python results/ext1_stop_analysis.py --data <cis530 folder>` sorts each test stop of the token
+probe (anywhere, m = 1) by where it lands (`results/ext1/stop_analysis.json`):
+
+| GSM8K / MATH-500 | tau 0.7 share, accuracy | tau 0.95 share, accuracy |
+|---|---|---|
+| chunk end | 37.8%, 90.6% / 19.2%, 92.7% | 31.7%, 89.7% / 27.4%, 94.9% |
+| mid-chunk, earlier answer returned | 31.0%, 65.3% / 30.6%, 75.2% | 45.9%, 89.8% / 39.8%, 92.5% |
+| mid-chunk, no answer written yet | 31.1%, 0% / 48.2%, 0% | 1.6%, 0% / 3.4%, 0% |
+| never fires | 0.2% / 2.0% | 20.8%, 64.6% / 29.4%, 59.9% |
+
+A trace has a median of 150 (GSM8K) or 287 (MATH-500) scored positions but only 5 or 6 chunk
+ends. At tau 0.7, the tau that works for chunk-end stops, a third of GSM8K traces and half of
+MATH-500 traces stop before any answer is written, although those positions are labeled 0. The
+probe reads "this reasoning is heading to a correct answer" before the answer exists (as Zhang et
+al. also report), and with 30 times more chances to fire, those positions trigger first. Dev must
+then raise tau to 0.95, which also suppresses good chunk-end stops: 21% to 29% of traces never
+stop.
