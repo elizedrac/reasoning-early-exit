@@ -180,7 +180,7 @@ Before the label fix (lr 1e-4, weight decay 0, alpha 1, tau 0.99 picked on dev):
 ## Diagnostics: why does stopping anywhere save less?
 
 `scripts/run_ext1_diagnostics.sh` trains two linear probes and reuses each (`--load-probe`) under
-several stopping rules, all without `--force`:
+several stopping rules, without `--force` unless the row says "forced":
 
 - **token probe**: every position (the tuned config above);
 - **chunk probe**: chunk-end rows only (`--train-on chunk-ends`, the strong baseline's tuned config
@@ -202,6 +202,10 @@ Each is evaluated stopping anywhere (`--consecutive m`) or only at chunk ends
 | all positions | anywhere | 4 | 0.8 | 87.0%, 25% | 84.1%, 27.2% | 82.2%, 17.4% | 30.0%, 0.5% |
 | all positions | anywhere | 6 | 0.8 | 87.2%, 11% | 84.5%, 11.8% | 84.0%, 7.0% | 30.0%, 0.0% |
 | all positions | anywhere | 8 | 0.7 | 86.8%, 15% | 84.5%, 16.3% | 83.0%, 11.2% | 30.0%, 0.0% |
+| all positions | anywhere, forced | 1 | 0.95 | 86.5%, 33% | 85.3%, 38.5% | 82.2%, 22.4% | 30.0%, 0.6% |
+| all positions | anywhere, forced | 2 | 0.85 | 86.5%, 40% | 85.1%, 44.3% | 81.2%, 28.3% | 30.0%, 1.2% |
+| all positions | anywhere, forced | 3 | 0.8 | 86.25%, 38% | 85.4%, 38.9% | 81.4%, 26.2% | 30.0%, 1.0% |
+| all positions | anywhere, forced | 4 | 0.8 | 86.75%, 25% | 84.9%, 27.2% | 82.8%, 17.4% | 30.0%, 0.5% |
 
 Full reasoning: dev 87.25%, GSM8K 84.8%, MATH-500 85.2%, AIME 30.0%. The first row reproduces the
 strong baseline (84.3%, 47% / 82.6%, 37% in `results/probe_linear`) from `hidden_tokens/`.
@@ -217,6 +221,12 @@ strong baseline (84.3%, 47% / 82.6%, 37% in `results/probe_linear`) from `hidden
   dev loss differed in the fourth decimal, had m = 3 slightly ahead of m = 1. Here dev's pick moves
   by one tau step and the gain disappears: tau picking near the 1-point line is noisy at this dev
   size, 400 questions.)
+- **Forcing an answer at the stop helps, but not enough.** The "forced" rows reuse one token probe
+  (`results/ext1/token_forced_m1/probe.pt`, tuned config, tau grid extended down to 0.7) with
+  `--force --backend mlx`. Forcing fixes stops made before any answer is written, so m = 2 and 3
+  now beat m = 1: m = 2 saves 44% on GSM8K (85.1%) and 28% on MATH-500 (81.2%), against 34% / 21%
+  without forcing. It still saves less than stopping only at chunk ends (57% / 38%), which needs
+  no forcing.
 - **A chunk-trained probe cannot stop anywhere.** It has never seen mid-chunk states: at m = 1 it
   fires early and loses 10 to 40 points, and at m = 3 dev picks tau 0.99 and it saves nothing.
 

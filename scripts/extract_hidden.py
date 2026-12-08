@@ -30,6 +30,13 @@ answered piece instead. meta gains "token" (generated tokens so far at that posi
 convention as end_token). Write to a separate folder, e.g. hidden_tokens/, so the chunk-end
 states stay as they are; mixing modes in one folder is refused. Shards default to 25 traces.
 
+--mlp-layers N [N ...]: instead of the residual hidden states, save the output of the MLP block
+of each listed decoder layer (a forward hook on model.layers[N].mlp, i.e. hookpoint
+"layers.N.mlp" in EleutherAI's sparsify SAEs), at the same chunk-end positions (or --every
+positions). X is then [num_chunks, len(mlp_layers), 1536], `layers` holds the decoder layer
+indices N (0-based) and the shard gains signal = "mlp". Write to a separate folder, e.g. mlp/;
+mixing signals in one folder is refused.
+
 Devices: --device cuda (float16), mps (float16 on Apple silicon), cpu (float32). If a trace's
 vectors contain NaN/inf in float16, that trace is rerun in float32.
 
@@ -37,6 +44,7 @@ Usage:
     python scripts/extract_hidden.py --traces labeled/gsm8k_train.jsonl --out-dir hidden/gsm8k_train
     python scripts/extract_hidden.py --device mps --traces ... --out-dir ...
     python scripts/extract_hidden.py --every 8 --traces labeled/gsm8k_train.jsonl --out-dir hidden_tokens/gsm8k_train
+    python scripts/extract_hidden.py --mlp-layers 8 16 24 --traces labeled/gsm8k_train.jsonl --out-dir mlp/gsm8k_train
 Laptop sanity check (2 traces, first 512 tokens, CPU):
     python scripts/extract_hidden.py --traces traces/x.jsonl --out-dir hidden/smoke --cpu-smoke-test
 """
@@ -67,8 +75,36 @@ def load_model(device, dtype):
     return model
 
 
-def chunk_vectors(model, ids, positions, layers, n_layers, device):
-    """Hidden states at `positions` for each layer index: float32 CPU tensor [num_chunks, num_layers, hidden]."""
+def mlp_vectors(model, ids, positions, mlp_layers, device):
+    """MLP block outputs of decoder layers `mlp_layers` at `positions`: float32 CPU tensor
+    [num_chunks, num_layers, hidden]. Hooks keep only the needed positions, so the full
+    [seq, hidden] outputs are not stored."""
+    pos_t = torch.tensor(positions, device=device)
+    caught = {}
+
+    def make_hook(n):
+        def hook(module, inputs, output):
+            out = output[0] if isinstance(output, tuple) else output
+            caught[n] = out[0, pos_t].float().cpu()
+        return hook
+
+    handles = [model.layers[n].mlp.register_forward_hook(make_hook(n)) for n in mlp_layers]
+    try:
+        with torch.no_grad():
+            model(torch.tensor([ids], device=device))
+    finally:
+        for h in handles:
+            h.remove()
+    if device == "mps":
+        torch.mps.empty_cache()
+    return torch.stack([caught[n] for n in mlp_layers], dim=1)
+
+
+def chunk_vectors(model, ids, positions, layers, n_layers, device, mlp_layers=None):
+    """Hidden states at `positions` for each layer index: float32 CPU tensor [num_chunks, num_layers, hidden].
+    With mlp_layers, the MLP block outputs of those decoder layers instead (see mlp_vectors)."""
+    if mlp_layers:
+        return mlp_vectors(model, ids, positions, mlp_layers, device)
     with torch.no_grad():
         out = model(torch.tensor([ids], device=device), output_hidden_states=True)
     hs = out.hidden_states
@@ -81,11 +117,13 @@ def chunk_vectors(model, ids, positions, layers, n_layers, device):
     return x
 
 
-def existing_shards(out_dir, every):
+def existing_shards(out_dir, every, signal="hidden"):
     paths = sorted(glob.glob(os.path.join(out_dir, "shard_*.pt")))
     done = set()
     for path in paths:
         shard = torch.load(path, weights_only=False)
+        assert shard.get("signal", "hidden") == signal, \
+            f"{path} has signal={shard.get('signal', 'hidden')} but this run saves {signal}; use another --out-dir"
         # Old shards have no "every" key and are chunk-end shards.
         assert shard.get("every", 0) == every, \
             f"{path} has every={shard.get('every', 0)} but this run uses every={every}; use another --out-dir"
@@ -115,11 +153,13 @@ def token_positions(c, every, n_prompt, n_ids, end):
     return [(t, n_prompt + t - 1) for t in ts if n_prompt + t - 1 < n_ids]
 
 
-def save_shard(out_dir, idx, X, meta, trace_ids, layers, every):
+def save_shard(out_dir, idx, X, meta, trace_ids, layers, every, signal="hidden"):
     path = os.path.join(out_dir, f"shard_{idx:05d}.pt")
     dim = X[0].shape[-1] if X else 0
     data = {"X": torch.cat(X) if X else torch.zeros(0, len(layers), dim, dtype=torch.float16),
             "layers": layers, "meta": meta, "trace_ids": trace_ids, "every": every}
+    if signal != "hidden":
+        data["signal"] = signal  # chunk-end and --every shards keep their original keys
     torch.save(data, path + ".tmp")
     os.replace(path + ".tmp", path)  # never leave a half-written shard
     return path, data["X"].shape
@@ -137,6 +177,8 @@ def main():
     p.add_argument("--device", choices=["cuda", "mps", "cpu"], default="cuda")
     p.add_argument("--every", type=int, default=0,
                    help="save the state every N generated tokens inside labeled chunks (0 = chunk ends only)")
+    p.add_argument("--mlp-layers", type=int, nargs="+", default=None,
+                   help="save MLP block outputs of these decoder layers (0-based) instead of hidden states")
     p.add_argument("--cpu-smoke-test", action="store_true",
                    help="CPU, float32 compute, 2 traces, --max-len 512")
     args = p.parse_args()
@@ -155,7 +197,8 @@ def main():
         args.shard_size = 25 if args.every else 50  # --every shards are ~(tokens / N) times bigger
     keys = TOKEN_META_KEYS if args.every else META_KEYS
     os.makedirs(args.out_dir, exist_ok=True)
-    shard_idx, done = existing_shards(args.out_dir, args.every)
+    signal = "mlp" if args.mlp_layers else "hidden"
+    shard_idx, done = existing_shards(args.out_dir, args.every, signal)
     print(f"{len(done)} traces already extracted in {shard_idx} shards")
 
     model = load_model(device, dtype)
@@ -164,7 +207,11 @@ def main():
         from transformers import AutoTokenizer
         tok = AutoTokenizer.from_pretrained(MODEL)
     n_layers = model.config.num_hidden_layers
-    layers = [n_layers if i == -1 else i for i in LAYER_SETS[args.layers]]
+    if args.mlp_layers:
+        assert all(0 <= n < n_layers for n in args.mlp_layers), f"--mlp-layers must be in [0, {n_layers})"
+        layers = list(args.mlp_layers)
+    else:
+        layers = [n_layers if i == -1 else i for i in LAYER_SETS[args.layers]]
     assert max(layers) <= n_layers
 
     X, meta, trace_ids = [], {k: [] for k in keys}, []
@@ -209,12 +256,12 @@ def main():
                 rows.append((c, c["end_token"]))
 
             if positions:
-                x = chunk_vectors(model, ids, positions, layers, n_layers, device)
+                x = chunk_vectors(model, ids, positions, layers, n_layers, device, args.mlp_layers)
                 if not torch.isfinite(x).all() and dtype != torch.float32:
                     if fp32_model is None:
                         print("non-finite values in float16; loading a float32 copy for reruns")
                         fp32_model = load_model(device, torch.float32)
-                    x = chunk_vectors(fp32_model, ids, positions, layers, n_layers, device)
+                    x = chunk_vectors(fp32_model, ids, positions, layers, n_layers, device, args.mlp_layers)
                     n_fp32_reruns += 1
                 assert torch.isfinite(x).all(), f"non-finite hidden states for {rec['id']}"
                 X.append(x.to(torch.float16))
@@ -225,13 +272,13 @@ def main():
             trace_ids.append(rec["id"])
 
             if len(trace_ids) >= args.shard_size:
-                path, shape = save_shard(args.out_dir, shard_idx, X, meta, trace_ids, layers, args.every)
+                path, shape = save_shard(args.out_dir, shard_idx, X, meta, trace_ids, layers, args.every, signal)
                 print(f"wrote {path} X={tuple(shape)} ({(time.time() - t0) / 60:.1f} min)", flush=True)
                 shard_idx += 1
                 X, meta, trace_ids = [], {k: [] for k in keys}, []
 
     if trace_ids:
-        path, shape = save_shard(args.out_dir, shard_idx, X, meta, trace_ids, layers, args.every)
+        path, shape = save_shard(args.out_dir, shard_idx, X, meta, trace_ids, layers, args.every, signal)
         print(f"wrote {path} X={tuple(shape)}")
     if n_fp32_reruns:
         print(f"{n_fp32_reruns} traces rerun in float32 after NaN/inf in float16")

@@ -93,18 +93,19 @@ def chunkend():
 def consecutive():
     style()
     fig, axes = plt.subplots(1, 2, figsize=(14, 5.6))
-    series = [("ext1/token_m{}", "stop anywhere, latest answer", PURPLE, "P"),
-              ("ext1/token_forced_m{}", "stop anywhere, forced answer", ORANGE, "X")]
+    # Latest-answer labels go below their points, forced-answer labels above, so they never overlap.
+    series = [("ext1/token_m{}", "stop anywhere, latest answer", PURPLE, "P", -12, "top"),
+              ("ext1/token_forced_m{}", "stop anywhere, forced answer", ORANGE, "X", 10, "bottom")]
     for ax, (name, title) in zip(axes, SETS):
-        for pattern, label, color, marker in series:
+        for pattern, label, color, marker, dy, va in series:
             pts = [(m, at_best(s, name)) for m in MS if (s := load(pattern.format(m)))]
             if not pts:
                 continue
             ax.plot([m for m, _ in pts], [red for _, (_, red) in pts], marker=marker, color=color, label=label,
                     ms=9, lw=2.2)
             for m, (acc, red) in pts:
-                ax.annotate(f"{acc:.1f}%", (m, red), fontsize=11, color="#cccccc", ha="center",
-                            textcoords="offset points", xytext=(0, 10))
+                ax.annotate(f"{acc:.1f}%", (m, red), fontsize=11, color="#cccccc", ha="center", va=va,
+                            textcoords="offset points", xytext=(0, dy))
         # Chunk probe label below its line, chunk-end token probe above, so they never overlap.
         for folder, label, color, dy, va in [("probe_linear", "chunk probe", LIME, -6, "top"),
                                              ("ext1/token_chunkend", "token probe, chunk-end stops", CYAN, 6,
