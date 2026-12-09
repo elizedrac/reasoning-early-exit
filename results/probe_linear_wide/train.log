@@ -1,0 +1,84 @@
+train 20873 chunks (63.4% correct), dev 4254 (67.3%)
+  [1/45] {'lr': 0.0001, 'weight_decay': 0, 'alpha': 0.5, 'hidden': 256} epochs 40 dev AUC 0.8683 ECE 0.1649 Brier 0.1681
+  [2/45] {'lr': 0.0001, 'weight_decay': 0, 'alpha': 1.0, 'hidden': 256} epochs 84 dev AUC 0.8674 ECE 0.0985 Brier 0.1481
+  [3/45] {'lr': 0.0001, 'weight_decay': 0, 'alpha': 2.0, 'hidden': 256} epochs 84 dev AUC 0.8664 ECE 0.0437 Brier 0.1398
+  [4/45] {'lr': 0.0001, 'weight_decay': 0, 'alpha': 4.0, 'hidden': 256} epochs 130 dev AUC 0.8609 ECE 0.0672 Brier 0.1464
+  [5/45] {'lr': 0.0001, 'weight_decay': 0, 'alpha': 8.0, 'hidden': 256} epochs 156 dev AUC 0.8498 ECE 0.1217 Brier 0.1673
+  [6/45] {'lr': 0.0001, 'weight_decay': 0.0001, 'alpha': 0.5, 'hidden': 256} epochs 33 dev AUC 0.8676 ECE 0.1631 Brier 0.1676
+  [7/45] {'lr': 0.0001, 'weight_decay': 0.0001, 'alpha': 1.0, 'hidden': 256} epochs 69 dev AUC 0.8680 ECE 0.1008 Brier 0.1482
+  [8/45] {'lr': 0.0001, 'weight_decay': 0.0001, 'alpha': 2.0, 'hidden': 256} epochs 84 dev AUC 0.8654 ECE 0.0485 Brier 0.1407
+  [9/45] {'lr': 0.0001, 'weight_decay': 0.0001, 'alpha': 4.0, 'hidden': 256} epochs 130 dev AUC 0.8609 ECE 0.0671 Brier 0.1464
+  [10/45] {'lr': 0.0001, 'weight_decay': 0.0001, 'alpha': 8.0, 'hidden': 256} epochs 156 dev AUC 0.8498 ECE 0.1216 Brier 0.1673
+  [11/45] {'lr': 0.0001, 'weight_decay': 0.001, 'alpha': 0.5, 'hidden': 256} epochs 33 dev AUC 0.8676 ECE 0.1631 Brier 0.1676
+  [12/45] {'lr': 0.0001, 'weight_decay': 0.001, 'alpha': 1.0, 'hidden': 256} epochs 69 dev AUC 0.8680 ECE 0.1009 Brier 0.1482
+  [13/45] {'lr': 0.0001, 'weight_decay': 0.001, 'alpha': 2.0, 'hidden': 256} epochs 84 dev AUC 0.8654 ECE 0.0480 Brier 0.1407
+  [14/45] {'lr': 0.0001, 'weight_decay': 0.001, 'alpha': 4.0, 'hidden': 256} epochs 130 dev AUC 0.8610 ECE 0.0665 Brier 0.1463
+  [15/45] {'lr': 0.0001, 'weight_decay': 0.001, 'alpha': 8.0, 'hidden': 256} epochs 156 dev AUC 0.8499 ECE 0.1213 Brier 0.1672
+  [16/45] {'lr': 0.001, 'weight_decay': 0, 'alpha': 0.5, 'hidden': 256} epochs 12 dev AUC 0.8674 ECE 0.1629 Brier 0.1679
+  [17/45] {'lr': 0.001, 'weight_decay': 0, 'alpha': 1.0, 'hidden': 256} epochs 19 dev AUC 0.8675 ECE 0.0944 Brier 0.1478
+  [18/45] {'lr': 0.001, 'weight_decay': 0, 'alpha': 2.0, 'hidden': 256} epochs 19 dev AUC 0.8644 ECE 0.0440 Brier 0.1412
+  [19/45] {'lr': 0.001, 'weight_decay': 0, 'alpha': 4.0, 'hidden': 256} epochs 30 dev AUC 0.8584 ECE 0.0757 Brier 0.1494
+  [20/45] {'lr': 0.001, 'weight_decay': 0, 'alpha': 8.0, 'hidden': 256} epochs 30 dev AUC 0.8498 ECE 0.1245 Brier 0.1686
+  [21/45] {'lr': 0.001, 'weight_decay': 0.0001, 'alpha': 0.5, 'hidden': 256} epochs 19 dev AUC 0.8685 ECE 0.1671 Brier 0.1703
+  [22/45] {'lr': 0.001, 'weight_decay': 0.0001, 'alpha': 1.0, 'hidden': 256} epochs 19 dev AUC 0.8670 ECE 0.0984 Brier 0.1490
+  [23/45] {'lr': 0.001, 'weight_decay': 0.0001, 'alpha': 2.0, 'hidden': 256} epochs 24 dev AUC 0.8645 ECE 0.0464 Brier 0.1413
+  [24/45] {'lr': 0.001, 'weight_decay': 0.0001, 'alpha': 4.0, 'hidden': 256} epochs 30 dev AUC 0.8591 ECE 0.0776 Brier 0.1492
+  [25/45] {'lr': 0.001, 'weight_decay': 0.0001, 'alpha': 8.0, 'hidden': 256} epochs 30 dev AUC 0.8498 ECE 0.1245 Brier 0.1686
+  [26/45] {'lr': 0.001, 'weight_decay': 0.001, 'alpha': 0.5, 'hidden': 256} epochs 19 dev AUC 0.8686 ECE 0.1671 Brier 0.1702
+  [27/45] {'lr': 0.001, 'weight_decay': 0.001, 'alpha': 1.0, 'hidden': 256} epochs 19 dev AUC 0.8671 ECE 0.0986 Brier 0.1490
+  [28/45] {'lr': 0.001, 'weight_decay': 0.001, 'alpha': 2.0, 'hidden': 256} epochs 24 dev AUC 0.8646 ECE 0.0463 Brier 0.1412
+  [29/45] {'lr': 0.001, 'weight_decay': 0.001, 'alpha': 4.0, 'hidden': 256} epochs 30 dev AUC 0.8592 ECE 0.0768 Brier 0.1491
+  [30/45] {'lr': 0.001, 'weight_decay': 0.001, 'alpha': 8.0, 'hidden': 256} epochs 30 dev AUC 0.8499 ECE 0.1236 Brier 0.1685
+  [31/45] {'lr': 0.01, 'weight_decay': 0, 'alpha': 0.5, 'hidden': 256} epochs 13 dev AUC 0.8604 ECE 0.1572 Brier 0.1720
+  [32/45] {'lr': 0.01, 'weight_decay': 0, 'alpha': 1.0, 'hidden': 256} epochs 13 dev AUC 0.8607 ECE 0.0772 Brier 0.1502
+  [33/45] {'lr': 0.01, 'weight_decay': 0, 'alpha': 2.0, 'hidden': 256} epochs 13 dev AUC 0.8591 ECE 0.0546 Brier 0.1450
+  [34/45] {'lr': 0.01, 'weight_decay': 0, 'alpha': 4.0, 'hidden': 256} epochs 13 dev AUC 0.8559 ECE 0.0831 Brier 0.1516
+  [35/45] {'lr': 0.01, 'weight_decay': 0, 'alpha': 8.0, 'hidden': 256} epochs 13 dev AUC 0.8428 ECE 0.1271 Brier 0.1730
+  [36/45] {'lr': 0.01, 'weight_decay': 0.0001, 'alpha': 0.5, 'hidden': 256} epochs 13 dev AUC 0.8599 ECE 0.1566 Brier 0.1719
+  [37/45] {'lr': 0.01, 'weight_decay': 0.0001, 'alpha': 1.0, 'hidden': 256} epochs 13 dev AUC 0.8607 ECE 0.0772 Brier 0.1502
+  [38/45] {'lr': 0.01, 'weight_decay': 0.0001, 'alpha': 2.0, 'hidden': 256} epochs 13 dev AUC 0.8591 ECE 0.0545 Brier 0.1450
+  [39/45] {'lr': 0.01, 'weight_decay': 0.0001, 'alpha': 4.0, 'hidden': 256} epochs 13 dev AUC 0.8559 ECE 0.0831 Brier 0.1516
+  [40/45] {'lr': 0.01, 'weight_decay': 0.0001, 'alpha': 8.0, 'hidden': 256} epochs 13 dev AUC 0.8428 ECE 0.1270 Brier 0.1730
+  [41/45] {'lr': 0.01, 'weight_decay': 0.001, 'alpha': 0.5, 'hidden': 256} epochs 13 dev AUC 0.8603 ECE 0.1571 Brier 0.1716
+  [42/45] {'lr': 0.01, 'weight_decay': 0.001, 'alpha': 1.0, 'hidden': 256} epochs 13 dev AUC 0.8609 ECE 0.0777 Brier 0.1500
+  [43/45] {'lr': 0.01, 'weight_decay': 0.001, 'alpha': 2.0, 'hidden': 256} epochs 13 dev AUC 0.8591 ECE 0.0535 Brier 0.1448
+  [44/45] {'lr': 0.01, 'weight_decay': 0.001, 'alpha': 4.0, 'hidden': 256} epochs 13 dev AUC 0.8559 ECE 0.0828 Brier 0.1516
+  [45/45] {'lr': 0.01, 'weight_decay': 0.001, 'alpha': 8.0, 'hidden': 256} epochs 13 dev AUC 0.8430 ECE 0.1267 Brier 0.1728
+best config {'lr': 0.0001, 'weight_decay': 0, 'alpha': 2.0, 'hidden': 256} (dev Brier 0.1398)
+trained 84 epochs, best dev loss 0.4738
+dev full accuracy 0.8725; picked tau = 0.85
+
+gsm8k_test: full accuracy 0.8476, probe AUC 0.856 ECE 0.038 Brier 0.149
+  tau 0.5    acc 0.8249  tokens    779.2  reduction 0.669
+  tau 0.6    acc 0.8309  tokens    847.5  reduction 0.640
+  tau 0.7    acc 0.8324  tokens    956.7  reduction 0.594
+  tau 0.8    acc 0.8370  tokens   1122.3  reduction 0.523
+  tau 0.85   acc 0.8431  tokens   1241.1  reduction 0.473  <- dev-picked
+  tau 0.9    acc 0.8491  tokens   1450.0  reduction 0.384
+  tau 0.95   acc 0.8514  tokens   1876.4  reduction 0.203
+  tau 0.975  acc 0.8476  tokens   2209.1  reduction 0.062
+  tau 0.99   acc 0.8476  tokens   2335.5  reduction 0.008
+
+math500_test: full accuracy 0.8520, probe AUC 0.795 ECE 0.076 Brier 0.194
+  tau 0.5    acc 0.7800  tokens   2136.5  reduction 0.563
+  tau 0.6    acc 0.7900  tokens   2289.4  reduction 0.531
+  tau 0.7    acc 0.8060  tokens   2527.2  reduction 0.483
+  tau 0.8    acc 0.8160  tokens   2871.4  reduction 0.412
+  tau 0.85   acc 0.8260  tokens   3100.5  reduction 0.365  <- dev-picked
+  tau 0.9    acc 0.8360  tokens   3560.6  reduction 0.271
+  tau 0.95   acc 0.8400  tokens   4170.2  reduction 0.146
+  tau 0.975  acc 0.8480  tokens   4595.5  reduction 0.059
+  tau 0.99   acc 0.8520  tokens   4844.3  reduction 0.008
+
+aime2024_test: full accuracy 0.3000, probe AUC 0.764 ECE 0.080 Brier 0.162
+  tau 0.5    acc 0.2667  tokens   9191.6  reduction 0.213
+  tau 0.6    acc 0.2667  tokens   9884.7  reduction 0.154
+  tau 0.7    acc 0.3333  tokens  10544.7  reduction 0.098
+  tau 0.8    acc 0.3333  tokens  11046.1  reduction 0.055
+  tau 0.85   acc 0.3000  tokens  11517.6  reduction 0.014  <- dev-picked
+  tau 0.9    acc 0.3000  tokens  11616.8  reduction 0.006
+  tau 0.95   acc 0.3000  tokens  11666.9  reduction 0.002
+  tau 0.975  acc 0.3000  tokens  11666.9  reduction 0.002
+  tau 0.99   acc 0.3000  tokens  11684.6  reduction 0.000
+
+wrote results/probe_linear_wide/summary.json

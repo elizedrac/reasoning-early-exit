@@ -1,0 +1,66 @@
+train 20873 chunks, dev 4254, 1536 features (0s)
+  [1/27] {'lr': 0.0001, 'weight_decay': 0, 'alpha': 0.5} {'epochs': 27} dev AUC 0.8688 ECE 0.1699 Brier 0.1713 (1s)
+  [2/27] {'lr': 0.0001, 'weight_decay': 0, 'alpha': 1.0} {'epochs': 61} dev AUC 0.8618 ECE 0.1156 Brier 0.1548 (2s)
+  [3/27] {'lr': 0.0001, 'weight_decay': 0, 'alpha': 2.0} {'epochs': 116} dev AUC 0.8591 ECE 0.0468 Brier 0.1432 (3s)
+  [4/27] {'lr': 0.0001, 'weight_decay': 0.0001, 'alpha': 0.5} {'epochs': 27} dev AUC 0.8624 ECE 0.1705 Brier 0.1748 (4s)
+  [5/27] {'lr': 0.0001, 'weight_decay': 0.0001, 'alpha': 1.0} {'epochs': 61} dev AUC 0.8618 ECE 0.1156 Brier 0.1548 (4s)
+  [6/27] {'lr': 0.0001, 'weight_decay': 0.0001, 'alpha': 2.0} {'epochs': 116} dev AUC 0.8591 ECE 0.0468 Brier 0.1432 (5s)
+  [7/27] {'lr': 0.0001, 'weight_decay': 0.001, 'alpha': 0.5} {'epochs': 27} dev AUC 0.8624 ECE 0.1705 Brier 0.1748 (6s)
+  [8/27] {'lr': 0.0001, 'weight_decay': 0.001, 'alpha': 1.0} {'epochs': 61} dev AUC 0.8619 ECE 0.1157 Brier 0.1547 (6s)
+  [9/27] {'lr': 0.0001, 'weight_decay': 0.001, 'alpha': 2.0} {'epochs': 116} dev AUC 0.8592 ECE 0.0466 Brier 0.1431 (8s)
+  [10/27] {'lr': 0.001, 'weight_decay': 0, 'alpha': 0.5} {'epochs': 12} dev AUC 0.8620 ECE 0.1722 Brier 0.1771 (8s)
+  [11/27] {'lr': 0.001, 'weight_decay': 0, 'alpha': 1.0} {'epochs': 18} dev AUC 0.8629 ECE 0.1058 Brier 0.1523 (8s)
+  [12/27] {'lr': 0.001, 'weight_decay': 0, 'alpha': 2.0} {'epochs': 37} dev AUC 0.8568 ECE 0.0358 Brier 0.1439 (8s)
+  [13/27] {'lr': 0.001, 'weight_decay': 0.0001, 'alpha': 0.5} {'epochs': 13} dev AUC 0.8630 ECE 0.1722 Brier 0.1759 (9s)
+  [14/27] {'lr': 0.001, 'weight_decay': 0.0001, 'alpha': 1.0} {'epochs': 18} dev AUC 0.8623 ECE 0.1060 Brier 0.1528 (9s)
+  [15/27] {'lr': 0.001, 'weight_decay': 0.0001, 'alpha': 2.0} {'epochs': 37} dev AUC 0.8568 ECE 0.0358 Brier 0.1439 (9s)
+  [16/27] {'lr': 0.001, 'weight_decay': 0.001, 'alpha': 0.5} {'epochs': 13} dev AUC 0.8630 ECE 0.1723 Brier 0.1759 (9s)
+  [17/27] {'lr': 0.001, 'weight_decay': 0.001, 'alpha': 1.0} {'epochs': 18} dev AUC 0.8624 ECE 0.1062 Brier 0.1527 (9s)
+  [18/27] {'lr': 0.001, 'weight_decay': 0.001, 'alpha': 2.0} {'epochs': 37} dev AUC 0.8571 ECE 0.0329 Brier 0.1437 (10s)
+  [19/27] {'lr': 0.01, 'weight_decay': 0, 'alpha': 0.5} {'epochs': 13} dev AUC 0.8579 ECE 0.1816 Brier 0.1848 (10s)
+  [20/27] {'lr': 0.01, 'weight_decay': 0, 'alpha': 1.0} {'epochs': 13} dev AUC 0.8590 ECE 0.1003 Brier 0.1569 (10s)
+  [21/27] {'lr': 0.01, 'weight_decay': 0, 'alpha': 2.0} {'epochs': 13} dev AUC 0.8573 ECE 0.0454 Brier 0.1463 (10s)
+  [22/27] {'lr': 0.01, 'weight_decay': 0.0001, 'alpha': 0.5} {'epochs': 13} dev AUC 0.8577 ECE 0.1836 Brier 0.1863 (10s)
+  [23/27] {'lr': 0.01, 'weight_decay': 0.0001, 'alpha': 1.0} {'epochs': 13} dev AUC 0.8591 ECE 0.1003 Brier 0.1569 (11s)
+  [24/27] {'lr': 0.01, 'weight_decay': 0.0001, 'alpha': 2.0} {'epochs': 13} dev AUC 0.8573 ECE 0.0453 Brier 0.1463 (11s)
+  [25/27] {'lr': 0.01, 'weight_decay': 0.001, 'alpha': 0.5} {'epochs': 13} dev AUC 0.8579 ECE 0.1842 Brier 0.1863 (11s)
+  [26/27] {'lr': 0.01, 'weight_decay': 0.001, 'alpha': 1.0} {'epochs': 13} dev AUC 0.8593 ECE 0.1009 Brier 0.1567 (11s)
+  [27/27] {'lr': 0.01, 'weight_decay': 0.001, 'alpha': 2.0} {'epochs': 13} dev AUC 0.8575 ECE 0.0447 Brier 0.1462 (11s)
+best config {'lr': 0.0001, 'weight_decay': 0.001, 'alpha': 2.0} (dev Brier 0.1431)
+dev full accuracy 0.8725; picked tau = 0.9
+
+gsm8k_test: full accuracy 0.8476, probe AUC 0.853 ECE 0.031 Brier 0.150
+  tau 0.5    acc 0.8287  tokens    799.9  reduction 0.660
+  tau 0.6    acc 0.8317  tokens    847.3  reduction 0.640
+  tau 0.7    acc 0.8332  tokens    947.3  reduction 0.598
+  tau 0.8    acc 0.8400  tokens   1149.9  reduction 0.512
+  tau 0.85   acc 0.8461  tokens   1264.8  reduction 0.463
+  tau 0.9    acc 0.8476  tokens   1491.5  reduction 0.366  <- dev-picked
+  tau 0.95   acc 0.8499  tokens   1884.5  reduction 0.199
+  tau 0.975  acc 0.8484  tokens   2186.7  reduction 0.071
+  tau 0.99   acc 0.8476  tokens   2326.5  reduction 0.012
+
+math500_test: full accuracy 0.8520, probe AUC 0.792 ECE 0.083 Brier 0.194
+  tau 0.5    acc 0.7700  tokens   2032.0  reduction 0.584
+  tau 0.6    acc 0.7800  tokens   2294.1  reduction 0.530
+  tau 0.7    acc 0.7960  tokens   2549.6  reduction 0.478
+  tau 0.8    acc 0.8100  tokens   2895.5  reduction 0.407
+  tau 0.85   acc 0.8220  tokens   3144.1  reduction 0.356
+  tau 0.9    acc 0.8340  tokens   3528.5  reduction 0.278  <- dev-picked
+  tau 0.95   acc 0.8380  tokens   4082.9  reduction 0.164
+  tau 0.975  acc 0.8500  tokens   4524.0  reduction 0.074
+  tau 0.99   acc 0.8520  tokens   4810.0  reduction 0.015
+
+aime2024_test: full accuracy 0.3000, probe AUC 0.794 ECE 0.082 Brier 0.164
+  tau 0.5    acc 0.2333  tokens   9548.4  reduction 0.183
+  tau 0.6    acc 0.2667  tokens   9663.1  reduction 0.173
+  tau 0.7    acc 0.3000  tokens  11008.4  reduction 0.058
+  tau 0.8    acc 0.3000  tokens  11039.7  reduction 0.055
+  tau 0.85   acc 0.3000  tokens  11140.1  reduction 0.047
+  tau 0.9    acc 0.3000  tokens  11241.4  reduction 0.038  <- dev-picked
+  tau 0.95   acc 0.3000  tokens  11579.3  reduction 0.009
+  tau 0.975  acc 0.3000  tokens  11684.6  reduction 0.000
+  tau 0.99   acc 0.3000  tokens  11684.6  reduction 0.000
+
+wrote results/sae/mlp_L24/summary.json (0.4 min)
+.venv/bin/python extensions/sae-probe.py train --data "$D" --layer 24  $f     33.34s user 1.35s system 136% cpu 25.436 total

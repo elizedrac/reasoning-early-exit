@@ -37,6 +37,12 @@ positions). X is then [num_chunks, len(mlp_layers), 1536], `layers` holds the de
 indices N (0-based) and the shard gains signal = "mlp". Write to a separate folder, e.g. mlp/;
 mixing signals in one folder is refused.
 
+--position last-nonblank (chunk-end mode only): take the vector at the last token of the chunk
+whose decoded text is not only whitespace (e.g. skip a final "\n\n" token) instead of the chunk's
+last token. meta "end_token" is unchanged (early exit still stops at the chunk end); meta gains
+"pos_token" (generated tokens up to and including the token used) and the shard gains
+position = "last-nonblank". Default: chunk-end.
+
 Devices: --device cuda (float16), mps (float16 on Apple silicon), cpu (float32). If a trace's
 vectors contain NaN/inf in float16, that trace is rerun in float32.
 
@@ -117,13 +123,15 @@ def chunk_vectors(model, ids, positions, layers, n_layers, device, mlp_layers=No
     return x
 
 
-def existing_shards(out_dir, every, signal="hidden"):
+def existing_shards(out_dir, every, signal="hidden", position="chunk-end"):
     paths = sorted(glob.glob(os.path.join(out_dir, "shard_*.pt")))
     done = set()
     for path in paths:
         shard = torch.load(path, weights_only=False)
         assert shard.get("signal", "hidden") == signal, \
             f"{path} has signal={shard.get('signal', 'hidden')} but this run saves {signal}; use another --out-dir"
+        assert shard.get("position", "chunk-end") == position, \
+            f"{path} has position={shard.get('position', 'chunk-end')} but this run uses {position}; use another --out-dir"
         # Old shards have no "every" key and are chunk-end shards.
         assert shard.get("every", 0) == every, \
             f"{path} has every={shard.get('every', 0)} but this run uses every={every}; use another --out-dir"
@@ -144,6 +152,15 @@ def answered_end_token(rec, tok):
     return char_to_token(rec["trace"], token_byte_ends(tok, rec["token_ids"]), spans[last][1])
 
 
+def last_nonblank(tok, token_ids, start, end):
+    """Generated-token count t in (start, end] of the last token whose decoded text is not only
+    whitespace; end itself if every token in the span is blank."""
+    for t in range(end, start, -1):
+        if tok.decode([token_ids[t - 1]]).strip():
+            return t
+    return end
+
+
 def token_positions(c, every, n_prompt, n_ids, end):
     """Generated-token counts t = every, 2*every, ... with start_token < t <= end, plus end itself
     (the token at index t - 1 lies in the chunk's span). end is the chunk's end_token, or the
@@ -153,13 +170,15 @@ def token_positions(c, every, n_prompt, n_ids, end):
     return [(t, n_prompt + t - 1) for t in ts if n_prompt + t - 1 < n_ids]
 
 
-def save_shard(out_dir, idx, X, meta, trace_ids, layers, every, signal="hidden"):
+def save_shard(out_dir, idx, X, meta, trace_ids, layers, every, signal="hidden", position="chunk-end"):
     path = os.path.join(out_dir, f"shard_{idx:05d}.pt")
     dim = X[0].shape[-1] if X else 0
     data = {"X": torch.cat(X) if X else torch.zeros(0, len(layers), dim, dtype=torch.float16),
             "layers": layers, "meta": meta, "trace_ids": trace_ids, "every": every}
     if signal != "hidden":
         data["signal"] = signal  # chunk-end and --every shards keep their original keys
+    if position != "chunk-end":
+        data["position"] = position
     torch.save(data, path + ".tmp")
     os.replace(path + ".tmp", path)  # never leave a half-written shard
     return path, data["X"].shape
@@ -179,6 +198,8 @@ def main():
                    help="save the state every N generated tokens inside labeled chunks (0 = chunk ends only)")
     p.add_argument("--mlp-layers", type=int, nargs="+", default=None,
                    help="save MLP block outputs of these decoder layers (0-based) instead of hidden states")
+    p.add_argument("--position", choices=["chunk-end", "last-nonblank"], default="chunk-end",
+                   help="chunk-end mode: use the chunk's last token, or its last non-whitespace token")
     p.add_argument("--cpu-smoke-test", action="store_true",
                    help="CPU, float32 compute, 2 traces, --max-len 512")
     args = p.parse_args()
@@ -196,14 +217,17 @@ def main():
     if args.shard_size is None:
         args.shard_size = 25 if args.every else 50  # --every shards are ~(tokens / N) times bigger
     keys = TOKEN_META_KEYS if args.every else META_KEYS
+    if args.position != "chunk-end":
+        keys = keys + ["pos_token"]
     os.makedirs(args.out_dir, exist_ok=True)
     signal = "mlp" if args.mlp_layers else "hidden"
-    shard_idx, done = existing_shards(args.out_dir, args.every, signal)
+    assert not (args.every and args.position != "chunk-end"), "--position is for chunk-end mode only"
+    shard_idx, done = existing_shards(args.out_dir, args.every, signal, args.position)
     print(f"{len(done)} traces already extracted in {shard_idx} shards")
 
     model = load_model(device, dtype)
     fp32_model = None  # loaded on first NaN/inf
-    if args.every:
+    if args.every or args.position != "chunk-end":
         from transformers import AutoTokenizer
         tok = AutoTokenizer.from_pretrained(MODEL)
     n_layers = model.config.num_hidden_layers
@@ -248,12 +272,15 @@ def main():
                         positions.append(pos)
                         rows.append((c, t))
                     continue
-                pos = n_prompt + c["end_token"] - 1
+                t = c["end_token"]
+                if args.position == "last-nonblank" and t > 0:
+                    t = last_nonblank(tok, rec["token_ids"], c["start_token"], t)
+                pos = n_prompt + t - 1
                 if pos >= len(ids) or c["end_token"] == 0:
                     n_skipped_chunks += 1
                     continue
                 positions.append(pos)
-                rows.append((c, c["end_token"]))
+                rows.append((c, t))
 
             if positions:
                 x = chunk_vectors(model, ids, positions, layers, n_layers, device, args.mlp_layers)
@@ -272,13 +299,13 @@ def main():
             trace_ids.append(rec["id"])
 
             if len(trace_ids) >= args.shard_size:
-                path, shape = save_shard(args.out_dir, shard_idx, X, meta, trace_ids, layers, args.every, signal)
+                path, shape = save_shard(args.out_dir, shard_idx, X, meta, trace_ids, layers, args.every, signal, args.position)
                 print(f"wrote {path} X={tuple(shape)} ({(time.time() - t0) / 60:.1f} min)", flush=True)
                 shard_idx += 1
                 X, meta, trace_ids = [], {k: [] for k in keys}, []
 
     if trace_ids:
-        path, shape = save_shard(args.out_dir, shard_idx, X, meta, trace_ids, layers, args.every, signal)
+        path, shape = save_shard(args.out_dir, shard_idx, X, meta, trace_ids, layers, args.every, signal, args.position)
         print(f"wrote {path} X={tuple(shape)}")
     if n_fp32_reruns:
         print(f"{n_fp32_reruns} traces rerun in float32 after NaN/inf in float16")

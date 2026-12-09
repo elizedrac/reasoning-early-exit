@@ -1,0 +1,9 @@
+{
+  "question": "Does the SAE reconstruct MLP outputs better at the last non-whitespace token of a chunk than at the chunk's last token?",
+  "rows": "first 20 gsm8k_dev traces, 197 chunk-end rows",
+  "chunk_end": {"8": {"fvu": 0.8031, "mean_cosine": 0.6092}, "16": {"fvu": 0.7400, "mean_cosine": 0.6544}, "24": {"fvu": 0.6710, "mean_cosine": 0.7527}},
+  "last_nonblank": {"8": {"fvu": 0.7938, "mean_cosine": 0.6102}, "16": {"fvu": 0.7382, "mean_cosine": 0.6540}, "24": {"fvu": 0.6627, "mean_cosine": 0.7536}},
+  "rows_shifted": 3,
+  "note": "The tokenizer merges punctuation with the newlines ('.\\n\\n' is one token in 154 of 197 rows), so the last token is whitespace-only in only 3 rows and the position barely moves.",
+  "decision": "chunk-end (FVU at layer 24 improves by only 0.008, below the 0.1 threshold)"
+}

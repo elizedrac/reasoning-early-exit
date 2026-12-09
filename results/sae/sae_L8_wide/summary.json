@@ -1,0 +1,799 @@
+{
+  "args": {
+    "cmd": "train",
+    "data": "/Users/elizedracopoulos/Library/CloudStorage/GoogleDrive-elizedrac@gmail.com/My Drive/cis530",
+    "device": "cpu",
+    "layer": 8,
+    "features": "sae",
+    "trainer": "sklearn",
+    "alphas": [
+      0.5,
+      1.0,
+      2.0,
+      4.0,
+      8.0
+    ],
+    "train": [
+      "gsm8k_train",
+      "math_train"
+    ],
+    "dev": [
+      "gsm8k_dev",
+      "math_dev"
+    ],
+    "test": [
+      "gsm8k_test",
+      "math500_test",
+      "aime2024_test"
+    ],
+    "tune": true,
+    "C": 0.1,
+    "alpha": 1.0,
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "tau": [
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.85,
+      0.9,
+      0.95,
+      0.975,
+      0.99
+    ],
+    "max_drop": 0.01,
+    "write_preds": false,
+    "out_dir": "results/sae/sae_L8_wide"
+  },
+  "config": {
+    "C": 0.01,
+    "alpha": 2.0
+  },
+  "grid": [
+    {
+      "C": 0.003,
+      "alpha": 0.5,
+      "nonzero": 38,
+      "dev_roc_auc": 0.7515702242675133,
+      "dev_ece": 0.2683209130123099,
+      "dev_brier": 0.25663193119833794
+    },
+    {
+      "C": 0.003,
+      "alpha": 1.0,
+      "nonzero": 58,
+      "dev_roc_auc": 0.7739315391262409,
+      "dev_ece": 0.14167565863953163,
+      "dev_brier": 0.19716773131832177
+    },
+    {
+      "C": 0.003,
+      "alpha": 2.0,
+      "nonzero": 104,
+      "dev_roc_auc": 0.7839164422651823,
+      "dev_ece": 0.03939453384390489,
+      "dev_brier": 0.17383876511855992
+    },
+    {
+      "C": 0.003,
+      "alpha": 4.0,
+      "nonzero": 156,
+      "dev_roc_auc": 0.7863060668783408,
+      "dev_ece": 0.09447892870690158,
+      "dev_brier": 0.18537922127032347
+    },
+    {
+      "C": 0.003,
+      "alpha": 8.0,
+      "nonzero": 236,
+      "dev_roc_auc": 0.7871327518990395,
+      "dev_ece": 0.17688442775324334,
+      "dev_brier": 0.21488879146712508
+    },
+    {
+      "C": 0.01,
+      "alpha": 0.5,
+      "nonzero": 278,
+      "dev_roc_auc": 0.7870977101000763,
+      "dev_ece": 0.24449858163064417,
+      "dev_brier": 0.23318632475264597
+    },
+    {
+      "C": 0.01,
+      "alpha": 1.0,
+      "nonzero": 636,
+      "dev_roc_auc": 0.7979439632651422,
+      "dev_ece": 0.12469426318256997,
+      "dev_brier": 0.18421576391260838
+    },
+    {
+      "C": 0.01,
+      "alpha": 2.0,
+      "nonzero": 1370,
+      "dev_roc_auc": 0.7984604216068485,
+      "dev_ece": 0.026502801287298584,
+      "dev_brier": 0.16959162412376608
+    },
+    {
+      "C": 0.01,
+      "alpha": 4.0,
+      "nonzero": 2160,
+      "dev_roc_auc": 0.7930737811985049,
+      "dev_ece": 0.09187497846038137,
+      "dev_brier": 0.18056996362742964
+    },
+    {
+      "C": 0.01,
+      "alpha": 8.0,
+      "nonzero": 2748,
+      "dev_roc_auc": 0.7863221434025963,
+      "dev_ece": 0.15142731842779478,
+      "dev_brier": 0.2017691939938144
+    },
+    {
+      "C": 0.03,
+      "alpha": 0.5,
+      "nonzero": 2320,
+      "dev_roc_auc": 0.7885283951609663,
+      "dev_ece": 0.20546161671971794,
+      "dev_brier": 0.2191285810135611
+    },
+    {
+      "C": 0.03,
+      "alpha": 1.0,
+      "nonzero": 3438,
+      "dev_roc_auc": 0.7795534242996663,
+      "dev_ece": 0.10227762588572417,
+      "dev_brier": 0.19331850773687728
+    },
+    {
+      "C": 0.03,
+      "alpha": 2.0,
+      "nonzero": 4257,
+      "dev_roc_auc": 0.7700559664000644,
+      "dev_ece": 0.09421405739322165,
+      "dev_brier": 0.1914175529017886
+    },
+    {
+      "C": 0.03,
+      "alpha": 4.0,
+      "nonzero": 4766,
+      "dev_roc_auc": 0.7592912262368876,
+      "dev_ece": 0.1292463278354899,
+      "dev_brier": 0.20230598666094984
+    },
+    {
+      "C": 0.03,
+      "alpha": 8.0,
+      "nonzero": 5093,
+      "dev_roc_auc": 0.7511479643101162,
+      "dev_ece": 0.16818629205331237,
+      "dev_brier": 0.21615216197477125
+    },
+    {
+      "C": 0.1,
+      "alpha": 0.5,
+      "nonzero": 5196,
+      "dev_roc_auc": 0.7449120312688398,
+      "dev_ece": 0.18511574711484988,
+      "dev_brier": 0.2353019950972571
+    },
+    {
+      "C": 0.1,
+      "alpha": 1.0,
+      "nonzero": 5805,
+      "dev_roc_auc": 0.7336860958160847,
+      "dev_ece": 0.15871102498754822,
+      "dev_brier": 0.2267259946303425
+    },
+    {
+      "C": 0.1,
+      "alpha": 2.0,
+      "nonzero": 6198,
+      "dev_roc_auc": 0.7249359450986697,
+      "dev_ece": 0.16895864723594478,
+      "dev_brier": 0.22867964112658634
+    },
+    {
+      "C": 0.1,
+      "alpha": 4.0,
+      "nonzero": 6393,
+      "dev_roc_auc": 0.719369950966601,
+      "dev_ece": 0.18858770064501612,
+      "dev_brier": 0.23466243539585413
+    },
+    {
+      "C": 0.1,
+      "alpha": 8.0,
+      "nonzero": 6535,
+      "dev_roc_auc": 0.7149966339777339,
+      "dev_ece": 0.21062432397617073,
+      "dev_brier": 0.2429558400992536
+    },
+    {
+      "C": 0.3,
+      "alpha": 0.5,
+      "nonzero": 6546,
+      "dev_roc_auc": 0.708318847715124,
+      "dev_ece": 0.22173867004329265,
+      "dev_brier": 0.26066061548097885
+    },
+    {
+      "C": 0.3,
+      "alpha": 1.0,
+      "nonzero": 6898,
+      "dev_roc_auc": 0.7002019613359591,
+      "dev_ece": 0.22574555033434265,
+      "dev_brier": 0.2611663229095172
+    },
+    {
+      "C": 0.3,
+      "alpha": 2.0,
+      "nonzero": 7046,
+      "dev_roc_auc": 0.6923185613520357,
+      "dev_ece": 0.23365731924192462,
+      "dev_brier": 0.26565450768297744
+    },
+    {
+      "C": 0.3,
+      "alpha": 4.0,
+      "nonzero": 7073,
+      "dev_roc_auc": 0.686937321651059,
+      "dev_ece": 0.24372565903832286,
+      "dev_brier": 0.27112663978676976
+    },
+    {
+      "C": 0.3,
+      "alpha": 8.0,
+      "nonzero": 7105,
+      "dev_roc_auc": 0.6836598458663238,
+      "dev_ece": 0.25578903649885704,
+      "dev_brier": 0.27698325325634404
+    }
+  ],
+  "dev_full_accuracy": 0.8725,
+  "best_tau": 0.85,
+  "dev_probe": {
+    "roc_auc": 0.7984604216068485,
+    "ece": 0.026502801287298584,
+    "brier": 0.16959162412376608
+  },
+  "dev": {
+    "0.5": {
+      "n": 400,
+      "accuracy": 0.7375,
+      "avg_tokens": 971.93,
+      "token_reduction": 0.7193992922405574,
+      "roc_auc": 0.7984604216068485,
+      "ece": 0.026502801287298584,
+      "brier": 0.16959162412376608
+    },
+    "0.6": {
+      "n": 400,
+      "accuracy": 0.76,
+      "avg_tokens": 1069.2225,
+      "token_reduction": 0.691310495352216,
+      "roc_auc": 0.7984604216068485,
+      "ece": 0.026502801287298584,
+      "brier": 0.16959162412376608
+    },
+    "0.7": {
+      "n": 400,
+      "accuracy": 0.7875,
+      "avg_tokens": 1193.82,
+      "token_reduction": 0.6553386180719005,
+      "roc_auc": 0.7984604216068485,
+      "ece": 0.026502801287298584,
+      "brier": 0.16959162412376608
+    },
+    "0.8": {
+      "n": 400,
+      "accuracy": 0.835,
+      "avg_tokens": 1525.2575,
+      "token_reduction": 0.5596510715633862,
+      "roc_auc": 0.7984604216068485,
+      "ece": 0.026502801287298584,
+      "brier": 0.16959162412376608
+    },
+    "0.85": {
+      "n": 400,
+      "accuracy": 0.8625,
+      "avg_tokens": 1794.9975,
+      "token_reduction": 0.4817758800258968,
+      "roc_auc": 0.7984604216068485,
+      "ece": 0.026502801287298584,
+      "brier": 0.16959162412376608
+    },
+    "0.9": {
+      "n": 400,
+      "accuracy": 0.8625,
+      "avg_tokens": 2322.68,
+      "token_reduction": 0.3294314900263371,
+      "roc_auc": 0.7984604216068485,
+      "ece": 0.026502801287298584,
+      "brier": 0.16959162412376608
+    },
+    "0.95": {
+      "n": 400,
+      "accuracy": 0.87,
+      "avg_tokens": 2947.34,
+      "token_reduction": 0.14908924510230614,
+      "roc_auc": 0.7984604216068485,
+      "ece": 0.026502801287298584,
+      "brier": 0.16959162412376608
+    },
+    "0.975": {
+      "n": 400,
+      "accuracy": 0.8725,
+      "avg_tokens": 3308.0075,
+      "token_reduction": 0.044962861755944994,
+      "roc_auc": 0.7984604216068485,
+      "ece": 0.026502801287298584,
+      "brier": 0.16959162412376608
+    },
+    "0.99": {
+      "n": 400,
+      "accuracy": 0.8725,
+      "avg_tokens": 3462.4875,
+      "token_reduction": 0.0003637678554802015,
+      "roc_auc": 0.7984604216068485,
+      "ece": 0.026502801287298584,
+      "brier": 0.16959162412376608
+    }
+  },
+  "test": {
+    "gsm8k_test": {
+      "full_accuracy": 0.8476118271417741,
+      "probe": {
+        "roc_auc": 0.7868971412782535,
+        "ece": 0.05536937715548157,
+        "brier": 0.18163903370399462
+      },
+      "0.5": {
+        "accuracy": 0.7285822592873389,
+        "avg_tokens": 611.9567854435178,
+        "token_reduction": 0.7400381132246835
+      },
+      "0.6": {
+        "accuracy": 0.7407126611068992,
+        "avg_tokens": 671.0,
+        "token_reduction": 0.7149563005501844
+      },
+      "0.7": {
+        "accuracy": 0.7626990144048522,
+        "avg_tokens": 776.7202426080364,
+        "token_reduction": 0.6700458846638555
+      },
+      "0.8": {
+        "accuracy": 0.8066717210007581,
+        "avg_tokens": 1014.1956027293404,
+        "token_reduction": 0.5691653255324789
+      },
+      "0.85": {
+        "accuracy": 0.824109173616376,
+        "avg_tokens": 1172.4048521607278,
+        "token_reduction": 0.501957352737991
+      },
+      "0.9": {
+        "accuracy": 0.8430629264594389,
+        "avg_tokens": 1510.9924184988627,
+        "token_reduction": 0.35812389149099877
+      },
+      "0.95": {
+        "accuracy": 0.8506444275966641,
+        "avg_tokens": 1943.6171341925701,
+        "token_reduction": 0.17434304285499425
+      },
+      "0.975": {
+        "accuracy": 0.846095526914329,
+        "avg_tokens": 2261.9787717968156,
+        "token_reduction": 0.03910164353216905
+      },
+      "0.99": {
+        "accuracy": 0.8476118271417741,
+        "avg_tokens": 2352.7604245640637,
+        "token_reduction": 0.000537205161163179
+      }
+    },
+    "math500_test": {
+      "full_accuracy": 0.852,
+      "probe": {
+        "roc_auc": 0.7716296570578517,
+        "ece": 0.08354982714326725,
+        "brier": 0.1973349087567555
+      },
+      "0.5": {
+        "accuracy": 0.756,
+        "avg_tokens": 1641.638,
+        "token_reduction": 0.6639289190086624
+      },
+      "0.6": {
+        "accuracy": 0.758,
+        "avg_tokens": 1857.458,
+        "token_reduction": 0.619746912561717
+      },
+      "0.7": {
+        "accuracy": 0.786,
+        "avg_tokens": 2087.868,
+        "token_reduction": 0.5725780861997456
+      },
+      "0.8": {
+        "accuracy": 0.802,
+        "avg_tokens": 2600.008,
+        "token_reduction": 0.4677343609576985
+      },
+      "0.85": {
+        "accuracy": 0.824,
+        "avg_tokens": 2989.804,
+        "token_reduction": 0.3879365230140718
+      },
+      "0.9": {
+        "accuracy": 0.836,
+        "avg_tokens": 3599.31,
+        "token_reduction": 0.2631603297907752
+      },
+      "0.95": {
+        "accuracy": 0.842,
+        "avg_tokens": 4159.452,
+        "token_reduction": 0.14848978278306102
+      },
+      "0.975": {
+        "accuracy": 0.852,
+        "avg_tokens": 4729.04,
+        "token_reduction": 0.03188547971521416
+      },
+      "0.99": {
+        "accuracy": 0.852,
+        "avg_tokens": 4881.11,
+        "token_reduction": 0.0007541771464671942
+      }
+    },
+    "aime2024_test": {
+      "full_accuracy": 0.3,
+      "probe": {
+        "roc_auc": 0.7625118676251187,
+        "ece": 0.20459956252516906,
+        "brier": 0.20780311599981705
+      },
+      "0.5": {
+        "accuracy": 0.16666666666666666,
+        "avg_tokens": 6018.266666666666,
+        "token_reduction": 0.48494176111645204
+      },
+      "0.6": {
+        "accuracy": 0.2,
+        "avg_tokens": 7674.533333333334,
+        "token_reduction": 0.3431943378625488
+      },
+      "0.7": {
+        "accuracy": 0.23333333333333334,
+        "avg_tokens": 9117.133333333333,
+        "token_reduction": 0.21973303969030555
+      },
+      "0.8": {
+        "accuracy": 0.23333333333333334,
+        "avg_tokens": 10558.833333333334,
+        "token_reduction": 0.09634876575787577
+      },
+      "0.85": {
+        "accuracy": 0.3,
+        "avg_tokens": 11319.866666666667,
+        "token_reduction": 0.031217639121467244
+      },
+      "0.9": {
+        "accuracy": 0.3,
+        "avg_tokens": 11505.566666666668,
+        "token_reduction": 0.015324970973272567
+      },
+      "0.95": {
+        "accuracy": 0.3,
+        "avg_tokens": 11660.366666666667,
+        "token_reduction": 0.0020768017253429694
+      },
+      "0.975": {
+        "accuracy": 0.3,
+        "avg_tokens": 11660.366666666667,
+        "token_reduction": 0.0020768017253429694
+      },
+      "0.99": {
+        "accuracy": 0.3,
+        "avg_tokens": 11684.633333333333,
+        "token_reduction": 0.0
+      }
+    }
+  },
+  "top_features": [
+    {
+      "latent": 35043,
+      "weight": -0.3833813862912611,
+      "fire_rate": 0.680859746973201,
+      "frac_correct_when_firing": 0.5588744588744589,
+      "snippets": [
+        {
+          "id": "math-train-7320",
+          "k": 22,
+          "act": 16.0,
+          "correct": true,
+          "chunk_end": "n b = t.\n\nThen, cos(a - b) = c d + s t.\n\nSo, matrix becomes:\n\nRow 1: 1, c, c d + s t\n\nRow 2: c d + s t, 1, d\n\nRow 3: c, d, 1\n\nCompute the determinant:\n\n= 1*(1*1 - d*(c d + s t)) - c*((c d + s t)*1 - d"
+        },
+        {
+          "id": "math-train-4616",
+          "k": 3,
+          "act": 14.609375,
+          "correct": false,
+          "chunk_end": "6 -31= -77.\n\nSo, N(x)^7 \u2261-64x^4 -45x^3 -112x^2 -45x -77 mod d(x).\n\nBut x^4 \u2261-x^3 -2x^2 -x -1, so substitute:\n\nN(x)^7 \u2261-64*(-x^3 -2x^2 -x -1) -45x^3 -112x^2 -45x -77.\n\n=64x^3 +128x^2 +64x +64 -45x^3 -1"
+        },
+        {
+          "id": "test/intermediate_algebra/1197.json",
+          "k": 2,
+          "act": 14.6015625,
+          "correct": false,
+          "chunk_end": "- (720 / 720) = 8 - 1 = 7 \\).\n\nDenominator is \\( 8^2 - 1 = 64 - 1 = 63 \\).\n\nTherefore, \\( p(8) = 7 / 63 = 1/9 \\).\n\nSo, the answer is \\( \\boxed{\\dfrac{1}{9}} \\).\n\n**Final Answer**\n\\boxed{\\dfrac{1}{9}}\n"
+        }
+      ]
+    },
+    {
+      "latent": 9530,
+      "weight": 0.32867299228438424,
+      "fire_rate": 0.23076225456853944,
+      "frac_correct_when_firing": 0.7894478286500295,
+      "snippets": [
+        {
+          "id": "math-train-4009",
+          "k": 19,
+          "act": 7.09765625,
+          "correct": false,
+          "chunk_end": "g(14) = 99 \\) is indeed the minimal possible value, as it allows \\( g(x) \\) to be set in a way that all tenuous conditions are satisfied.\n\nTherefore, the minimal possible value of \\( g(14) \\) is 99.\n\n"
+        },
+        {
+          "id": "gsm8k-train-1137",
+          "k": 3,
+          "act": 7.078125,
+          "correct": true,
+          "chunk_end": "6, and 36 + 7 is 43. Yes, that's correct. And 9 + 43 is 52, which is the total. So, that checks out.\n\nI don't think I made any mistakes here. It seems pretty straightforward. So, James has 43 Oreos.\n\n"
+        },
+        {
+          "id": "gsm8k-test-676",
+          "k": 4,
+          "act": 7.07421875,
+          "correct": true,
+          "chunk_end": "ect.\n\nThird step: 720 minus 480 is 240. Correct.\n\nTotal investment: 480 + 480 + 240 = 1200. Correct.\n\nSo, all the steps check out. I think I've got it right. Therefore, Skyler's investment was $240.\n\n"
+        }
+      ]
+    },
+    {
+      "latent": 34607,
+      "weight": 0.23924594495291093,
+      "fire_rate": 0.198158980637555,
+      "frac_correct_when_firing": 0.7679633867276888,
+      "snippets": [
+        {
+          "id": "math-train-3402",
+          "k": 7,
+          "act": 5.484375,
+          "correct": true,
+          "chunk_end": "erefore, the set of all possible values of \\( f(x, y, z) \\) is the open interval from 1 to 2.\n\n**Final Answer**\nThe set of all possible values of \\( f(x, y, z) \\) is the open interval \\boxed{(1, 2)}.\n"
+        },
+        {
+          "id": "test/algebra/849.json",
+          "k": 61,
+          "act": 5.3984375,
+          "correct": false,
+          "chunk_end": "Alternatively, maybe I can think of it as 5*(|x|)^2, but that's not the case here because x is -2.\n\nWait, but in this case, x is -2, so |x|=2, so |x| squared is 4.\n\nSo, 5*4=20.\n\nSame.\n\n"
+        },
+        {
+          "id": "test/prealgebra/1139.json",
+          "k": 26,
+          "act": 5.18359375,
+          "correct": false,
+          "chunk_end": " 2*(3*(4*5)) +1:\n\nFirst, compute (4*5)=20.\n\nThen, (3*20)=60.\n\nThen, (2*60)=120.\n\nThen, 120 +1=121.\n\n5. (2*3)*(4*5) +1:\n\nFirst, compute (2*3)=6.\n\nThen, (4*5)=20.\n\nThen, (6*20)=120.\n\nThen, 120 +1=121.\n\n"
+        }
+      ]
+    },
+    {
+      "latent": 10605,
+      "weight": 0.2295513521533861,
+      "fire_rate": 0.016278964313245364,
+      "frac_correct_when_firing": 0.9930362116991643,
+      "snippets": [
+        {
+          "id": "math-train-1998",
+          "k": 299,
+          "act": 2.03125,
+          "correct": true,
+          "chunk_end": "Alternatively, maybe I can compute 15 choose 3 by using the formula for combinations, which is 15 choose 3 equals 455. \n\n"
+        },
+        {
+          "id": "math-train-1998",
+          "k": 308,
+          "act": 2.01171875,
+          "correct": true,
+          "chunk_end": "Alternatively, maybe I can compute 15 choose 3 by using the formula for combinations, which is 15 choose 3 equals 455. \n\n"
+        },
+        {
+          "id": "math-train-1998",
+          "k": 292,
+          "act": 1.9970703125,
+          "correct": true,
+          "chunk_end": "Alternatively, maybe I can compute 15 choose 3 by using the formula for combinations, which is 15 choose 3 equals 455. \n\n"
+        }
+      ]
+    },
+    {
+      "latent": 5391,
+      "weight": 0.21277798217722577,
+      "fire_rate": 0.02237790776765066,
+      "frac_correct_when_firing": 0.9361702127659575,
+      "snippets": [
+        {
+          "id": "gsm8k-train-6558",
+          "k": 214,
+          "act": 2.26953125,
+          "correct": true,
+          "chunk_end": "Alternatively, maybe I can think about it in terms of the time per trip. So, 20 minutes divided by 8 trips is 2.5 minutes per trip. So, 6 trips take 6*2.5=15 minutes.\n\n"
+        },
+        {
+          "id": "gsm8k-train-6558",
+          "k": 217,
+          "act": 2.216796875,
+          "correct": true,
+          "chunk_end": "Alternatively, maybe I can think about it in terms of the time per trip. So, 20 minutes divided by 8 trips is 2.5 minutes per trip. So, 6 trips take 6*2.5=15 minutes.\n\n"
+        },
+        {
+          "id": "gsm8k-train-6558",
+          "k": 216,
+          "act": 2.208984375,
+          "correct": true,
+          "chunk_end": "Alternatively, maybe I can think about it in terms of the time per trip. So, 20 minutes divided by 8 trips is 2.5 minutes per trip. So, 6 trips take 6*2.5=15 minutes.\n\n"
+        }
+      ]
+    },
+    {
+      "latent": 4725,
+      "weight": 0.21253632663797817,
+      "fire_rate": 0.1320455266857117,
+      "frac_correct_when_firing": 0.857657967032967,
+      "snippets": [
+        {
+          "id": "test/prealgebra/1139.json",
+          "k": 70,
+          "act": 2.25390625,
+          "correct": false,
+          "chunk_end": "xample, they have a different parenthesization, so 144 is a different value.\n\nTherefore, in the problem, the number of distinct values is 2.\n\nBut now, I'm getting stuck because I'm confusing myself.\n\n"
+        },
+        {
+          "id": "math-train-1231",
+          "k": 0,
+          "act": 2.189453125,
+          "correct": true,
+          "chunk_end": "} + \\sqrt[3]{4}}{1}\\). So, in this case, \\(A = 9\\), \\(B = 6\\), \\(C = 4\\), and \\(D = 1\\). Therefore, \\(A + B + C + D = 9 + 6 + 4 + 1 = 20\\).\n\nBut hold on, I feel like maybe I'm missing something here. "
+        },
+        {
+          "id": "math-train-1244",
+          "k": 2,
+          "act": 2.009765625,
+          "correct": true,
+          "chunk_end": "comes \\( 0 \\)\n3. So, quadratic equation is \\( z^2 - 12z + 7 = 0 \\)\n4. Using Vieta's formula, sum of roots is \\( -b/a = -(-12)/1 = 12 \\)\n\nYeah, that seems correct. I don't think I made a mistake here. "
+        }
+      ]
+    },
+    {
+      "latent": 6382,
+      "weight": 0.18826707704484422,
+      "fire_rate": 0.7591030698771142,
+      "frac_correct_when_firing": 0.6265941877482751,
+      "snippets": [
+        {
+          "id": "math-train-5226",
+          "k": 0,
+          "act": 3.767578125,
+          "correct": false,
+          "chunk_end": " let me apply that to the given binary number: 100101110010\u2082. I need to look at the last two digits. Let's count them. Starting from the right: the first two digits from the right are 0 and 1, right? "
+        },
+        {
+          "id": "gsm8k-test-154",
+          "k": 75,
+          "act": 3.39453125,
+          "correct": true,
+          "chunk_end": "ms like a lot.\n\nWait, but each week, he's attending to classes on five school days, each with either 1 or 2 hours.\n\nSo, 17 per week.\n\nSo, 17*16=272.\n\nSo, that's correct.\n\nBut let me see another way.\n\n"
+        },
+        {
+          "id": "math-train-2965",
+          "k": 5,
+          "act": 3.369140625,
+          "correct": false,
+          "chunk_end": "Wait, 38416 divided by 225.\n\nWait, 38416 \u00f7 16 = 2401\n\n225 \u00f7 16 is not an integer, so no.\n\n"
+        }
+      ]
+    },
+    {
+      "latent": 9996,
+      "weight": 0.16136309549850475,
+      "fire_rate": 0.2926585952024668,
+      "frac_correct_when_firing": 0.6523861171366594,
+      "snippets": [
+        {
+          "id": "gsm8k-train-2665",
+          "k": 1,
+          "act": 3.529296875,
+          "correct": true,
+          "chunk_end": "then each hour he's catching 2.5 fish. So, over 12 hours, 12 times 2.5 is 30. Yeah, that makes sense. Each hour, he's catching half a fish, so over 12 hours, it's 6 half-fishes, which is 3 full fish. "
+        },
+        {
+          "id": "gsm8k-test-120",
+          "k": 16,
+          "act": 3.40625,
+          "correct": true,
+          "chunk_end": "Wait, but just to double-check, maybe I can think of it as 2 pads per week, which is 2*30=60 sheets per week, so 60*4=240. "
+        },
+        {
+          "id": "gsm8k-test-886",
+          "k": 5,
+          "act": 3.357421875,
+          "correct": true,
+          "chunk_end": "it's phrased is a bit ambiguous. It could be interpreted as 20% of the microphones can't fit into pairs after arranging the rest, which would mean 20% of 50 is 10, so 50 - 10 = 40, which is 20 pairs. "
+        }
+      ]
+    },
+    {
+      "latent": 12973,
+      "weight": 0.15906043115480945,
+      "fire_rate": 0.08080533260780846,
+      "frac_correct_when_firing": 0.9076879910213244,
+      "snippets": [
+        {
+          "id": "gsm8k-test-1176",
+          "k": 17,
+          "act": 2.96875,
+          "correct": false,
+          "chunk_end": "se 20% for 5 days before he has to recycle the original piece.\n\nTherefore, the answer is 5 days.\n\n**Final Answer**\nThe teacher has \\boxed{5} days before he has to recycle the original piece of chalk.\n"
+        },
+        {
+          "id": "math-train-5367",
+          "k": 15,
+          "act": 2.662109375,
+          "correct": true,
+          "chunk_end": "Wait, so the value of A is 20.\n\n**Final Answer**\nThe value of \\( A \\) is \\boxed{20}.\n"
+        },
+        {
+          "id": "gsm8k-train-5917",
+          "k": 39,
+          "act": 2.646484375,
+          "correct": true,
+          "chunk_end": "t. \n\nTherefore, the answer is 53. \n\nI think I've spent a lot of time on this, but I think 53 is the correct answer. \n\n**Final Answer**\nThe number of dogs Harly's animal shelter has now is \\boxed{53}.\n"
+        }
+      ]
+    },
+    {
+      "latent": 54856,
+      "weight": 0.15016767593543903,
+      "fire_rate": 0.1497075227860155,
+      "frac_correct_when_firing": 0.8346206269877329,
+      "snippets": [
+        {
+          "id": "math-train-1864",
+          "k": 0,
+          "act": 8.0078125,
+          "correct": true,
+          "chunk_end": "Alright, so I need to compute the binomial coefficient \\(\\dbinom{1293}{1}\\). "
+        },
+        {
+          "id": "gsm8k-train-5168",
+          "k": 37,
+          "act": 6.6796875,
+          "correct": true,
+          "chunk_end": "is a_n = a1 * r^(n-1).\n\nSo, a2 = 204 * (1/2)^(2-1) = 204 * (1/2) = 102.\n\nThen, a3 = 102 * (1/2) = 51.\n\nTherefore, after two transactions, the amount is 51.\n\nSo, that's another way to think about it.\n\n"
+        },
+        {
+          "id": "gsm8k-test-299",
+          "k": 40,
+          "act": 6.1328125,
+          "correct": false,
+          "chunk_end": "Wait, but if it's 50 weeks, it's 50 * 150 = $7,500.\n\nI think I need to make a decision here.\n\n"
+        }
+      ]
+    }
+  ],
+  "minutes": 0.9204023321469624
+}

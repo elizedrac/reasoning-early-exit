@@ -1,0 +1,91 @@
+{
+  "rows": 197,
+  "traces": "first 20 gsm8k_dev traces, chunk-end positions",
+  "layers": {
+    "24": {
+      "fvu": 0.6710181832313538,
+      "mean_cosine": 0.7527152895927429,
+      "mean_norm": 97.77074432373047,
+      "max_over_median_abs": {
+        "median": 7.675036907196045,
+        "min": 4.695272922515869,
+        "max": 28.043733596801758
+      },
+      "dims_ever_over_100x_median": [],
+      "rows_with_a_dim_over_100x": 0,
+      "top_var_dims": [
+        1421,
+        609,
+        755,
+        16,
+        1001
+      ],
+      "var_share_top1": 0.055366188287734985,
+      "var_share_top5": 0.1174221783876419,
+      "max_abs_value": 67.625,
+      "fvu_excluding_top5_var_dims": 0.7562367916107178,
+      "error_share_in_top5_var_dims": 0.005335855297744274,
+      "fvu_excluding_over_100x_dims": 0.6710181832313538,
+      "error_share_in_over_100x_dims": 0.0,
+      "top_mean_abs_dims": [
+        1421,
+        609,
+        1361,
+        1272,
+        1449
+      ],
+      "top_mean_abs_values": [
+        16.4,
+        16.3,
+        6.7,
+        5.7,
+        5.6
+      ],
+      "median_dim_mean_abs": 1.75,
+      "share_of_sq_norm_in_mean_vector": 0.371
+    },
+    "27": {
+      "fvu": 0.5128291249275208,
+      "mean_cosine": 0.9660941362380981,
+      "mean_norm": 558.1151123046875,
+      "max_over_median_abs": {
+        "median": 40.15737533569336,
+        "min": 28.51836395263672,
+        "max": 64.05925750732422
+      },
+      "dims_ever_over_100x_median": [],
+      "rows_with_a_dim_over_100x": 0,
+      "top_var_dims": [
+        465,
+        1105,
+        458,
+        50,
+        612
+      ],
+      "var_share_top1": 0.08446609228849411,
+      "var_share_top5": 0.27920040488243103,
+      "max_abs_value": 285.75,
+      "fvu_excluding_top5_var_dims": 0.7017777562141418,
+      "error_share_in_top5_var_dims": 0.013626343570649624,
+      "fvu_excluding_over_100x_dims": 0.5128291249275208,
+      "error_share_in_over_100x_dims": 0.0,
+      "top_mean_abs_dims": [
+        609,
+        1421,
+        1105,
+        458,
+        50
+      ],
+      "top_mean_abs_values": [
+        201.8,
+        190.4,
+        128.8,
+        104.4,
+        101.9
+      ],
+      "median_dim_mean_abs": 4.92,
+      "share_of_sq_norm_in_mean_vector": 0.861
+    }
+  },
+  "note": "FVU is measured about the per-dimension mean; cosine is inflated at layer 27 because 86% of ||x||^2 is the constant mean vector (dims 609, 1421 near 200)."
+}

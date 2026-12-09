@@ -1,0 +1,63 @@
+train 20873 chunks, dev 4254, 65536 features (1s)
+  [1/15] {'C': 0.003, 'alpha': 0.5} {'nonzero': 35} dev AUC 0.8051 ECE 0.2408 Brier 0.2246 (1s)
+  [2/15] {'C': 0.003, 'alpha': 1.0} {'nonzero': 49} dev AUC 0.8132 ECE 0.1164 Brier 0.1759 (1s)
+  [3/15] {'C': 0.003, 'alpha': 2.0} {'nonzero': 81} dev AUC 0.8216 ECE 0.0363 Brier 0.1595 (1s)
+  [4/15] {'C': 0.01, 'alpha': 0.5} {'nonzero': 203} dev AUC 0.8270 ECE 0.2133 Brier 0.2035 (1s)
+  [5/15] {'C': 0.01, 'alpha': 1.0} {'nonzero': 382} dev AUC 0.8349 ECE 0.1018 Brier 0.1633 (1s)
+  [6/15] {'C': 0.01, 'alpha': 2.0} {'nonzero': 825} dev AUC 0.8377 ECE 0.0256 Brier 0.1518 (1s)
+  [7/15] {'C': 0.03, 'alpha': 0.5} {'nonzero': 1355} dev AUC 0.8356 ECE 0.1843 Brier 0.1910 (1s)
+  [8/15] {'C': 0.03, 'alpha': 1.0} {'nonzero': 2114} dev AUC 0.8311 ECE 0.0848 Brier 0.1646 (1s)
+  [9/15] {'C': 0.03, 'alpha': 2.0} {'nonzero': 2645} dev AUC 0.8250 ECE 0.0580 Brier 0.1613 (1s)
+  [10/15] {'C': 0.1, 'alpha': 0.5} {'nonzero': 3147} dev AUC 0.8098 ECE 0.1562 Brier 0.1993 (1s)
+  [11/15] {'C': 0.1, 'alpha': 1.0} {'nonzero': 3555} dev AUC 0.8015 ECE 0.1067 Brier 0.1848 (1s)
+  [12/15] {'C': 0.1, 'alpha': 2.0} {'nonzero': 3797} dev AUC 0.7932 ECE 0.1016 Brier 0.1827 (1s)
+  [13/15] {'C': 0.3, 'alpha': 0.5} {'nonzero': 3972} dev AUC 0.7807 ECE 0.1736 Brier 0.2151 (2s)
+  [14/15] {'C': 0.3, 'alpha': 1.0} {'nonzero': 4208} dev AUC 0.7747 ECE 0.1366 Brier 0.2016 (2s)
+  [15/15] {'C': 0.3, 'alpha': 2.0} {'nonzero': 4296} dev AUC 0.7705 ECE 0.1309 Brier 0.1974 (2s)
+best config {'C': 0.01, 'alpha': 2.0} (dev Brier 0.1518)
+dev full accuracy 0.8725; picked tau = 0.9
+
+gsm8k_test: full accuracy 0.8476, probe AUC 0.830 ECE 0.063 Brier 0.165
+  tau 0.5    acc 0.7961  tokens    637.4  reduction 0.729
+  tau 0.6    acc 0.8074  tokens    707.7  reduction 0.699
+  tau 0.7    acc 0.8203  tokens    802.9  reduction 0.659
+  tau 0.8    acc 0.8400  tokens    990.5  reduction 0.579
+  tau 0.85   acc 0.8484  tokens   1109.5  reduction 0.529
+  tau 0.9    acc 0.8476  tokens   1300.4  reduction 0.448  <- dev-picked
+  tau 0.95   acc 0.8484  tokens   1680.4  reduction 0.286
+  tau 0.975  acc 0.8491  tokens   2097.1  reduction 0.109
+  tau 0.99   acc 0.8476  tokens   2327.7  reduction 0.011
+
+math500_test: full accuracy 0.8520, probe AUC 0.753 ECE 0.071 Brier 0.200
+  tau 0.5    acc 0.7680  tokens   1774.8  reduction 0.637
+  tau 0.6    acc 0.7840  tokens   1974.4  reduction 0.596
+  tau 0.7    acc 0.8060  tokens   2290.5  reduction 0.531
+  tau 0.8    acc 0.8280  tokens   2823.8  reduction 0.422
+  tau 0.85   acc 0.8340  tokens   3236.5  reduction 0.337
+  tau 0.9    acc 0.8320  tokens   3540.1  reduction 0.275  <- dev-picked
+  tau 0.95   acc 0.8420  tokens   4063.5  reduction 0.168
+  tau 0.975  acc 0.8500  tokens   4607.2  reduction 0.057
+  tau 0.99   acc 0.8520  tokens   4839.1  reduction 0.009
+
+aime2024_test: full accuracy 0.3000, probe AUC 0.787 ECE 0.191 Brier 0.193
+  tau 0.5    acc 0.1667  tokens   7116.1  reduction 0.391
+  tau 0.6    acc 0.2333  tokens   8471.5  reduction 0.275
+  tau 0.7    acc 0.3000  tokens  10044.1  reduction 0.140
+  tau 0.8    acc 0.3000  tokens  11240.7  reduction 0.038
+  tau 0.85   acc 0.3000  tokens  11337.3  reduction 0.030
+  tau 0.9    acc 0.3000  tokens  11404.6  reduction 0.024  <- dev-picked
+  tau 0.95   acc 0.3000  tokens  11635.5  reduction 0.004
+  tau 0.975  acc 0.3000  tokens  11644.9  reduction 0.003
+  tau 0.99   acc 0.3000  tokens  11684.6  reduction 0.000
+latent 35610  weight +0.562  fires 45.9%  correct when firing 0.780450459349995
+latent 12277  weight -0.551  fires 1.4%  correct when firing 0.0016
+latent 49974  weight +0.382  fires 4.1%  correct when firing 0.7767207610520426
+latent 27124  weight +0.306  fires 3.9%  correct when firing 0.7581849511774842
+latent 51528  weight -0.237  fires 0.3%  correct when firing 0.0
+latent 57762  weight +0.173  fires 8.9%  correct when firing 0.89579107505071
+latent 10969  weight +0.160  fires 49.4%  correct when firing 0.7339580175462772
+latent 44970  weight +0.150  fires 50.6%  correct when firing 0.6850831204911054
+latent 60330  weight +0.142  fires 1.5%  correct when firing 0.9020217729393468
+latent 20953  weight -0.135  fires 10.8%  correct when firing 0.3967288739777731
+
+wrote results/sae/sae_L24/summary.json (0.3 min)

@@ -14,7 +14,10 @@ Subcommands:
             into <data>/sae/L<N>/<name>.pt.
     train   train a probe and run chunk-level early exit:
               --features sae  L1 logistic regression (scikit-learn, liblinear) on SAE latents
-              --features mlp  the strong baseline's linear probe on the raw MLP output
+              --features mlp  the strong baseline's linear probe on the raw MLP output, or with
+                              --trainer sklearn the SAE probe's L1 setup on it
+            --alphas widens the alpha grid.
+    baseline  the strong baseline's --tune run with another alpha grid (--alphas).
             Both are tuned on dev Brier, then tau is picked on dev as in the strong baseline.
             With --features sae, also writes the top latents by weight with the chunk endings
             where each fires most.
@@ -32,6 +35,7 @@ import json
 import os
 import sys
 import time
+import warnings
 
 import numpy as np
 import torch
@@ -160,7 +164,8 @@ def cmd_encode(args):
             X, y, keys = load_mlp(args.data, name, layer)
             vals, idxs = sae_encode(sae, X)
             torch.save({"values": vals.half(), "indices": idxs.int(), "labels": y.int().tolist(),
-                        "keys": keys, "layer": layer, "k": sae["k"]}, sae_path(args.data, layer, name))
+                        "keys": keys, "layer": layer, "k": sae["k"]}, sae_path(args.data, layer, name) + ".tmp")
+            os.replace(sae_path(args.data, layer, name) + ".tmp", sae_path(args.data, layer, name))
             print(f"layer {layer} {name}: {len(X)} rows ({time.time() - t0:.0f}s)", flush=True)
         del sae
 
@@ -207,7 +212,12 @@ def cmd_train(args):
     t0 = time.time()
     os.makedirs(args.out_dir, exist_ok=True)
     grid_results = []
-    if args.features == "mlp":
+    alphas = args.alphas or (strong.GRID["alpha"] if args.trainer == "torch" else L1_GRID["alpha"])
+    if args.trainer == "sklearn":
+        assert args.features in ("sae", "mlp")
+    else:
+        assert args.features == "mlp", "--trainer torch is for --features mlp only"
+    if args.features == "mlp" and args.trainer == "torch":
         def load(names, mean=None, std=None):
             X, y, keys = zip(*(load_mlp(args.data, n, args.layer) for n in names))
             X, y, keys = torch.cat(X), torch.cat(y), sum(keys, [])
@@ -222,13 +232,31 @@ def cmd_train(args):
                                              alpha=c["alpha"], lr=c["lr"], weight_decay=c["weight_decay"])
             return probe, {"epochs": len(hist)}
         grid = ([dict(lr=lr, weight_decay=wd, alpha=a) for lr, wd, a in
-                 itertools.product(strong.GRID["lr"], strong.GRID["weight_decay"], strong.GRID["alpha"])]
+                 itertools.product(strong.GRID["lr"], strong.GRID["weight_decay"], alphas)]
                 if args.tune else [dict(lr=args.lr, weight_decay=args.weight_decay, alpha=args.alpha)])
         predict = lambda m, X: strong.predict(m, X)  # noqa: E731
 
         def load_test(n):
             X, _, keys, _, _ = load([n], mean, std)
             return X, keys
+    elif args.features == "mlp":  # --trainer sklearn: the SAE probe's L1 setup on the raw MLP output
+        from sklearn.linear_model import LogisticRegression
+
+        def load_np(names):
+            X, y, keys = zip(*(load_mlp(args.data, n, args.layer) for n in names))
+            return torch.cat(X).numpy(), torch.cat(y).numpy(), sum(keys, [])
+        X_tr, y_tr, _ = load_np(args.train)
+        mean, std = X_tr.mean(0), X_tr.std(0) + 1e-6  # dense, so standardize as the baseline does
+
+        def prep(X):
+            return (X - mean) / std
+        X_tr = prep(X_tr)
+        X_dev, y_dev, keys_dev = load_np(args.dev)
+        X_dev, y_dev = prep(X_dev), torch.tensor(y_dev)
+
+        def load_test(n):
+            X, _, keys = load_np([n])
+            return prep(X), keys
     else:
         from sklearn.linear_model import LogisticRegression
         X_tr, y_tr, _ = load_sae_csr(args.data, args.train, args.layer)
@@ -244,20 +272,23 @@ def cmd_train(args):
         X_dev, y_dev, keys_dev = load_sae_csr(args.data, args.dev, args.layer)
         X_dev = prep(X_dev)
         y_dev = torch.tensor(y_dev)
-        neg_pos = float((y_tr == 0).sum()) / float((y_tr == 1).sum())
-
-        def fit(c):
-            clf = LogisticRegression(penalty="l1", C=c["C"], solver="liblinear", max_iter=1000,
-                                     class_weight={0: 1.0, 1: c["alpha"] * neg_pos}, random_state=0)
-            clf.fit(X_tr, y_tr)
-            return clf, {"nonzero": int((clf.coef_ != 0).sum())}
-        grid = ([dict(C=C, alpha=a) for C, a in itertools.product(L1_GRID["C"], L1_GRID["alpha"])]
-                if args.tune else [dict(C=args.C, alpha=args.alpha)])
-        predict = lambda m, X: m.predict_proba(X)[:, 1]  # noqa: E731
 
         def load_test(n):
             X, _, keys = load_sae_csr(args.data, [n], args.layer)
             return prep(X), keys
+    if args.trainer == "sklearn":
+        neg_pos = float((y_tr == 0).sum()) / float((y_tr == 1).sum())
+
+        def fit(c):
+            # scikit-learn >= 1.8 warns that `penalty` is deprecated; penalty="l1" still means pure L1.
+            warnings.filterwarnings("ignore", message=".*penalty.*", module="sklearn")
+            clf = LogisticRegression(penalty="l1", C=c["C"], solver="liblinear", max_iter=1000,
+                                     class_weight={0: 1.0, 1: c["alpha"] * neg_pos}, random_state=0)
+            clf.fit(X_tr, y_tr)
+            return clf, {"nonzero": int((clf.coef_ != 0).sum())}
+        grid = ([dict(C=C, alpha=a) for C, a in itertools.product(L1_GRID["C"], alphas)]
+                if args.tune else [dict(C=args.C, alpha=args.alpha)])
+        predict = lambda m, X: m.predict_proba(X)[:, 1]  # noqa: E731
 
     print(f"train {X_tr.shape[0]} chunks, dev {X_dev.shape[0]}, {X_tr.shape[1]} features "
           f"({time.time() - t0:.0f}s)", flush=True)
@@ -311,10 +342,17 @@ def cmd_train(args):
     print(f"\nwrote {args.out_dir}/summary.json ({summary['minutes']:.1f} min)")
 
 
+def cmd_baseline(args):
+    """The strong baseline (baselines/strong-baseline.py --tune) unchanged except for the alpha grid."""
+    strong.GRID["alpha"] = args.alphas
+    sys.argv = ["strong-baseline.py", "--data", args.data, "--probe", "linear", "--tune", "--out-dir", args.out_dir]
+    strong.main()
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = p.add_subparsers(dest="cmd", required=True)
-    for name in ["check", "encode", "train"]:
+    for name in ["check", "encode", "train", "baseline"]:
         s = sub.add_parser(name)
         s.add_argument("--data", required=True, help="folder with mlp/, labeled/ (the shared cis530 folder)")
         s.add_argument("--device", default="cpu", help="device for SAE encoding (cpu or mps)")
@@ -327,6 +365,10 @@ def main():
     t = sub.choices["train"]
     t.add_argument("--layer", type=int, required=True)
     t.add_argument("--features", choices=["sae", "mlp"], required=True)
+    t.add_argument("--trainer", choices=["sklearn", "torch"], default=None,
+                   help="sklearn: L1 logistic regression (default for sae); torch: the baseline's probe (default for mlp)")
+    t.add_argument("--alphas", type=float, nargs="+", default=None,
+                   help="alpha values for --tune (default: the grid's own, 0.5 1 2)")
     t.add_argument("--train", nargs="+", default=["gsm8k_train", "math_train"])
     t.add_argument("--dev", nargs="+", default=["gsm8k_dev", "math_dev"])
     t.add_argument("--test", nargs="+", default=["gsm8k_test", "math500_test", "aime2024_test"])
@@ -339,8 +381,13 @@ def main():
     t.add_argument("--max-drop", type=float, default=0.01)
     t.add_argument("--write-preds", action="store_true", help="also write per-tau predictions for eval/score.py")
     t.add_argument("--out-dir", required=True)
+    b = sub.choices["baseline"]
+    b.add_argument("--alphas", type=float, nargs="+", required=True)
+    b.add_argument("--out-dir", required=True)
     args = p.parse_args()
-    {"check": cmd_check, "encode": cmd_encode, "train": cmd_train}[args.cmd](args)
+    if args.cmd == "train" and args.trainer is None:
+        args.trainer = "sklearn" if args.features == "sae" else "torch"
+    {"check": cmd_check, "encode": cmd_encode, "train": cmd_train, "baseline": cmd_baseline}[args.cmd](args)
 
 
 if __name__ == "__main__":
