@@ -11,4 +11,4 @@ __pycache__/
 cache/
 labeled/
 # per-question predictions (regenerate with baselines/); summary.json and *.metrics.json stay tracked
-results/**/*.jsonl
+code/results/**/*.jsonl

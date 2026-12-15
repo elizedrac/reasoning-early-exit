@@ -81,7 +81,7 @@ The questions above are the inputs. For each question, we generated a reasoning 
 | math500_test | 500 | 5,948 (11.9) | 5,941 | 57.0% | 85.2% | 4,885 | 9.4% |
 | aime2024_test | 30 | 276 (9.2) | 275 | 26.5% | 30.0% | 11,685 | 40.0% |
 
-Labeled chunks are those with an answer (and so a label and a hidden state); the 22 unlabeled chunks come from traces where no piece states an answer, which form a single unlabeled chunk. Final accuracy uses the trace's final answer, or an answer forced at the token limit for truncated traces. Traces, labeled chunks, and hidden states are in the shared Google Drive folder (`traces/`, `labeled/`, `hidden/`).
+Labeled chunks are those with an answer (and so a label and a hidden state); the 22 unlabeled chunks come from traces where no piece states an answer, which form a single unlabeled chunk. Final accuracy uses the trace's final answer, or an answer forced at the token limit for truncated traces. Traces, labeled chunks, and hidden states are in the shared Google Drive folder `cis530/` (`traces/`, `labeled/`, `hidden/`): https://drive.google.com/drive/folders/18DVAybJqtRB1nY4T9GCLUxQTWRpEX7S-
 
 Some MATH answers include units or formatting (for example `13.5\text{ pounds}`, `\$3.47`). We keep them as is and rely on `math-verify` to normalize them during labeling, and will check its handling of these cases in Milestone 2.
 

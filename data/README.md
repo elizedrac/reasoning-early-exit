@@ -3,6 +3,11 @@
 Question-level splits for GSM8K, MATH (test = MATH-500), and AIME 2024, one JSONL file per split.
 See `data.md` for sources, split rules, and the record format, and `stats.json` for exact counts.
 
+**Generated data (too large to include, 5 GB+):** reasoning traces (`traces/`), labeled chunks
+(`labeled/`), hidden states (`hidden/`, `hidden_tokens/`), MLP outputs and SAE encodings (`mlp/`,
+`sae/`) are in our shared Google Drive folder `cis530/`:
+https://drive.google.com/drive/folders/18DVAybJqtRB1nY4T9GCLUxQTWRpEX7S-
+
 ## Regenerating the splits
 
 From the repo root:
