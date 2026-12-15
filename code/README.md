@@ -32,6 +32,7 @@ eval/          score.py, scoring.md
 baselines/     simple-baseline.py/.md (stopping rules), strong-baseline.py/.md (probe)
 extensions/    token-probe.py/.md (Extension 1: probe every 8 tokens, stops mid-chunk)
                sae-probe.py/.md (Extension 2: probe on SAE features of MLP outputs)
+               lynx.py/.md (comparison with LYNX, the closest prior work)
 pilot/         pilot traces, script, Colab notebook, labeling hand-check (see pilot/README.md)
 results/       outputs of baselines, extensions and scoring; plot and analysis scripts
                (error_analysis.py/.md, rebuild_token_preds.py), figures/
@@ -208,6 +209,21 @@ python extensions/sae-probe.py train  --data "$D" --layer 24 --features sae --tu
     --out-dir results/sae/sae_L24_preds
 python extensions/sae-probe.py train  --data "$D" --layer 24 --features mlp --trainer sklearn --tune \
     --save-preds --out-dir results/sae/mlp_sk_L24_preds
+```
+
+## Comparison with LYNX
+
+LYNX (arXiv 2512.05325) is the closest prior work. `extensions/lynx.py` runs its MLP probe and its
+conformal exit threshold on our chunk ends, against our token- and chunk-trained probes. It is not a
+full reproduction: LYNX also exits at cues with no answer yet, uses forced-answer labels and reads
+three layers. Details and results: `extensions/lynx.md`.
+
+About 5 minutes on an M3. Run `scripts/run_ext1_diagnostics.sh` first, to create the two `probe.pt`
+files:
+
+```bash
+python extensions/lynx.py --data "$D" --out results/lynx/summary.json \
+    --our-probes results/ext1/token_m1/probe.pt results/ext1/chunk_chunkend/probe.pt
 ```
 
 ## Large files
