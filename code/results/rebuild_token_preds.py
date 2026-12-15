@@ -22,8 +22,8 @@ Writes, next to each summary.json (new files only, summary.json is not touched):
     token_probe_<set>_tau<tau>.jsonl          one row per question, plus a "gold" field
     token_probe_<set>_tau<tau>.jsonl.metrics.json   eval/score.py's metrics for that file
 
-Run (from the repo root, CPU only):
-    .venv/bin/python results/rebuild_token_preds.py
+Run (from code/, CPU only):
+    python results/rebuild_token_preds.py
 """
 import glob
 import importlib.util

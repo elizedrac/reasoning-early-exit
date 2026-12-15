@@ -1,6 +1,6 @@
 # Error analysis: chunk probe vs token chunk-end probe
 
-Run with `.venv/bin/python results/error_analysis.py` (CPU, reads saved files only). Numbers are in `results/error_analysis.json`.
+Run with `python results/error_analysis.py` (CPU, reads saved files only). Numbers are in `results/error_analysis.json`.
 
 - Baseline: `results/probe_linear`, chunk probe, tau 0.85.
 - Best system: `results/ext1/token_chunkend`, token probe that stops only at chunk ends, tau 0.7.

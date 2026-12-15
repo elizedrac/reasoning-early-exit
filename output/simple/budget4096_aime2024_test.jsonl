@@ -1,30 +1,30 @@
-{"id": "aime2024-60", "dataset": "aime2024", "rule": "budget4096", "answer": "156", "tokens_used": 4096, "full_tokens": 4374}
-{"id": "aime2024-61", "dataset": "aime2024", "rule": "budget4096", "answer": null, "tokens_used": 4096, "full_tokens": 16384}
-{"id": "aime2024-62", "dataset": "aime2024", "rule": "budget4096", "answer": null, "tokens_used": 4096, "full_tokens": 7752}
-{"id": "aime2024-63", "dataset": "aime2024", "rule": "budget4096", "answer": "4", "tokens_used": 4096, "full_tokens": 16384}
-{"id": "aime2024-64", "dataset": "aime2024", "rule": "budget4096", "answer": null, "tokens_used": 4096, "full_tokens": 7426}
-{"id": "aime2024-65", "dataset": "aime2024", "rule": "budget4096", "answer": null, "tokens_used": 4096, "full_tokens": 16384}
-{"id": "aime2024-66", "dataset": "aime2024", "rule": "budget4096", "answer": "9", "tokens_used": 4096, "full_tokens": 9036}
-{"id": "aime2024-67", "dataset": "aime2024", "rule": "budget4096", "answer": "25", "tokens_used": 1734, "full_tokens": 1734}
-{"id": "aime2024-68", "dataset": "aime2024", "rule": "budget4096", "answer": "809", "tokens_used": 4096, "full_tokens": 14704}
-{"id": "aime2024-69", "dataset": "aime2024", "rule": "budget4096", "answer": "116", "tokens_used": 3198, "full_tokens": 3198}
-{"id": "aime2024-70", "dataset": "aime2024", "rule": "budget4096", "answer": null, "tokens_used": 4096, "full_tokens": 16384}
-{"id": "aime2024-71", "dataset": "aime2024", "rule": "budget4096", "answer": "3290", "tokens_used": 4096, "full_tokens": 16384}
-{"id": "aime2024-72", "dataset": "aime2024", "rule": "budget4096", "answer": "540", "tokens_used": 3358, "full_tokens": 3358}
-{"id": "aime2024-73", "dataset": "aime2024", "rule": "budget4096", "answer": null, "tokens_used": 4096, "full_tokens": 13337}
-{"id": "aime2024-74", "dataset": "aime2024", "rule": "budget4096", "answer": null, "tokens_used": 4096, "full_tokens": 8789}
-{"id": "aime2024-75", "dataset": "aime2024", "rule": "budget4096", "answer": "0", "tokens_used": 4096, "full_tokens": 8340}
-{"id": "aime2024-76", "dataset": "aime2024", "rule": "budget4096", "answer": null, "tokens_used": 4096, "full_tokens": 16384}
-{"id": "aime2024-77", "dataset": "aime2024", "rule": "budget4096", "answer": "600", "tokens_used": 4096, "full_tokens": 12463}
-{"id": "aime2024-78", "dataset": "aime2024", "rule": "budget4096", "answer": null, "tokens_used": 4096, "full_tokens": 12511}
-{"id": "aime2024-79", "dataset": "aime2024", "rule": "budget4096", "answer": null, "tokens_used": 4096, "full_tokens": 7069}
-{"id": "aime2024-80", "dataset": "aime2024", "rule": "budget4096", "answer": null, "tokens_used": 4096, "full_tokens": 16384}
-{"id": "aime2024-81", "dataset": "aime2024", "rule": "budget4096", "answer": "5", "tokens_used": 4096, "full_tokens": 16384}
-{"id": "aime2024-82", "dataset": "aime2024", "rule": "budget4096", "answer": null, "tokens_used": 4096, "full_tokens": 15956}
-{"id": "aime2024-83", "dataset": "aime2024", "rule": "budget4096", "answer": "99", "tokens_used": 4096, "full_tokens": 16384}
-{"id": "aime2024-84", "dataset": "aime2024", "rule": "budget4096", "answer": "33", "tokens_used": 3153, "full_tokens": 3153}
-{"id": "aime2024-85", "dataset": "aime2024", "rule": "budget4096", "answer": null, "tokens_used": 4096, "full_tokens": 16384}
-{"id": "aime2024-86", "dataset": "aime2024", "rule": "budget4096", "answer": "2024", "tokens_used": 4096, "full_tokens": 6586}
-{"id": "aime2024-87", "dataset": "aime2024", "rule": "budget4096", "answer": "9435", "tokens_used": 4096, "full_tokens": 16384}
-{"id": "aime2024-88", "dataset": "aime2024", "rule": "budget4096", "answer": "5", "tokens_used": 4096, "full_tokens": 16384}
-{"id": "aime2024-89", "dataset": "aime2024", "rule": "budget4096", "answer": "25", "tokens_used": 4096, "full_tokens": 14145}
+{"id": "aime2024-60", "dataset": "aime2024", "rule": "budget4096", "answer": "156", "tokens_used": 4096, "full_tokens": 4374, "gold": "204"}
+{"id": "aime2024-61", "dataset": "aime2024", "rule": "budget4096", "answer": null, "tokens_used": 4096, "full_tokens": 16384, "gold": "113"}
+{"id": "aime2024-62", "dataset": "aime2024", "rule": "budget4096", "answer": null, "tokens_used": 4096, "full_tokens": 7752, "gold": "371"}
+{"id": "aime2024-63", "dataset": "aime2024", "rule": "budget4096", "answer": "4", "tokens_used": 4096, "full_tokens": 16384, "gold": "385"}
+{"id": "aime2024-64", "dataset": "aime2024", "rule": "budget4096", "answer": null, "tokens_used": 4096, "full_tokens": 7426, "gold": "110"}
+{"id": "aime2024-65", "dataset": "aime2024", "rule": "budget4096", "answer": null, "tokens_used": 4096, "full_tokens": 16384, "gold": "104"}
+{"id": "aime2024-66", "dataset": "aime2024", "rule": "budget4096", "answer": "9", "tokens_used": 4096, "full_tokens": 9036, "gold": "721"}
+{"id": "aime2024-67", "dataset": "aime2024", "rule": "budget4096", "answer": "25", "tokens_used": 1734, "full_tokens": 1734, "gold": "25"}
+{"id": "aime2024-68", "dataset": "aime2024", "rule": "budget4096", "answer": "809", "tokens_used": 4096, "full_tokens": 14704, "gold": "809"}
+{"id": "aime2024-69", "dataset": "aime2024", "rule": "budget4096", "answer": "116", "tokens_used": 3198, "full_tokens": 3198, "gold": "116"}
+{"id": "aime2024-70", "dataset": "aime2024", "rule": "budget4096", "answer": null, "tokens_used": 4096, "full_tokens": 16384, "gold": "104"}
+{"id": "aime2024-71", "dataset": "aime2024", "rule": "budget4096", "answer": "3290", "tokens_used": 4096, "full_tokens": 16384, "gold": "294"}
+{"id": "aime2024-72", "dataset": "aime2024", "rule": "budget4096", "answer": "540", "tokens_used": 3358, "full_tokens": 3358, "gold": "540"}
+{"id": "aime2024-73", "dataset": "aime2024", "rule": "budget4096", "answer": null, "tokens_used": 4096, "full_tokens": 13337, "gold": "197"}
+{"id": "aime2024-74", "dataset": "aime2024", "rule": "budget4096", "answer": null, "tokens_used": 4096, "full_tokens": 8789, "gold": "480"}
+{"id": "aime2024-75", "dataset": "aime2024", "rule": "budget4096", "answer": "0", "tokens_used": 4096, "full_tokens": 8340, "gold": "73"}
+{"id": "aime2024-76", "dataset": "aime2024", "rule": "budget4096", "answer": null, "tokens_used": 4096, "full_tokens": 16384, "gold": "468"}
+{"id": "aime2024-77", "dataset": "aime2024", "rule": "budget4096", "answer": "600", "tokens_used": 4096, "full_tokens": 12463, "gold": "601"}
+{"id": "aime2024-78", "dataset": "aime2024", "rule": "budget4096", "answer": null, "tokens_used": 4096, "full_tokens": 12511, "gold": "23"}
+{"id": "aime2024-79", "dataset": "aime2024", "rule": "budget4096", "answer": null, "tokens_used": 4096, "full_tokens": 7069, "gold": "321"}
+{"id": "aime2024-80", "dataset": "aime2024", "rule": "budget4096", "answer": null, "tokens_used": 4096, "full_tokens": 16384, "gold": "211"}
+{"id": "aime2024-81", "dataset": "aime2024", "rule": "budget4096", "answer": "5", "tokens_used": 4096, "full_tokens": 16384, "gold": "315"}
+{"id": "aime2024-82", "dataset": "aime2024", "rule": "budget4096", "answer": null, "tokens_used": 4096, "full_tokens": 15956, "gold": "236"}
+{"id": "aime2024-83", "dataset": "aime2024", "rule": "budget4096", "answer": "99", "tokens_used": 4096, "full_tokens": 16384, "gold": "45"}
+{"id": "aime2024-84", "dataset": "aime2024", "rule": "budget4096", "answer": "33", "tokens_used": 3153, "full_tokens": 3153, "gold": "33"}
+{"id": "aime2024-85", "dataset": "aime2024", "rule": "budget4096", "answer": null, "tokens_used": 4096, "full_tokens": 16384, "gold": "80"}
+{"id": "aime2024-86", "dataset": "aime2024", "rule": "budget4096", "answer": "2024", "tokens_used": 4096, "full_tokens": 6586, "gold": "55"}
+{"id": "aime2024-87", "dataset": "aime2024", "rule": "budget4096", "answer": "9435", "tokens_used": 4096, "full_tokens": 16384, "gold": "699"}
+{"id": "aime2024-88", "dataset": "aime2024", "rule": "budget4096", "answer": "5", "tokens_used": 4096, "full_tokens": 16384, "gold": "127"}
+{"id": "aime2024-89", "dataset": "aime2024", "rule": "budget4096", "answer": "25", "tokens_used": 4096, "full_tokens": 14145, "gold": "902"}

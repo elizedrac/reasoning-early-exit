@@ -1,500 +1,500 @@
-{"id": "test/precalculus/807.json", "dataset": "math500", "rule": "full", "answer": "\\left(3, \\frac{\\pi}{2}\\right)", "tokens_used": 1289, "full_tokens": 1289}
-{"id": "test/intermediate_algebra/1994.json", "dataset": "math500", "rule": "full", "answer": "p - q", "tokens_used": 16384, "full_tokens": 16384}
-{"id": "test/algebra/2584.json", "dataset": "math500", "rule": "full", "answer": "\\dfrac{14}{3}", "tokens_used": 2094, "full_tokens": 2094}
-{"id": "test/number_theory/572.json", "dataset": "math500", "rule": "full", "answer": "9", "tokens_used": 1977, "full_tokens": 1977}
-{"id": "test/algebra/1349.json", "dataset": "math500", "rule": "full", "answer": "Evelyn", "tokens_used": 12389, "full_tokens": 12389}
-{"id": "test/prealgebra/1622.json", "dataset": "math500", "rule": "full", "answer": "42", "tokens_used": 1015, "full_tokens": 1015}
-{"id": "test/number_theory/515.json", "dataset": "math500", "rule": "full", "answer": "27", "tokens_used": 2672, "full_tokens": 2672}
-{"id": "test/precalculus/927.json", "dataset": "math500", "rule": "full", "answer": "90", "tokens_used": 2396, "full_tokens": 2396}
-{"id": "test/algebra/2036.json", "dataset": "math500", "rule": "full", "answer": "3\\sqrt{13}", "tokens_used": 1888, "full_tokens": 1888}
-{"id": "test/prealgebra/1139.json", "dataset": "math500", "rule": "full", "answer": "2", "tokens_used": 16384, "full_tokens": 16384}
-{"id": "test/number_theory/1032.json", "dataset": "math500", "rule": "full", "answer": "2220", "tokens_used": 6956, "full_tokens": 6956}
-{"id": "test/intermediate_algebra/1197.json", "dataset": "math500", "rule": "full", "answer": "\\dfrac{1}{9}", "tokens_used": 13972, "full_tokens": 13972}
-{"id": "test/number_theory/737.json", "dataset": "math500", "rule": "full", "answer": "284", "tokens_used": 3244, "full_tokens": 3244}
-{"id": "test/geometry/248.json", "dataset": "math500", "rule": "full", "answer": "5", "tokens_used": 769, "full_tokens": 769}
-{"id": "test/precalculus/1303.json", "dataset": "math500", "rule": "full", "answer": "\\sqrt{51}", "tokens_used": 1237, "full_tokens": 1237}
-{"id": "test/precalculus/990.json", "dataset": "math500", "rule": "full", "answer": "6 - 5i", "tokens_used": 3715, "full_tokens": 3715}
-{"id": "test/intermediate_algebra/134.json", "dataset": "math500", "rule": "full", "answer": "-50", "tokens_used": 4011, "full_tokens": 4011}
-{"id": "test/precalculus/1199.json", "dataset": "math500", "rule": "full", "answer": "\\pi", "tokens_used": 6884, "full_tokens": 6884}
-{"id": "test/geometry/434.json", "dataset": "math500", "rule": "full", "answer": "124^\\circ", "tokens_used": 14066, "full_tokens": 14066}
-{"id": "test/intermediate_algebra/1000.json", "dataset": "math500", "rule": "full", "answer": "3", "tokens_used": 4494, "full_tokens": 4494}
-{"id": "test/algebra/1098.json", "dataset": "math500", "rule": "full", "answer": "6 + 9i", "tokens_used": 2005, "full_tokens": 2005}
-{"id": "test/intermediate_algebra/607.json", "dataset": "math500", "rule": "full", "answer": "13536", "tokens_used": 9570, "full_tokens": 9570}
-{"id": "test/algebra/1837.json", "dataset": "math500", "rule": "full", "answer": "5", "tokens_used": 1839, "full_tokens": 1839}
-{"id": "test/algebra/2193.json", "dataset": "math500", "rule": "full", "answer": "5", "tokens_used": 1861, "full_tokens": 1861}
-{"id": "test/algebra/2427.json", "dataset": "math500", "rule": "full", "answer": "10", "tokens_used": 4569, "full_tokens": 4569}
-{"id": "test/intermediate_algebra/1388.json", "dataset": "math500", "rule": "full", "answer": "1", "tokens_used": 3164, "full_tokens": 3164}
-{"id": "test/counting_and_probability/525.json", "dataset": "math500", "rule": "full", "answer": "96", "tokens_used": 11542, "full_tokens": 11542}
-{"id": "test/prealgebra/1840.json", "dataset": "math500", "rule": "full", "answer": "78", "tokens_used": 1169, "full_tokens": 1169}
-{"id": "test/precalculus/779.json", "dataset": "math500", "rule": "full", "answer": "-2 + 7i", "tokens_used": 3462, "full_tokens": 3462}
-{"id": "test/counting_and_probability/666.json", "dataset": "math500", "rule": "full", "answer": "225", "tokens_used": 1846, "full_tokens": 1846}
-{"id": "test/number_theory/864.json", "dataset": "math500", "rule": "full", "answer": "52_8", "tokens_used": 2165, "full_tokens": 2165}
-{"id": "test/prealgebra/1302.json", "dataset": "math500", "rule": "full", "answer": "11\\sqrt{2}", "tokens_used": 1529, "full_tokens": 1529}
-{"id": "test/counting_and_probability/134.json", "dataset": "math500", "rule": "full", "answer": "240", "tokens_used": 10819, "full_tokens": 10819}
-{"id": "test/algebra/1072.json", "dataset": "math500", "rule": "full", "answer": "\\dfrac{243}{625}", "tokens_used": 3408, "full_tokens": 3408}
-{"id": "test/counting_and_probability/119.json", "dataset": "math500", "rule": "full", "answer": "-125", "tokens_used": 3837, "full_tokens": 3837}
-{"id": "test/number_theory/627.json", "dataset": "math500", "rule": "full", "answer": "3", "tokens_used": 2063, "full_tokens": 2063}
-{"id": "test/intermediate_algebra/428.json", "dataset": "math500", "rule": "full", "answer": "7", "tokens_used": 2663, "full_tokens": 2663}
-{"id": "test/geometry/967.json", "dataset": "math500", "rule": "full", "answer": "72", "tokens_used": 1167, "full_tokens": 1167}
-{"id": "test/algebra/24.json", "dataset": "math500", "rule": "full", "answer": "2000", "tokens_used": 957, "full_tokens": 957}
-{"id": "test/number_theory/45.json", "dataset": "math500", "rule": "full", "answer": "23", "tokens_used": 4042, "full_tokens": 4042}
-{"id": "test/prealgebra/930.json", "dataset": "math500", "rule": "full", "answer": "12", "tokens_used": 865, "full_tokens": 865}
-{"id": "test/geometry/627.json", "dataset": "math500", "rule": "full", "answer": "17", "tokens_used": 13058, "full_tokens": 13058}
-{"id": "test/algebra/2214.json", "dataset": "math500", "rule": "full", "answer": "4", "tokens_used": 1303, "full_tokens": 1303}
-{"id": "test/intermediate_algebra/1454.json", "dataset": "math500", "rule": "full", "answer": "101", "tokens_used": 16384, "full_tokens": 16384}
-{"id": "test/prealgebra/1558.json", "dataset": "math500", "rule": "full", "answer": "1.25", "tokens_used": 1885, "full_tokens": 1885}
-{"id": "test/geometry/178.json", "dataset": "math500", "rule": "full", "answer": "2", "tokens_used": 1449, "full_tokens": 1449}
-{"id": "test/precalculus/285.json", "dataset": "math500", "rule": "full", "answer": "6", "tokens_used": 3290, "full_tokens": 3290}
-{"id": "test/algebra/305.json", "dataset": "math500", "rule": "full", "answer": "5", "tokens_used": 1000, "full_tokens": 1000}
-{"id": "test/algebra/1265.json", "dataset": "math500", "rule": "full", "answer": "\\dfrac{3}{2}", "tokens_used": 1092, "full_tokens": 1092}
-{"id": "test/prealgebra/1388.json", "dataset": "math500", "rule": "full", "answer": "83", "tokens_used": 2618, "full_tokens": 2618}
-{"id": "test/number_theory/1055.json", "dataset": "math500", "rule": "full", "answer": "203", "tokens_used": 5785, "full_tokens": 5785}
-{"id": "test/intermediate_algebra/1217.json", "dataset": "math500", "rule": "full", "answer": "x^5 - x^4 + x^3 - x^2 + x - 1", "tokens_used": 15499, "full_tokens": 15499}
-{"id": "test/prealgebra/951.json", "dataset": "math500", "rule": "full", "answer": "12", "tokens_used": 1828, "full_tokens": 1828}
-{"id": "test/precalculus/1105.json", "dataset": "math500", "rule": "full", "answer": "-\\dfrac{\\pi}{6}", "tokens_used": 1324, "full_tokens": 1324}
-{"id": "test/prealgebra/572.json", "dataset": "math500", "rule": "full", "answer": "0.15", "tokens_used": 1479, "full_tokens": 1479}
-{"id": "test/algebra/187.json", "dataset": "math500", "rule": "full", "answer": "3", "tokens_used": 2181, "full_tokens": 2181}
-{"id": "test/algebra/769.json", "dataset": "math500", "rule": "full", "answer": "11", "tokens_used": 1289, "full_tokens": 1289}
-{"id": "test/intermediate_algebra/1168.json", "dataset": "math500", "rule": "full", "answer": "16", "tokens_used": 2231, "full_tokens": 2231}
-{"id": "test/algebra/722.json", "dataset": "math500", "rule": "full", "answer": "9901", "tokens_used": 4878, "full_tokens": 4878}
-{"id": "test/prealgebra/1247.json", "dataset": "math500", "rule": "full", "answer": "5", "tokens_used": 1048, "full_tokens": 1048}
-{"id": "test/intermediate_algebra/956.json", "dataset": "math500", "rule": "full", "answer": "(6, 31, -1)", "tokens_used": 4930, "full_tokens": 4930}
-{"id": "test/intermediate_algebra/1247.json", "dataset": "math500", "rule": "full", "answer": "-256", "tokens_used": 4028, "full_tokens": 4028}
-{"id": "test/precalculus/675.json", "dataset": "math500", "rule": "full", "answer": "4", "tokens_used": 4616, "full_tokens": 4616}
-{"id": "test/intermediate_algebra/279.json", "dataset": "math500", "rule": "full", "answer": "10", "tokens_used": 8813, "full_tokens": 8813}
-{"id": "test/precalculus/1146.json", "dataset": "math500", "rule": "full", "answer": "\\dfrac{35}{64}", "tokens_used": 7726, "full_tokens": 7726}
-{"id": "test/prealgebra/1747.json", "dataset": "math500", "rule": "full", "answer": "1", "tokens_used": 1025, "full_tokens": 1025}
-{"id": "test/algebra/2046.json", "dataset": "math500", "rule": "full", "answer": "x^3 + 6x^2 - 3x + 6", "tokens_used": 2921, "full_tokens": 2921}
-{"id": "test/prealgebra/1233.json", "dataset": "math500", "rule": "full", "answer": "10\\%", "tokens_used": 2086, "full_tokens": 2086}
-{"id": "test/precalculus/1313.json", "dataset": "math500", "rule": "full", "answer": "46", "tokens_used": 3660, "full_tokens": 3660}
-{"id": "test/intermediate_algebra/207.json", "dataset": "math500", "rule": "full", "answer": "-1", "tokens_used": 4476, "full_tokens": 4476}
-{"id": "test/number_theory/46.json", "dataset": "math500", "rule": "full", "answer": "40_9", "tokens_used": 1567, "full_tokens": 1567}
-{"id": "test/number_theory/516.json", "dataset": "math500", "rule": "full", "answer": "2516", "tokens_used": 16384, "full_tokens": 16384}
-{"id": "test/geometry/456.json", "dataset": "math500", "rule": "full", "answer": "3", "tokens_used": 1638, "full_tokens": 1638}
-{"id": "test/algebra/2253.json", "dataset": "math500", "rule": "full", "answer": "\\dfrac{3\\sqrt{3}}{4}", "tokens_used": 2041, "full_tokens": 2041}
-{"id": "test/precalculus/24313.json", "dataset": "math500", "rule": "full", "answer": "\\cot x", "tokens_used": 1297, "full_tokens": 1297}
-{"id": "test/counting_and_probability/1114.json", "dataset": "math500", "rule": "full", "answer": "\\dfrac{11}{36}", "tokens_used": 2783, "full_tokens": 2783}
-{"id": "test/intermediate_algebra/623.json", "dataset": "math500", "rule": "full", "answer": "0", "tokens_used": 7371, "full_tokens": 7371}
-{"id": "test/algebra/1004.json", "dataset": "math500", "rule": "full", "answer": "4", "tokens_used": 1381, "full_tokens": 1381}
-{"id": "test/intermediate_algebra/47.json", "dataset": "math500", "rule": "full", "answer": "(-2, 1)", "tokens_used": 2883, "full_tokens": 2883}
-{"id": "test/prealgebra/192.json", "dataset": "math500", "rule": "full", "answer": "2", "tokens_used": 2470, "full_tokens": 2470}
-{"id": "test/intermediate_algebra/1849.json", "dataset": "math500", "rule": "full", "answer": "9", "tokens_used": 16384, "full_tokens": 16384}
-{"id": "test/algebra/1035.json", "dataset": "math500", "rule": "full", "answer": "3", "tokens_used": 1282, "full_tokens": 1282}
-{"id": "test/algebra/2700.json", "dataset": "math500", "rule": "full", "answer": "\\dfrac{3}{2}", "tokens_used": 11134, "full_tokens": 11134}
-{"id": "test/intermediate_algebra/2046.json", "dataset": "math500", "rule": "full", "answer": "2", "tokens_used": 2382, "full_tokens": 2382}
-{"id": "test/algebra/893.json", "dataset": "math500", "rule": "full", "answer": "-1", "tokens_used": 2394, "full_tokens": 2394}
-{"id": "test/geometry/353.json", "dataset": "math500", "rule": "full", "answer": "\\sqrt{5}", "tokens_used": 1674, "full_tokens": 1674}
-{"id": "test/prealgebra/307.json", "dataset": "math500", "rule": "full", "answer": "240", "tokens_used": 1722, "full_tokens": 1722}
-{"id": "test/algebra/567.json", "dataset": "math500", "rule": "full", "answer": "1", "tokens_used": 1742, "full_tokens": 1742}
-{"id": "test/algebra/892.json", "dataset": "math500", "rule": "full", "answer": "2", "tokens_used": 4296, "full_tokens": 4296}
-{"id": "test/number_theory/357.json", "dataset": "math500", "rule": "full", "answer": "21", "tokens_used": 2125, "full_tokens": 2125}
-{"id": "test/prealgebra/1761.json", "dataset": "math500", "rule": "full", "answer": "\\dfrac{3}{2}", "tokens_used": 1255, "full_tokens": 1255}
-{"id": "test/algebra/2023.json", "dataset": "math500", "rule": "full", "answer": "1", "tokens_used": 1000, "full_tokens": 1000}
-{"id": "test/counting_and_probability/377.json", "dataset": "math500", "rule": "full", "answer": "\\dfrac{448}{15625}", "tokens_used": 3848, "full_tokens": 3848}
-{"id": "test/algebra/873.json", "dataset": "math500", "rule": "full", "answer": "33", "tokens_used": 1637, "full_tokens": 1637}
-{"id": "test/prealgebra/1646.json", "dataset": "math500", "rule": "full", "answer": "130", "tokens_used": 3709, "full_tokens": 3709}
-{"id": "test/precalculus/34.json", "dataset": "math500", "rule": "full", "answer": "-4", "tokens_used": 1362, "full_tokens": 1362}
-{"id": "test/intermediate_algebra/662.json", "dataset": "math500", "rule": "full", "answer": "1 - \\sqrt{19}", "tokens_used": 5680, "full_tokens": 5680}
-{"id": "test/prealgebra/105.json", "dataset": "math500", "rule": "full", "answer": "E", "tokens_used": 2106, "full_tokens": 2106}
-{"id": "test/prealgebra/1924.json", "dataset": "math500", "rule": "full", "answer": "2k + 2", "tokens_used": 1034, "full_tokens": 1034}
-{"id": "test/precalculus/1300.json", "dataset": "math500", "rule": "full", "answer": "\\begin{pmatrix} -\\dfrac{1}{3} \\\\ \\dfrac{2}{3} \\\\ \\dfrac{5}{3} \\end{pmatrix}", "tokens_used": 2374, "full_tokens": 2374}
-{"id": "test/geometry/183.json", "dataset": "math500", "rule": "full", "answer": "105^\\circ", "tokens_used": 16384, "full_tokens": 16384}
-{"id": "test/intermediate_algebra/582.json", "dataset": "math500", "rule": "full", "answer": "850", "tokens_used": 10208, "full_tokens": 10208}
-{"id": "test/intermediate_algebra/431.json", "dataset": "math500", "rule": "full", "answer": "(a + 5)(b + 2)", "tokens_used": 795, "full_tokens": 795}
-{"id": "test/intermediate_algebra/558.json", "dataset": "math500", "rule": "full", "answer": "[1, 4]", "tokens_used": 16384, "full_tokens": 16384}
-{"id": "test/intermediate_algebra/362.json", "dataset": "math500", "rule": "full", "answer": "40", "tokens_used": 16384, "full_tokens": 16384}
-{"id": "test/prealgebra/1804.json", "dataset": "math500", "rule": "full", "answer": "29", "tokens_used": 1700, "full_tokens": 1700}
-{"id": "test/intermediate_algebra/515.json", "dataset": "math500", "rule": "full", "answer": "\\dfrac{4}{3}", "tokens_used": 1143, "full_tokens": 1143}
-{"id": "test/number_theory/914.json", "dataset": "math500", "rule": "full", "answer": "9", "tokens_used": 1627, "full_tokens": 1627}
-{"id": "test/intermediate_algebra/894.json", "dataset": "math500", "rule": "full", "answer": "2", "tokens_used": 8610, "full_tokens": 8610}
-{"id": "test/precalculus/44.json", "dataset": "math500", "rule": "full", "answer": "120", "tokens_used": 3068, "full_tokens": 3068}
-{"id": "test/intermediate_algebra/345.json", "dataset": "math500", "rule": "full", "answer": "1", "tokens_used": 16384, "full_tokens": 16384}
-{"id": "test/counting_and_probability/23957.json", "dataset": "math500", "rule": "full", "answer": "210", "tokens_used": 1861, "full_tokens": 1861}
-{"id": "test/algebra/2058.json", "dataset": "math500", "rule": "full", "answer": "13", "tokens_used": 5254, "full_tokens": 5254}
-{"id": "test/algebra/2593.json", "dataset": "math500", "rule": "full", "answer": "8000", "tokens_used": 2923, "full_tokens": 2923}
-{"id": "test/intermediate_algebra/1898.json", "dataset": "math500", "rule": "full", "answer": "-5", "tokens_used": 2007, "full_tokens": 2007}
-{"id": "test/counting_and_probability/1060.json", "dataset": "math500", "rule": "full", "answer": "1260", "tokens_used": 3000, "full_tokens": 3000}
-{"id": "test/algebra/2157.json", "dataset": "math500", "rule": "full", "answer": "2", "tokens_used": 1584, "full_tokens": 1584}
-{"id": "test/algebra/2251.json", "dataset": "math500", "rule": "full", "answer": "3", "tokens_used": 1247, "full_tokens": 1247}
-{"id": "test/intermediate_algebra/232.json", "dataset": "math500", "rule": "full", "answer": "81", "tokens_used": 8209, "full_tokens": 8209}
-{"id": "test/prealgebra/1733.json", "dataset": "math500", "rule": "full", "answer": "3", "tokens_used": 9673, "full_tokens": 9673}
-{"id": "test/intermediate_algebra/128.json", "dataset": "math500", "rule": "full", "answer": "B", "tokens_used": 16384, "full_tokens": 16384}
-{"id": "test/prealgebra/505.json", "dataset": "math500", "rule": "full", "answer": "6", "tokens_used": 1075, "full_tokens": 1075}
-{"id": "test/algebra/1332.json", "dataset": "math500", "rule": "full", "answer": "9", "tokens_used": 1296, "full_tokens": 1296}
-{"id": "test/geometry/283.json", "dataset": "math500", "rule": "full", "answer": "8", "tokens_used": 8532, "full_tokens": 8532}
-{"id": "test/algebra/972.json", "dataset": "math500", "rule": "full", "answer": "\\dfrac{11}{2}", "tokens_used": 1969, "full_tokens": 1969}
-{"id": "test/algebra/2232.json", "dataset": "math500", "rule": "full", "answer": "-3", "tokens_used": 2238, "full_tokens": 2238}
-{"id": "test/intermediate_algebra/1063.json", "dataset": "math500", "rule": "full", "answer": "1 + 274i", "tokens_used": 7867, "full_tokens": 7867}
-{"id": "test/number_theory/847.json", "dataset": "math500", "rule": "full", "answer": "4210", "tokens_used": 1798, "full_tokens": 1798}
-{"id": "test/algebra/661.json", "dataset": "math500", "rule": "full", "answer": "36", "tokens_used": 8336, "full_tokens": 8336}
-{"id": "test/geometry/1140.json", "dataset": "math500", "rule": "full", "answer": "\\dfrac{3840}{289}", "tokens_used": 7532, "full_tokens": 7532}
-{"id": "test/number_theory/753.json", "dataset": "math500", "rule": "full", "answer": "13", "tokens_used": 5110, "full_tokens": 5110}
-{"id": "test/algebra/246.json", "dataset": "math500", "rule": "full", "answer": "8", "tokens_used": 2973, "full_tokens": 2973}
-{"id": "test/prealgebra/1686.json", "dataset": "math500", "rule": "full", "answer": "4", "tokens_used": 2196, "full_tokens": 2196}
-{"id": "test/prealgebra/1807.json", "dataset": "math500", "rule": "full", "answer": "120", "tokens_used": 1315, "full_tokens": 1315}
-{"id": "test/intermediate_algebra/1126.json", "dataset": "math500", "rule": "full", "answer": "16", "tokens_used": 3171, "full_tokens": 3171}
-{"id": "test/prealgebra/1297.json", "dataset": "math500", "rule": "full", "answer": "9", "tokens_used": 2044, "full_tokens": 2044}
-{"id": "test/intermediate_algebra/2022.json", "dataset": "math500", "rule": "full", "answer": "64", "tokens_used": 5311, "full_tokens": 5311}
-{"id": "test/number_theory/1257.json", "dataset": "math500", "rule": "full", "answer": "204_5", "tokens_used": 3146, "full_tokens": 3146}
-{"id": "test/counting_and_probability/430.json", "dataset": "math500", "rule": "full", "answer": "\\dfrac{1}{30}", "tokens_used": 15985, "full_tokens": 15985}
-{"id": "test/intermediate_algebra/1151.json", "dataset": "math500", "rule": "full", "answer": "1", "tokens_used": 6335, "full_tokens": 6335}
-{"id": "test/number_theory/156.json", "dataset": "math500", "rule": "full", "answer": "13", "tokens_used": 2611, "full_tokens": 2611}
-{"id": "test/number_theory/612.json", "dataset": "math500", "rule": "full", "answer": "2", "tokens_used": 958, "full_tokens": 958}
-{"id": "test/counting_and_probability/159.json", "dataset": "math500", "rule": "full", "answer": "28800", "tokens_used": 3465, "full_tokens": 3465}
-{"id": "test/precalculus/477.json", "dataset": "math500", "rule": "full", "answer": "3\\sqrt{5}", "tokens_used": 2668, "full_tokens": 2668}
-{"id": "test/precalculus/43.json", "dataset": "math500", "rule": "full", "answer": "(15, -29)", "tokens_used": 2289, "full_tokens": 2289}
-{"id": "test/intermediate_algebra/1408.json", "dataset": "math500", "rule": "full", "answer": "1", "tokens_used": 16384, "full_tokens": 16384}
-{"id": "test/algebra/1519.json", "dataset": "math500", "rule": "full", "answer": "\\dfrac{\\sqrt{3}}{3}", "tokens_used": 1371, "full_tokens": 1371}
-{"id": "test/intermediate_algebra/966.json", "dataset": "math500", "rule": "full", "answer": "16", "tokens_used": 6641, "full_tokens": 6641}
-{"id": "test/algebra/988.json", "dataset": "math500", "rule": "full", "answer": "11", "tokens_used": 1140, "full_tokens": 1140}
-{"id": "test/number_theory/931.json", "dataset": "math500", "rule": "full", "answer": "49", "tokens_used": 1914, "full_tokens": 1914}
-{"id": "test/intermediate_algebra/964.json", "dataset": "math500", "rule": "full", "answer": "1", "tokens_used": 4091, "full_tokens": 4091}
-{"id": "test/precalculus/986.json", "dataset": "math500", "rule": "full", "answer": "144", "tokens_used": 3901, "full_tokens": 3901}
-{"id": "test/geometry/172.json", "dataset": "math500", "rule": "full", "answer": "16", "tokens_used": 6964, "full_tokens": 6964}
-{"id": "test/counting_and_probability/230.json", "dataset": "math500", "rule": "full", "answer": "\\dfrac{2}{21}", "tokens_used": 2460, "full_tokens": 2460}
-{"id": "test/geometry/880.json", "dataset": "math500", "rule": "full", "answer": "2\\sqrt{41}", "tokens_used": 12979, "full_tokens": 12979}
-{"id": "test/counting_and_probability/803.json", "dataset": "math500", "rule": "full", "answer": "\\dfrac{1}{4}", "tokens_used": 3223, "full_tokens": 3223}
-{"id": "test/precalculus/117.json", "dataset": "math500", "rule": "full", "answer": "30", "tokens_used": 12148, "full_tokens": 12148}
-{"id": "test/intermediate_algebra/1410.json", "dataset": "math500", "rule": "full", "answer": "\\dfrac{6}{5}", "tokens_used": 4923, "full_tokens": 4923}
-{"id": "test/algebra/2570.json", "dataset": "math500", "rule": "full", "answer": "2093", "tokens_used": 16384, "full_tokens": 16384}
-{"id": "test/algebra/621.json", "dataset": "math500", "rule": "full", "answer": "3.21", "tokens_used": 1754, "full_tokens": 1754}
-{"id": "test/number_theory/521.json", "dataset": "math500", "rule": "full", "answer": "18", "tokens_used": 2239, "full_tokens": 2239}
-{"id": "test/algebra/1255.json", "dataset": "math500", "rule": "full", "answer": "6", "tokens_used": 1188, "full_tokens": 1188}
-{"id": "test/prealgebra/1655.json", "dataset": "math500", "rule": "full", "answer": "\\dfrac{17}{50}", "tokens_used": 1725, "full_tokens": 1725}
-{"id": "test/algebra/2517.json", "dataset": "math500", "rule": "full", "answer": "-\\dfrac{35}{9}", "tokens_used": 16384, "full_tokens": 16384}
-{"id": "test/precalculus/697.json", "dataset": "math500", "rule": "full", "answer": "-\\sqrt{3}", "tokens_used": 11857, "full_tokens": 11857}
-{"id": "test/prealgebra/1356.json", "dataset": "math500", "rule": "full", "answer": "\\dfrac{4}{9}", "tokens_used": 2392, "full_tokens": 2392}
-{"id": "test/prealgebra/1003.json", "dataset": "math500", "rule": "full", "answer": "26.25", "tokens_used": 16384, "full_tokens": 16384}
-{"id": "test/algebra/478.json", "dataset": "math500", "rule": "full", "answer": "65", "tokens_used": 1024, "full_tokens": 1024}
-{"id": "test/counting_and_probability/181.json", "dataset": "math500", "rule": "full", "answer": "19", "tokens_used": 15118, "full_tokens": 15118}
-{"id": "test/geometry/802.json", "dataset": "math500", "rule": "full", "answer": "12", "tokens_used": 1723, "full_tokens": 1723}
-{"id": "test/algebra/297.json", "dataset": "math500", "rule": "full", "answer": "1736", "tokens_used": 14765, "full_tokens": 14765}
-{"id": "test/prealgebra/1272.json", "dataset": "math500", "rule": "full", "answer": "\\dfrac{13}{15}", "tokens_used": 1179, "full_tokens": 1179}
-{"id": "test/algebra/841.json", "dataset": "math500", "rule": "full", "answer": "350", "tokens_used": 1562, "full_tokens": 1562}
-{"id": "test/algebra/686.json", "dataset": "math500", "rule": "full", "answer": "4", "tokens_used": 4526, "full_tokens": 4526}
-{"id": "test/algebra/351.json", "dataset": "math500", "rule": "full", "answer": "2", "tokens_used": 1821, "full_tokens": 1821}
-{"id": "test/intermediate_algebra/991.json", "dataset": "math500", "rule": "full", "answer": "3", "tokens_used": 2388, "full_tokens": 2388}
-{"id": "test/number_theory/598.json", "dataset": "math500", "rule": "full", "answer": "0.0000672", "tokens_used": 16384, "full_tokens": 16384}
-{"id": "test/geometry/65.json", "dataset": "math500", "rule": "full", "answer": "30", "tokens_used": 3544, "full_tokens": 3544}
-{"id": "test/prealgebra/1113.json", "dataset": "math500", "rule": "full", "answer": "60", "tokens_used": 2206, "full_tokens": 2206}
-{"id": "test/precalculus/659.json", "dataset": "math500", "rule": "full", "answer": "5x - 7y + 11z + 4 = 0", "tokens_used": 1912, "full_tokens": 1912}
-{"id": "test/prealgebra/1908.json", "dataset": "math500", "rule": "full", "answer": "2", "tokens_used": 1695, "full_tokens": 1695}
-{"id": "test/algebra/1275.json", "dataset": "math500", "rule": "full", "answer": "\\dfrac{\\sqrt{3}}{3}", "tokens_used": 1151, "full_tokens": 1151}
-{"id": "test/prealgebra/1922.json", "dataset": "math500", "rule": "full", "answer": "1251", "tokens_used": 1551, "full_tokens": 1551}
-{"id": "test/algebra/1082.json", "dataset": "math500", "rule": "full", "answer": "23", "tokens_used": 2743, "full_tokens": 2743}
-{"id": "test/intermediate_algebra/183.json", "dataset": "math500", "rule": "full", "answer": "[2, +\\infty)", "tokens_used": 16384, "full_tokens": 16384}
-{"id": "test/algebra/1214.json", "dataset": "math500", "rule": "full", "answer": "1", "tokens_used": 1159, "full_tokens": 1159}
-{"id": "test/number_theory/978.json", "dataset": "math500", "rule": "full", "answer": "7", "tokens_used": 2814, "full_tokens": 2814}
-{"id": "test/algebra/2199.json", "dataset": "math500", "rule": "full", "answer": "7", "tokens_used": 2563, "full_tokens": 2563}
-{"id": "test/algebra/733.json", "dataset": "math500", "rule": "full", "answer": "6", "tokens_used": 3737, "full_tokens": 3737}
-{"id": "test/geometry/702.json", "dataset": "math500", "rule": "full", "answer": "160", "tokens_used": 6901, "full_tokens": 6901}
-{"id": "test/counting_and_probability/51.json", "dataset": "math500", "rule": "full", "answer": "\\dfrac{13}{18}", "tokens_used": 2440, "full_tokens": 2440}
-{"id": "test/algebra/109.json", "dataset": "math500", "rule": "full", "answer": "0", "tokens_used": 1513, "full_tokens": 1513}
-{"id": "test/geometry/221.json", "dataset": "math500", "rule": "full", "answer": "30", "tokens_used": 2690, "full_tokens": 2690}
-{"id": "test/intermediate_algebra/1422.json", "dataset": "math500", "rule": "full", "answer": "4", "tokens_used": 1135, "full_tokens": 1135}
-{"id": "test/intermediate_algebra/2196.json", "dataset": "math500", "rule": "full", "answer": "1", "tokens_used": 16384, "full_tokens": 16384}
-{"id": "test/intermediate_algebra/591.json", "dataset": "math500", "rule": "full", "answer": "24", "tokens_used": 1497, "full_tokens": 1497}
-{"id": "test/algebra/1937.json", "dataset": "math500", "rule": "full", "answer": "1600", "tokens_used": 5529, "full_tokens": 5529}
-{"id": "test/number_theory/838.json", "dataset": "math500", "rule": "full", "answer": "6", "tokens_used": 8578, "full_tokens": 8578}
-{"id": "test/counting_and_probability/508.json", "dataset": "math500", "rule": "full", "answer": "10080", "tokens_used": 1976, "full_tokens": 1976}
-{"id": "test/prealgebra/1907.json", "dataset": "math500", "rule": "full", "answer": "17", "tokens_used": 1368, "full_tokens": 1368}
-{"id": "test/prealgebra/2086.json", "dataset": "math500", "rule": "full", "answer": "40", "tokens_used": 3129, "full_tokens": 3129}
-{"id": "test/number_theory/149.json", "dataset": "math500", "rule": "full", "answer": "66", "tokens_used": 1870, "full_tokens": 1870}
-{"id": "test/algebra/291.json", "dataset": "math500", "rule": "full", "answer": "\\dfrac{2}{3}", "tokens_used": 2919, "full_tokens": 2919}
-{"id": "test/intermediate_algebra/1555.json", "dataset": "math500", "rule": "full", "answer": "12", "tokens_used": 2526, "full_tokens": 2526}
-{"id": "test/intermediate_algebra/1510.json", "dataset": "math500", "rule": "full", "answer": "1", "tokens_used": 16384, "full_tokens": 16384}
-{"id": "test/precalculus/263.json", "dataset": "math500", "rule": "full", "answer": "\\begin{pmatrix} -2 \\\\ -14 \\\\ -7 \\end{pmatrix}", "tokens_used": 2956, "full_tokens": 2956}
-{"id": "test/precalculus/541.json", "dataset": "math500", "rule": "full", "answer": "\\left( \\dfrac{3}{2}, -13 \\right)", "tokens_used": 1985, "full_tokens": 1985}
-{"id": "test/counting_and_probability/389.json", "dataset": "math500", "rule": "full", "answer": "28", "tokens_used": 1590, "full_tokens": 1590}
-{"id": "test/number_theory/1201.json", "dataset": "math500", "rule": "full", "answer": "1", "tokens_used": 2735, "full_tokens": 2735}
-{"id": "test/number_theory/234.json", "dataset": "math500", "rule": "full", "answer": "16", "tokens_used": 1392, "full_tokens": 1392}
-{"id": "test/prealgebra/378.json", "dataset": "math500", "rule": "full", "answer": "12", "tokens_used": 9798, "full_tokens": 9798}
-{"id": "test/prealgebra/1555.json", "dataset": "math500", "rule": "full", "answer": "5", "tokens_used": 2086, "full_tokens": 2086}
-{"id": "test/algebra/2102.json", "dataset": "math500", "rule": "full", "answer": "56", "tokens_used": 1113, "full_tokens": 1113}
-{"id": "test/intermediate_algebra/102.json", "dataset": "math500", "rule": "full", "answer": "2", "tokens_used": 16384, "full_tokens": 16384}
-{"id": "test/counting_and_probability/765.json", "dataset": "math500", "rule": "full", "answer": "300", "tokens_used": 16384, "full_tokens": 16384}
-{"id": "test/algebra/907.json", "dataset": "math500", "rule": "full", "answer": "2", "tokens_used": 1225, "full_tokens": 1225}
-{"id": "test/prealgebra/1436.json", "dataset": "math500", "rule": "full", "answer": "6", "tokens_used": 2319, "full_tokens": 2319}
-{"id": "test/number_theory/417.json", "dataset": "math500", "rule": "full", "answer": "11111111100", "tokens_used": 16384, "full_tokens": 16384}
-{"id": "test/algebra/864.json", "dataset": "math500", "rule": "full", "answer": "(-1, 6)", "tokens_used": 2549, "full_tokens": 2549}
-{"id": "test/counting_and_probability/282.json", "dataset": "math500", "rule": "full", "answer": "B", "tokens_used": 16384, "full_tokens": 16384}
-{"id": "test/prealgebra/1961.json", "dataset": "math500", "rule": "full", "answer": "\\dfrac{16}{27}", "tokens_used": 1560, "full_tokens": 1560}
-{"id": "test/number_theory/89.json", "dataset": "math500", "rule": "full", "answer": "900", "tokens_used": 2571, "full_tokens": 2571}
-{"id": "test/geometry/547.json", "dataset": "math500", "rule": "full", "answer": "150", "tokens_used": 9335, "full_tokens": 9335}
-{"id": "test/number_theory/183.json", "dataset": "math500", "rule": "full", "answer": "14", "tokens_used": 4750, "full_tokens": 4750}
-{"id": "test/precalculus/190.json", "dataset": "math500", "rule": "full", "answer": "\\dfrac{9}{256}", "tokens_used": 11761, "full_tokens": 11761}
-{"id": "test/algebra/2159.json", "dataset": "math500", "rule": "full", "answer": "11", "tokens_used": 2122, "full_tokens": 2122}
-{"id": "test/counting_and_probability/71.json", "dataset": "math500", "rule": "full", "answer": "3", "tokens_used": 1803, "full_tokens": 1803}
-{"id": "test/precalculus/819.json", "dataset": "math500", "rule": "full", "answer": "C", "tokens_used": 960, "full_tokens": 960}
-{"id": "test/precalculus/1056.json", "dataset": "math500", "rule": "full", "answer": "288\\pi", "tokens_used": 3110, "full_tokens": 3110}
-{"id": "test/prealgebra/2057.json", "dataset": "math500", "rule": "full", "answer": "90", "tokens_used": 1334, "full_tokens": 1334}
-{"id": "test/intermediate_algebra/986.json", "dataset": "math500", "rule": "full", "answer": "\\dfrac{16}{5}", "tokens_used": 2343, "full_tokens": 2343}
-{"id": "test/algebra/1578.json", "dataset": "math500", "rule": "full", "answer": "10", "tokens_used": 1898, "full_tokens": 1898}
-{"id": "test/intermediate_algebra/1354.json", "dataset": "math500", "rule": "full", "answer": "998", "tokens_used": 16384, "full_tokens": 16384}
-{"id": "test/precalculus/441.json", "dataset": "math500", "rule": "full", "answer": "30", "tokens_used": 1296, "full_tokens": 1296}
-{"id": "test/intermediate_algebra/1837.json", "dataset": "math500", "rule": "full", "answer": "34", "tokens_used": 2265, "full_tokens": 2265}
-{"id": "test/prealgebra/153.json", "dataset": "math500", "rule": "full", "answer": "\\dfrac{5}{9}", "tokens_used": 2409, "full_tokens": 2409}
-{"id": "test/precalculus/989.json", "dataset": "math500", "rule": "full", "answer": "4", "tokens_used": 16384, "full_tokens": 16384}
-{"id": "test/intermediate_algebra/337.json", "dataset": "math500", "rule": "full", "answer": "22", "tokens_used": 2011, "full_tokens": 2011}
-{"id": "test/algebra/975.json", "dataset": "math500", "rule": "full", "answer": "-4", "tokens_used": 2437, "full_tokens": 2437}
-{"id": "test/geometry/229.json", "dataset": "math500", "rule": "full", "answer": "10", "tokens_used": 16384, "full_tokens": 16384}
-{"id": "test/prealgebra/874.json", "dataset": "math500", "rule": "full", "answer": "52", "tokens_used": 4988, "full_tokens": 4988}
-{"id": "test/algebra/1143.json", "dataset": "math500", "rule": "full", "answer": "17", "tokens_used": 3052, "full_tokens": 3052}
-{"id": "test/algebra/2626.json", "dataset": "math500", "rule": "full", "answer": "26511", "tokens_used": 5004, "full_tokens": 5004}
-{"id": "test/geometry/254.json", "dataset": "math500", "rule": "full", "answer": "3", "tokens_used": 1287, "full_tokens": 1287}
-{"id": "test/prealgebra/1251.json", "dataset": "math500", "rule": "full", "answer": "8", "tokens_used": 1969, "full_tokens": 1969}
-{"id": "test/intermediate_algebra/1210.json", "dataset": "math500", "rule": "full", "answer": "-13x + 3", "tokens_used": 7691, "full_tokens": 7691}
-{"id": "test/algebra/1787.json", "dataset": "math500", "rule": "full", "answer": "12", "tokens_used": 16384, "full_tokens": 16384}
-{"id": "test/intermediate_algebra/1123.json", "dataset": "math500", "rule": "full", "answer": "\\dfrac{10}{11}", "tokens_used": 1803, "full_tokens": 1803}
-{"id": "test/precalculus/920.json", "dataset": "math500", "rule": "full", "answer": "0", "tokens_used": 16384, "full_tokens": 16384}
-{"id": "test/number_theory/1065.json", "dataset": "math500", "rule": "full", "answer": "17", "tokens_used": 2257, "full_tokens": 2257}
-{"id": "test/algebra/1934.json", "dataset": "math500", "rule": "full", "answer": "13", "tokens_used": 1353, "full_tokens": 1353}
-{"id": "test/counting_and_probability/894.json", "dataset": "math500", "rule": "full", "answer": "540", "tokens_used": 3327, "full_tokens": 3327}
-{"id": "test/algebra/2064.json", "dataset": "math500", "rule": "full", "answer": "81", "tokens_used": 2607, "full_tokens": 2607}
-{"id": "test/prealgebra/1458.json", "dataset": "math500", "rule": "full", "answer": "\\dfrac{1}{8}", "tokens_used": 888, "full_tokens": 888}
-{"id": "test/counting_and_probability/1009.json", "dataset": "math500", "rule": "full", "answer": "28", "tokens_used": 2765, "full_tokens": 2765}
-{"id": "test/precalculus/452.json", "dataset": "math500", "rule": "full", "answer": "E", "tokens_used": 1399, "full_tokens": 1399}
-{"id": "test/prealgebra/1995.json", "dataset": "math500", "rule": "full", "answer": "\\dfrac{8}{21}", "tokens_used": 3682, "full_tokens": 3682}
-{"id": "test/geometry/473.json", "dataset": "math500", "rule": "full", "answer": "864", "tokens_used": 1081, "full_tokens": 1081}
-{"id": "test/algebra/694.json", "dataset": "math500", "rule": "full", "answer": "16", "tokens_used": 2254, "full_tokens": 2254}
-{"id": "test/intermediate_algebra/149.json", "dataset": "math500", "rule": "full", "answer": "22", "tokens_used": 1538, "full_tokens": 1538}
-{"id": "test/precalculus/580.json", "dataset": "math500", "rule": "full", "answer": "120", "tokens_used": 1945, "full_tokens": 1945}
-{"id": "test/geometry/347.json", "dataset": "math500", "rule": "full", "answer": "76", "tokens_used": 3854, "full_tokens": 3854}
-{"id": "test/prealgebra/1317.json", "dataset": "math500", "rule": "full", "answer": "4", "tokens_used": 1150, "full_tokens": 1150}
-{"id": "test/geometry/483.json", "dataset": "math500", "rule": "full", "answer": "15", "tokens_used": 1192, "full_tokens": 1192}
-{"id": "test/geometry/826.json", "dataset": "math500", "rule": "full", "answer": "5", "tokens_used": 16384, "full_tokens": 16384}
-{"id": "test/algebra/524.json", "dataset": "math500", "rule": "full", "answer": "4005", "tokens_used": 1415, "full_tokens": 1415}
-{"id": "test/prealgebra/1742.json", "dataset": "math500", "rule": "full", "answer": "\\dfrac{33}{100}", "tokens_used": 1638, "full_tokens": 1638}
-{"id": "test/geometry/226.json", "dataset": "math500", "rule": "full", "answer": "180", "tokens_used": 3639, "full_tokens": 3639}
-{"id": "test/number_theory/466.json", "dataset": "math500", "rule": "full", "answer": "1", "tokens_used": 2580, "full_tokens": 2580}
-{"id": "test/counting_and_probability/913.json", "dataset": "math500", "rule": "full", "answer": "6", "tokens_used": 2797, "full_tokens": 2797}
-{"id": "test/algebra/2551.json", "dataset": "math500", "rule": "full", "answer": "10", "tokens_used": 1792, "full_tokens": 1792}
-{"id": "test/number_theory/634.json", "dataset": "math500", "rule": "full", "answer": "333", "tokens_used": 2972, "full_tokens": 2972}
-{"id": "test/number_theory/533.json", "dataset": "math500", "rule": "full", "answer": "1030", "tokens_used": 2099, "full_tokens": 2099}
-{"id": "test/prealgebra/993.json", "dataset": "math500", "rule": "full", "answer": "1250", "tokens_used": 2162, "full_tokens": 2162}
-{"id": "test/geometry/686.json", "dataset": "math500", "rule": "full", "answer": "18 + 2\\pi", "tokens_used": 5861, "full_tokens": 5861}
-{"id": "test/algebra/346.json", "dataset": "math500", "rule": "full", "answer": "7", "tokens_used": 2041, "full_tokens": 2041}
-{"id": "test/algebra/1282.json", "dataset": "math500", "rule": "full", "answer": "11", "tokens_used": 2886, "full_tokens": 2886}
-{"id": "test/prealgebra/1834.json", "dataset": "math500", "rule": "full", "answer": "\\sqrt{53}", "tokens_used": 1512, "full_tokens": 1512}
-{"id": "test/number_theory/691.json", "dataset": "math500", "rule": "full", "answer": "255", "tokens_used": 1507, "full_tokens": 1507}
-{"id": "test/prealgebra/1512.json", "dataset": "math500", "rule": "full", "answer": "7\\pi", "tokens_used": 3349, "full_tokens": 3349}
-{"id": "test/number_theory/1287.json", "dataset": "math500", "rule": "full", "answer": "8", "tokens_used": 3030, "full_tokens": 3030}
-{"id": "test/prealgebra/260.json", "dataset": "math500", "rule": "full", "answer": "36", "tokens_used": 5504, "full_tokens": 5504}
-{"id": "test/algebra/1184.json", "dataset": "math500", "rule": "full", "answer": "129", "tokens_used": 2749, "full_tokens": 2749}
-{"id": "test/prealgebra/1787.json", "dataset": "math500", "rule": "full", "answer": "1", "tokens_used": 1112, "full_tokens": 1112}
-{"id": "test/precalculus/768.json", "dataset": "math500", "rule": "full", "answer": "3 + 2\\sqrt{2}", "tokens_used": 3469, "full_tokens": 3469}
-{"id": "test/intermediate_algebra/1411.json", "dataset": "math500", "rule": "full", "answer": "108", "tokens_used": 16384, "full_tokens": 16384}
-{"id": "test/intermediate_algebra/960.json", "dataset": "math500", "rule": "full", "answer": "1", "tokens_used": 16384, "full_tokens": 16384}
-{"id": "test/number_theory/631.json", "dataset": "math500", "rule": "full", "answer": "36", "tokens_used": 2755, "full_tokens": 2755}
-{"id": "test/precalculus/1172.json", "dataset": "math500", "rule": "full", "answer": "7", "tokens_used": 3415, "full_tokens": 3415}
-{"id": "test/intermediate_algebra/1300.json", "dataset": "math500", "rule": "full", "answer": "16", "tokens_used": 4425, "full_tokens": 4425}
-{"id": "test/algebra/634.json", "dataset": "math500", "rule": "full", "answer": "4", "tokens_used": 1708, "full_tokens": 1708}
-{"id": "test/counting_and_probability/25149.json", "dataset": "math500", "rule": "full", "answer": "63", "tokens_used": 1999, "full_tokens": 1999}
-{"id": "test/intermediate_algebra/90.json", "dataset": "math500", "rule": "full", "answer": "898", "tokens_used": 3852, "full_tokens": 3852}
-{"id": "test/algebra/2486.json", "dataset": "math500", "rule": "full", "answer": "\\left( \\frac{3}{5}, \\frac{8}{3} \\right]", "tokens_used": 3204, "full_tokens": 3204}
-{"id": "test/number_theory/488.json", "dataset": "math500", "rule": "full", "answer": "58", "tokens_used": 12958, "full_tokens": 12958}
-{"id": "test/precalculus/1201.json", "dataset": "math500", "rule": "full", "answer": "7", "tokens_used": 16384, "full_tokens": 16384}
-{"id": "test/intermediate_algebra/754.json", "dataset": "math500", "rule": "full", "answer": "B", "tokens_used": 7359, "full_tokens": 7359}
-{"id": "test/number_theory/1172.json", "dataset": "math500", "rule": "full", "answer": "103", "tokens_used": 2232, "full_tokens": 2232}
-{"id": "test/precalculus/881.json", "dataset": "math500", "rule": "full", "answer": "\\begin{pmatrix} -18 \\\\ -49 \\\\ 96 \\end{pmatrix}", "tokens_used": 2230, "full_tokens": 2230}
-{"id": "test/geometry/1097.json", "dataset": "math500", "rule": "full", "answer": "63", "tokens_used": 4269, "full_tokens": 4269}
-{"id": "test/counting_and_probability/339.json", "dataset": "math500", "rule": "full", "answer": "12", "tokens_used": 2514, "full_tokens": 2514}
-{"id": "test/prealgebra/1044.json", "dataset": "math500", "rule": "full", "answer": "5.1", "tokens_used": 9898, "full_tokens": 9898}
-{"id": "test/prealgebra/465.json", "dataset": "math500", "rule": "full", "answer": "6", "tokens_used": 12949, "full_tokens": 12949}
-{"id": "test/geometry/965.json", "dataset": "math500", "rule": "full", "answer": "28", "tokens_used": 9728, "full_tokens": 9728}
-{"id": "test/intermediate_algebra/446.json", "dataset": "math500", "rule": "full", "answer": "9", "tokens_used": 4807, "full_tokens": 4807}
-{"id": "test/algebra/2257.json", "dataset": "math500", "rule": "full", "answer": "\\dfrac{9}{19}", "tokens_used": 1260, "full_tokens": 1260}
-{"id": "test/intermediate_algebra/1544.json", "dataset": "math500", "rule": "full", "answer": "4", "tokens_used": 7395, "full_tokens": 7395}
-{"id": "test/precalculus/695.json", "dataset": "math500", "rule": "full", "answer": "(-\\infty, 0]", "tokens_used": 5322, "full_tokens": 5322}
-{"id": "test/geometry/711.json", "dataset": "math500", "rule": "full", "answer": "1", "tokens_used": 16384, "full_tokens": 16384}
-{"id": "test/number_theory/203.json", "dataset": "math500", "rule": "full", "answer": "15", "tokens_used": 8525, "full_tokens": 8525}
-{"id": "test/algebra/1842.json", "dataset": "math500", "rule": "full", "answer": "49", "tokens_used": 2632, "full_tokens": 2632}
-{"id": "test/number_theory/911.json", "dataset": "math500", "rule": "full", "answer": "3", "tokens_used": 16384, "full_tokens": 16384}
-{"id": "test/intermediate_algebra/1714.json", "dataset": "math500", "rule": "full", "answer": "(5, \\infty)", "tokens_used": 1028, "full_tokens": 1028}
-{"id": "test/prealgebra/1423.json", "dataset": "math500", "rule": "full", "answer": "12\\pi", "tokens_used": 851, "full_tokens": 851}
-{"id": "test/geometry/1108.json", "dataset": "math500", "rule": "full", "answer": "(2, 4)", "tokens_used": 2572, "full_tokens": 2572}
-{"id": "test/algebra/791.json", "dataset": "math500", "rule": "full", "answer": "41", "tokens_used": 2043, "full_tokens": 2043}
-{"id": "test/algebra/276.json", "dataset": "math500", "rule": "full", "answer": "12", "tokens_used": 1444, "full_tokens": 1444}
-{"id": "test/intermediate_algebra/2152.json", "dataset": "math500", "rule": "full", "answer": "0", "tokens_used": 12842, "full_tokens": 12842}
-{"id": "test/algebra/2735.json", "dataset": "math500", "rule": "full", "answer": "\\dfrac{9a + 11}{20}", "tokens_used": 1894, "full_tokens": 1894}
-{"id": "test/algebra/425.json", "dataset": "math500", "rule": "full", "answer": "-128", "tokens_used": 2382, "full_tokens": 2382}
-{"id": "test/geometry/947.json", "dataset": "math500", "rule": "full", "answer": "-\\dfrac{24}{25}", "tokens_used": 10169, "full_tokens": 10169}
-{"id": "test/prealgebra/954.json", "dataset": "math500", "rule": "full", "answer": "10", "tokens_used": 13093, "full_tokens": 13093}
-{"id": "test/algebra/1936.json", "dataset": "math500", "rule": "full", "answer": "-1", "tokens_used": 1947, "full_tokens": 1947}
-{"id": "test/counting_and_probability/870.json", "dataset": "math500", "rule": "full", "answer": "\\dfrac{1}{3}", "tokens_used": 5954, "full_tokens": 5954}
-{"id": "test/geometry/465.json", "dataset": "math500", "rule": "full", "answer": "200", "tokens_used": 9157, "full_tokens": 9157}
-{"id": "test/geometry/73.json", "dataset": "math500", "rule": "full", "answer": "4", "tokens_used": 2855, "full_tokens": 2855}
-{"id": "test/precalculus/742.json", "dataset": "math500", "rule": "full", "answer": "-\\dfrac{9}{100}", "tokens_used": 4340, "full_tokens": 4340}
-{"id": "test/intermediate_algebra/117.json", "dataset": "math500", "rule": "full", "answer": "15", "tokens_used": 9166, "full_tokens": 9166}
-{"id": "test/algebra/2176.json", "dataset": "math500", "rule": "full", "answer": "3", "tokens_used": 4375, "full_tokens": 4375}
-{"id": "test/prealgebra/1973.json", "dataset": "math500", "rule": "full", "answer": "4", "tokens_used": 617, "full_tokens": 617}
-{"id": "test/counting_and_probability/216.json", "dataset": "math500", "rule": "full", "answer": "1940", "tokens_used": 2379, "full_tokens": 2379}
-{"id": "test/algebra/509.json", "dataset": "math500", "rule": "full", "answer": "\\dfrac{13}{6}", "tokens_used": 2187, "full_tokens": 2187}
-{"id": "test/intermediate_algebra/190.json", "dataset": "math500", "rule": "full", "answer": "2", "tokens_used": 7599, "full_tokens": 7599}
-{"id": "test/intermediate_algebra/776.json", "dataset": "math500", "rule": "full", "answer": "3", "tokens_used": 13180, "full_tokens": 13180}
-{"id": "test/algebra/1457.json", "dataset": "math500", "rule": "full", "answer": "-120", "tokens_used": 1340, "full_tokens": 1340}
-{"id": "test/number_theory/483.json", "dataset": "math500", "rule": "full", "answer": "3", "tokens_used": 1715, "full_tokens": 1715}
-{"id": "test/algebra/2592.json", "dataset": "math500", "rule": "full", "answer": "26000", "tokens_used": 2877, "full_tokens": 2877}
-{"id": "test/prealgebra/1730.json", "dataset": "math500", "rule": "full", "answer": "6", "tokens_used": 2045, "full_tokens": 2045}
-{"id": "test/number_theory/368.json", "dataset": "math500", "rule": "full", "answer": "4343_6", "tokens_used": 2795, "full_tokens": 2795}
-{"id": "test/intermediate_algebra/1566.json", "dataset": "math500", "rule": "full", "answer": "2k", "tokens_used": 2847, "full_tokens": 2847}
-{"id": "test/precalculus/801.json", "dataset": "math500", "rule": "full", "answer": "113^\\circ", "tokens_used": 16384, "full_tokens": 16384}
-{"id": "test/algebra/858.json", "dataset": "math500", "rule": "full", "answer": "-2", "tokens_used": 1652, "full_tokens": 1652}
-{"id": "test/prealgebra/1238.json", "dataset": "math500", "rule": "full", "answer": "2", "tokens_used": 2387, "full_tokens": 2387}
-{"id": "test/counting_and_probability/737.json", "dataset": "math500", "rule": "full", "answer": "58500", "tokens_used": 1308, "full_tokens": 1308}
-{"id": "test/intermediate_algebra/1572.json", "dataset": "math500", "rule": "full", "answer": "5", "tokens_used": 1026, "full_tokens": 1026}
-{"id": "test/algebra/1529.json", "dataset": "math500", "rule": "full", "answer": "1", "tokens_used": 1033, "full_tokens": 1033}
-{"id": "test/algebra/1338.json", "dataset": "math500", "rule": "full", "answer": "66", "tokens_used": 1934, "full_tokens": 1934}
-{"id": "test/algebra/1547.json", "dataset": "math500", "rule": "full", "answer": "6r^2 - 4r - 24", "tokens_used": 1974, "full_tokens": 1974}
-{"id": "test/counting_and_probability/116.json", "dataset": "math500", "rule": "full", "answer": "4495", "tokens_used": 1759, "full_tokens": 1759}
-{"id": "test/counting_and_probability/238.json", "dataset": "math500", "rule": "full", "answer": "5071", "tokens_used": 16384, "full_tokens": 16384}
-{"id": "test/number_theory/686.json", "dataset": "math500", "rule": "full", "answer": "4", "tokens_used": 2480, "full_tokens": 2480}
-{"id": "test/precalculus/826.json", "dataset": "math500", "rule": "full", "answer": "-\\dfrac{1}{16}", "tokens_used": 16384, "full_tokens": 16384}
-{"id": "test/precalculus/1281.json", "dataset": "math500", "rule": "full", "answer": "11(\\sqrt{5} + 1)", "tokens_used": 11345, "full_tokens": 11345}
-{"id": "test/counting_and_probability/1014.json", "dataset": "math500", "rule": "full", "answer": "480", "tokens_used": 2357, "full_tokens": 2357}
-{"id": "test/algebra/529.json", "dataset": "math500", "rule": "full", "answer": "81", "tokens_used": 1819, "full_tokens": 1819}
-{"id": "test/intermediate_algebra/1166.json", "dataset": "math500", "rule": "full", "answer": "100", "tokens_used": 7516, "full_tokens": 7516}
-{"id": "test/algebra/1078.json", "dataset": "math500", "rule": "full", "answer": "[-\\sqrt{3}, \\sqrt{3})", "tokens_used": 5022, "full_tokens": 5022}
-{"id": "test/prealgebra/1353.json", "dataset": "math500", "rule": "full", "answer": "4", "tokens_used": 2170, "full_tokens": 2170}
-{"id": "test/intermediate_algebra/860.json", "dataset": "math500", "rule": "full", "answer": "\\text{ellipse}", "tokens_used": 3274, "full_tokens": 3274}
-{"id": "test/intermediate_algebra/1407.json", "dataset": "math500", "rule": "full", "answer": "6", "tokens_used": 8056, "full_tokens": 8056}
-{"id": "test/precalculus/96.json", "dataset": "math500", "rule": "full", "answer": "\\dfrac{7}{4}", "tokens_used": 1859, "full_tokens": 1859}
-{"id": "test/intermediate_algebra/1405.json", "dataset": "math500", "rule": "full", "answer": "16\\sqrt{3}", "tokens_used": 7404, "full_tokens": 7404}
-{"id": "test/counting_and_probability/14.json", "dataset": "math500", "rule": "full", "answer": "\\dfrac{1}{4}", "tokens_used": 2334, "full_tokens": 2334}
-{"id": "test/algebra/251.json", "dataset": "math500", "rule": "full", "answer": "2", "tokens_used": 2198, "full_tokens": 2198}
-{"id": "test/intermediate_algebra/690.json", "dataset": "math500", "rule": "full", "answer": "(1, -16, -4, 43)", "tokens_used": 1763, "full_tokens": 1763}
-{"id": "test/number_theory/820.json", "dataset": "math500", "rule": "full", "answer": "8", "tokens_used": 11624, "full_tokens": 11624}
-{"id": "test/number_theory/109.json", "dataset": "math500", "rule": "full", "answer": "4", "tokens_used": 2571, "full_tokens": 2571}
-{"id": "test/algebra/1199.json", "dataset": "math500", "rule": "full", "answer": "1", "tokens_used": 1305, "full_tokens": 1305}
-{"id": "test/geometry/106.json", "dataset": "math500", "rule": "full", "answer": "31", "tokens_used": 934, "full_tokens": 934}
-{"id": "test/prealgebra/1187.json", "dataset": "math500", "rule": "full", "answer": "189", "tokens_used": 3002, "full_tokens": 3002}
-{"id": "test/precalculus/1289.json", "dataset": "math500", "rule": "full", "answer": "-41", "tokens_used": 2609, "full_tokens": 2609}
-{"id": "test/intermediate_algebra/955.json", "dataset": "math500", "rule": "full", "answer": "17", "tokens_used": 14716, "full_tokens": 14716}
-{"id": "test/geometry/846.json", "dataset": "math500", "rule": "full", "answer": "90^\\circ", "tokens_used": 6420, "full_tokens": 6420}
-{"id": "test/algebra/2264.json", "dataset": "math500", "rule": "full", "answer": "1 + 2i", "tokens_used": 3431, "full_tokens": 3431}
-{"id": "test/algebra/1303.json", "dataset": "math500", "rule": "full", "answer": "4", "tokens_used": 1389, "full_tokens": 1389}
-{"id": "test/number_theory/427.json", "dataset": "math500", "rule": "full", "answer": "25", "tokens_used": 1569, "full_tokens": 1569}
-{"id": "test/geometry/538.json", "dataset": "math500", "rule": "full", "answer": "(8, -2)", "tokens_used": 2469, "full_tokens": 2469}
-{"id": "test/number_theory/1185.json", "dataset": "math500", "rule": "full", "answer": "6", "tokens_used": 3980, "full_tokens": 3980}
-{"id": "test/prealgebra/1743.json", "dataset": "math500", "rule": "full", "answer": "3", "tokens_used": 2325, "full_tokens": 2325}
-{"id": "test/prealgebra/1865.json", "dataset": "math500", "rule": "full", "answer": "12", "tokens_used": 3666, "full_tokens": 3666}
-{"id": "test/intermediate_algebra/1992.json", "dataset": "math500", "rule": "full", "answer": "(0, 9) \\cup (9, 36)", "tokens_used": 5033, "full_tokens": 5033}
-{"id": "test/counting_and_probability/188.json", "dataset": "math500", "rule": "full", "answer": "0", "tokens_used": 16384, "full_tokens": 16384}
-{"id": "test/intermediate_algebra/1111.json", "dataset": "math500", "rule": "full", "answer": "\\dfrac{20000}{\\pi}", "tokens_used": 2213, "full_tokens": 2213}
-{"id": "test/algebra/101.json", "dataset": "math500", "rule": "full", "answer": "[-2, 7]", "tokens_used": 1867, "full_tokens": 1867}
-{"id": "test/prealgebra/1298.json", "dataset": "math500", "rule": "full", "answer": "15x - 80", "tokens_used": 1805, "full_tokens": 1805}
-{"id": "test/prealgebra/2066.json", "dataset": "math500", "rule": "full", "answer": "23", "tokens_used": 2250, "full_tokens": 2250}
-{"id": "test/algebra/170.json", "dataset": "math500", "rule": "full", "answer": "11", "tokens_used": 2010, "full_tokens": 2010}
-{"id": "test/algebra/849.json", "dataset": "math500", "rule": "full", "answer": "18", "tokens_used": 16384, "full_tokens": 16384}
-{"id": "test/algebra/1031.json", "dataset": "math500", "rule": "full", "answer": "\\frac{11}{2}", "tokens_used": 2026, "full_tokens": 2026}
-{"id": "test/geometry/795.json", "dataset": "math500", "rule": "full", "answer": "\\dfrac{\\sqrt{21}}{5}", "tokens_used": 1642, "full_tokens": 1642}
-{"id": "test/algebra/853.json", "dataset": "math500", "rule": "full", "answer": "12", "tokens_used": 2107, "full_tokens": 2107}
-{"id": "test/algebra/2277.json", "dataset": "math500", "rule": "full", "answer": "0", "tokens_used": 2629, "full_tokens": 2629}
-{"id": "test/precalculus/902.json", "dataset": "math500", "rule": "full", "answer": "10", "tokens_used": 16384, "full_tokens": 16384}
-{"id": "test/algebra/518.json", "dataset": "math500", "rule": "full", "answer": "\\dfrac{3}{4}", "tokens_used": 1198, "full_tokens": 1198}
-{"id": "test/intermediate_algebra/1791.json", "dataset": "math500", "rule": "full", "answer": "-\\dfrac{3}{8}", "tokens_used": 3776, "full_tokens": 3776}
-{"id": "test/algebra/114.json", "dataset": "math500", "rule": "full", "answer": "4", "tokens_used": 3265, "full_tokens": 3265}
-{"id": "test/prealgebra/631.json", "dataset": "math500", "rule": "full", "answer": "2", "tokens_used": 10777, "full_tokens": 10777}
-{"id": "test/prealgebra/977.json", "dataset": "math500", "rule": "full", "answer": "23", "tokens_used": 2773, "full_tokens": 2773}
-{"id": "test/prealgebra/1991.json", "dataset": "math500", "rule": "full", "answer": "Navin \\text{ and } Ian", "tokens_used": 11236, "full_tokens": 11236}
-{"id": "test/prealgebra/1784.json", "dataset": "math500", "rule": "full", "answer": "326.5", "tokens_used": 1368, "full_tokens": 1368}
-{"id": "test/geometry/817.json", "dataset": "math500", "rule": "full", "answer": "14(\\sqrt{2} - 1)", "tokens_used": 7867, "full_tokens": 7867}
-{"id": "test/intermediate_algebra/1806.json", "dataset": "math500", "rule": "full", "answer": "\\dfrac{13}{4}", "tokens_used": 8674, "full_tokens": 8674}
-{"id": "test/precalculus/1291.json", "dataset": "math500", "rule": "full", "answer": "1 - 12i", "tokens_used": 16384, "full_tokens": 16384}
-{"id": "test/number_theory/928.json", "dataset": "math500", "rule": "full", "answer": "3", "tokens_used": 5190, "full_tokens": 5190}
-{"id": "test/counting_and_probability/761.json", "dataset": "math500", "rule": "full", "answer": "3", "tokens_used": 814, "full_tokens": 814}
-{"id": "test/prealgebra/1572.json", "dataset": "math500", "rule": "full", "answer": "60", "tokens_used": 1565, "full_tokens": 1565}
-{"id": "test/number_theory/132.json", "dataset": "math500", "rule": "full", "answer": "0", "tokens_used": 1972, "full_tokens": 1972}
-{"id": "test/algebra/1960.json", "dataset": "math500", "rule": "full", "answer": "9", "tokens_used": 2989, "full_tokens": 2989}
-{"id": "test/precalculus/398.json", "dataset": "math500", "rule": "full", "answer": "\\begin{pmatrix} \\dfrac{1}{5} \\\\ -\\dfrac{18}{5} \\end{pmatrix}", "tokens_used": 4572, "full_tokens": 4572}
-{"id": "test/intermediate_algebra/1797.json", "dataset": "math500", "rule": "full", "answer": "2\\sqrt{5}", "tokens_used": 3097, "full_tokens": 3097}
-{"id": "test/prealgebra/65.json", "dataset": "math500", "rule": "full", "answer": "6", "tokens_used": 1405, "full_tokens": 1405}
-{"id": "test/prealgebra/1227.json", "dataset": "math500", "rule": "full", "answer": "60", "tokens_used": 1323, "full_tokens": 1323}
-{"id": "test/intermediate_algebra/2146.json", "dataset": "math500", "rule": "full", "answer": "406", "tokens_used": 10414, "full_tokens": 10414}
-{"id": "test/algebra/2680.json", "dataset": "math500", "rule": "full", "answer": "5r^5", "tokens_used": 2038, "full_tokens": 2038}
-{"id": "test/algebra/2391.json", "dataset": "math500", "rule": "full", "answer": "10", "tokens_used": 1376, "full_tokens": 1376}
-{"id": "test/number_theory/769.json", "dataset": "math500", "rule": "full", "answer": "9", "tokens_used": 2693, "full_tokens": 2693}
-{"id": "test/precalculus/681.json", "dataset": "math500", "rule": "full", "answer": "\\dfrac{1}{8}", "tokens_used": 5204, "full_tokens": 5204}
-{"id": "test/algebra/776.json", "dataset": "math500", "rule": "full", "answer": "-2", "tokens_used": 2029, "full_tokens": 2029}
-{"id": "test/algebra/1796.json", "dataset": "math500", "rule": "full", "answer": "2\\sqrt{5}", "tokens_used": 1910, "full_tokens": 1910}
-{"id": "test/precalculus/145.json", "dataset": "math500", "rule": "full", "answer": "\\begin{pmatrix} 7 \\\\ 44 \\\\ -65 \\end{pmatrix}", "tokens_used": 8875, "full_tokens": 8875}
-{"id": "test/precalculus/625.json", "dataset": "math500", "rule": "full", "answer": "\\begin{pmatrix} \\dfrac{16}{49} \\\\ \\dfrac{48}{49} \\\\ \\dfrac{24}{49} \\end{pmatrix}", "tokens_used": 1606, "full_tokens": 1606}
-{"id": "test/precalculus/1202.json", "dataset": "math500", "rule": "full", "answer": "108", "tokens_used": 16384, "full_tokens": 16384}
-{"id": "test/intermediate_algebra/2015.json", "dataset": "math500", "rule": "full", "answer": "2", "tokens_used": 16384, "full_tokens": 16384}
-{"id": "test/number_theory/1002.json", "dataset": "math500", "rule": "full", "answer": "1440", "tokens_used": 4206, "full_tokens": 4206}
-{"id": "test/algebra/1339.json", "dataset": "math500", "rule": "full", "answer": "600", "tokens_used": 1228, "full_tokens": 1228}
-{"id": "test/precalculus/1133.json", "dataset": "math500", "rule": "full", "answer": "3R^2", "tokens_used": 16384, "full_tokens": 16384}
-{"id": "test/geometry/843.json", "dataset": "math500", "rule": "full", "answer": "6\\sqrt{2}", "tokens_used": 1248, "full_tokens": 1248}
-{"id": "test/algebra/2743.json", "dataset": "math500", "rule": "full", "answer": "29", "tokens_used": 1354, "full_tokens": 1354}
-{"id": "test/intermediate_algebra/121.json", "dataset": "math500", "rule": "full", "answer": "64", "tokens_used": 4300, "full_tokens": 4300}
-{"id": "test/intermediate_algebra/1014.json", "dataset": "math500", "rule": "full", "answer": "50", "tokens_used": 3984, "full_tokens": 3984}
-{"id": "test/prealgebra/2019.json", "dataset": "math500", "rule": "full", "answer": "4.5", "tokens_used": 1848, "full_tokens": 1848}
-{"id": "test/precalculus/499.json", "dataset": "math500", "rule": "full", "answer": "\\left[ \\dfrac{\\pi^2}{8}, \\dfrac{5\\pi^2}{4} \\right]", "tokens_used": 3909, "full_tokens": 3909}
-{"id": "test/intermediate_algebra/1462.json", "dataset": "math500", "rule": "full", "answer": "331", "tokens_used": 10089, "full_tokens": 10089}
-{"id": "test/number_theory/410.json", "dataset": "math500", "rule": "full", "answer": "0.35625", "tokens_used": 2498, "full_tokens": 2498}
-{"id": "test/prealgebra/1640.json", "dataset": "math500", "rule": "full", "answer": "32", "tokens_used": 2593, "full_tokens": 2593}
-{"id": "test/algebra/2043.json", "dataset": "math500", "rule": "full", "answer": "(-\\infty, 2) \\cup (3, \\infty)", "tokens_used": 1274, "full_tokens": 1274}
-{"id": "test/counting_and_probability/10.json", "dataset": "math500", "rule": "full", "answer": "4", "tokens_used": 4312, "full_tokens": 4312}
-{"id": "test/algebra/1553.json", "dataset": "math500", "rule": "full", "answer": "3", "tokens_used": 2726, "full_tokens": 2726}
-{"id": "test/number_theory/255.json", "dataset": "math500", "rule": "full", "answer": "4", "tokens_used": 2058, "full_tokens": 2058}
-{"id": "test/intermediate_algebra/199.json", "dataset": "math500", "rule": "full", "answer": "x^8 + x^7 + x^6 + x^5 + x^4 + x^3 + x^2 + x + 1", "tokens_used": 4165, "full_tokens": 4165}
-{"id": "test/algebra/2080.json", "dataset": "math500", "rule": "full", "answer": "14", "tokens_used": 1753, "full_tokens": 1753}
-{"id": "test/prealgebra/2037.json", "dataset": "math500", "rule": "full", "answer": "550", "tokens_used": 3412, "full_tokens": 3412}
-{"id": "test/algebra/1343.json", "dataset": "math500", "rule": "full", "answer": "256", "tokens_used": 2319, "full_tokens": 2319}
-{"id": "test/algebra/668.json", "dataset": "math500", "rule": "full", "answer": "45", "tokens_used": 1585, "full_tokens": 1585}
-{"id": "test/counting_and_probability/731.json", "dataset": "math500", "rule": "full", "answer": "\\dfrac{a^2 b^2}{2(a^2 + b^2)}", "tokens_used": 16384, "full_tokens": 16384}
-{"id": "test/intermediate_algebra/1779.json", "dataset": "math500", "rule": "full", "answer": "15", "tokens_used": 8841, "full_tokens": 8841}
-{"id": "test/algebra/2430.json", "dataset": "math500", "rule": "full", "answer": "8", "tokens_used": 2499, "full_tokens": 2499}
-{"id": "test/prealgebra/996.json", "dataset": "math500", "rule": "full", "answer": "9", "tokens_used": 1146, "full_tokens": 1146}
-{"id": "test/number_theory/1000.json", "dataset": "math500", "rule": "full", "answer": "44", "tokens_used": 2230, "full_tokens": 2230}
-{"id": "test/algebra/2789.json", "dataset": "math500", "rule": "full", "answer": "47", "tokens_used": 3050, "full_tokens": 3050}
-{"id": "test/number_theory/13.json", "dataset": "math500", "rule": "full", "answer": "64", "tokens_used": 2171, "full_tokens": 2171}
-{"id": "test/number_theory/459.json", "dataset": "math500", "rule": "full", "answer": "\\dfrac{639}{40}", "tokens_used": 2617, "full_tokens": 2617}
-{"id": "test/algebra/1814.json", "dataset": "math500", "rule": "full", "answer": "143", "tokens_used": 1513, "full_tokens": 1513}
-{"id": "test/algebra/2476.json", "dataset": "math500", "rule": "full", "answer": "10", "tokens_used": 1340, "full_tokens": 1340}
-{"id": "test/precalculus/323.json", "dataset": "math500", "rule": "full", "answer": "y = 2x + 3", "tokens_used": 2804, "full_tokens": 2804}
-{"id": "test/counting_and_probability/190.json", "dataset": "math500", "rule": "full", "answer": "6", "tokens_used": 1508, "full_tokens": 1508}
-{"id": "test/intermediate_algebra/1102.json", "dataset": "math500", "rule": "full", "answer": "1, -2", "tokens_used": 2151, "full_tokens": 2151}
-{"id": "test/number_theory/342.json", "dataset": "math500", "rule": "full", "answer": "0", "tokens_used": 887, "full_tokens": 887}
-{"id": "test/prealgebra/805.json", "dataset": "math500", "rule": "full", "answer": "41", "tokens_used": 4589, "full_tokens": 4589}
-{"id": "test/algebra/2780.json", "dataset": "math500", "rule": "full", "answer": "18.90", "tokens_used": 3295, "full_tokens": 3295}
-{"id": "test/prealgebra/914.json", "dataset": "math500", "rule": "full", "answer": "40", "tokens_used": 7634, "full_tokens": 7634}
-{"id": "test/algebra/824.json", "dataset": "math500", "rule": "full", "answer": "12", "tokens_used": 1862, "full_tokens": 1862}
-{"id": "test/number_theory/679.json", "dataset": "math500", "rule": "full", "answer": "59", "tokens_used": 6682, "full_tokens": 6682}
-{"id": "test/algebra/1425.json", "dataset": "math500", "rule": "full", "answer": "2", "tokens_used": 715, "full_tokens": 715}
-{"id": "test/intermediate_algebra/834.json", "dataset": "math500", "rule": "full", "answer": "9", "tokens_used": 1999, "full_tokens": 1999}
-{"id": "test/number_theory/72.json", "dataset": "math500", "rule": "full", "answer": "121", "tokens_used": 2928, "full_tokens": 2928}
-{"id": "test/precalculus/703.json", "dataset": "math500", "rule": "full", "answer": "9\\pi", "tokens_used": 5384, "full_tokens": 5384}
-{"id": "test/prealgebra/1114.json", "dataset": "math500", "rule": "full", "answer": "15", "tokens_used": 3070, "full_tokens": 3070}
-{"id": "test/algebra/224.json", "dataset": "math500", "rule": "full", "answer": "8", "tokens_used": 1311, "full_tokens": 1311}
-{"id": "test/algebra/435.json", "dataset": "math500", "rule": "full", "answer": "25", "tokens_used": 1545, "full_tokens": 1545}
-{"id": "test/intermediate_algebra/158.json", "dataset": "math500", "rule": "full", "answer": "27648", "tokens_used": 2877, "full_tokens": 2877}
-{"id": "test/prealgebra/846.json", "dataset": "math500", "rule": "full", "answer": "84", "tokens_used": 2860, "full_tokens": 2860}
-{"id": "test/algebra/2470.json", "dataset": "math500", "rule": "full", "answer": "137 \\dfrac{1}{2}", "tokens_used": 1654, "full_tokens": 1654}
-{"id": "test/prealgebra/1930.json", "dataset": "math500", "rule": "full", "answer": "6.5", "tokens_used": 16384, "full_tokens": 16384}
-{"id": "test/intermediate_algebra/752.json", "dataset": "math500", "rule": "full", "answer": "3", "tokens_used": 1477, "full_tokens": 1477}
-{"id": "test/counting_and_probability/1003.json", "dataset": "math500", "rule": "full", "answer": "29", "tokens_used": 6789, "full_tokens": 6789}
-{"id": "test/prealgebra/1252.json", "dataset": "math500", "rule": "full", "answer": "200", "tokens_used": 1572, "full_tokens": 1572}
-{"id": "test/number_theory/22.json", "dataset": "math500", "rule": "full", "answer": "2", "tokens_used": 3366, "full_tokens": 3366}
-{"id": "test/intermediate_algebra/1279.json", "dataset": "math500", "rule": "full", "answer": "\\dfrac{2}{1005}", "tokens_used": 11401, "full_tokens": 11401}
-{"id": "test/number_theory/1128.json", "dataset": "math500", "rule": "full", "answer": "2", "tokens_used": 1549, "full_tokens": 1549}
-{"id": "test/precalculus/1252.json", "dataset": "math500", "rule": "full", "answer": "1", "tokens_used": 2723, "full_tokens": 2723}
-{"id": "test/intermediate_algebra/1467.json", "dataset": "math500", "rule": "full", "answer": "\\dfrac{64n^4 + 1}{64(n - 1)^4 + 1}", "tokens_used": 15696, "full_tokens": 15696}
-{"id": "test/number_theory/1090.json", "dataset": "math500", "rule": "full", "answer": "202", "tokens_used": 5913, "full_tokens": 5913}
-{"id": "test/precalculus/1082.json", "dataset": "math500", "rule": "full", "answer": "\\dfrac{8}{15}", "tokens_used": 2457, "full_tokens": 2457}
-{"id": "test/intermediate_algebra/101.json", "dataset": "math500", "rule": "full", "answer": "10", "tokens_used": 4915, "full_tokens": 4915}
-{"id": "test/counting_and_probability/199.json", "dataset": "math500", "rule": "full", "answer": "13", "tokens_used": 6658, "full_tokens": 6658}
-{"id": "test/geometry/477.json", "dataset": "math500", "rule": "full", "answer": "216", "tokens_used": 2621, "full_tokens": 2621}
-{"id": "test/number_theory/239.json", "dataset": "math500", "rule": "full", "answer": "2", "tokens_used": 2799, "full_tokens": 2799}
-{"id": "test/prealgebra/1203.json", "dataset": "math500", "rule": "full", "answer": "36", "tokens_used": 2765, "full_tokens": 2765}
-{"id": "test/intermediate_algebra/1365.json", "dataset": "math500", "rule": "full", "answer": "15", "tokens_used": 4278, "full_tokens": 4278}
-{"id": "test/intermediate_algebra/1350.json", "dataset": "math500", "rule": "full", "answer": "16", "tokens_used": 16045, "full_tokens": 16045}
-{"id": "test/prealgebra/1128.json", "dataset": "math500", "rule": "full", "answer": "16", "tokens_used": 6399, "full_tokens": 6399}
-{"id": "test/precalculus/356.json", "dataset": "math500", "rule": "full", "answer": "y = -2x", "tokens_used": 1805, "full_tokens": 1805}
-{"id": "test/algebra/2779.json", "dataset": "math500", "rule": "full", "answer": "20", "tokens_used": 4850, "full_tokens": 4850}
-{"id": "test/intermediate_algebra/1930.json", "dataset": "math500", "rule": "full", "answer": "[0, \\frac{1}{2}]", "tokens_used": 16384, "full_tokens": 16384}
-{"id": "test/intermediate_algebra/1981.json", "dataset": "math500", "rule": "full", "answer": "(2, 12) \\cup (12, 102)", "tokens_used": 2196, "full_tokens": 2196}
-{"id": "test/intermediate_algebra/1232.json", "dataset": "math500", "rule": "full", "answer": "\\dfrac{5}{13}", "tokens_used": 3916, "full_tokens": 3916}
-{"id": "test/geometry/561.json", "dataset": "math500", "rule": "full", "answer": "3\\sqrt{2} + 3", "tokens_used": 16384, "full_tokens": 16384}
-{"id": "test/intermediate_algebra/1508.json", "dataset": "math500", "rule": "full", "answer": "-1", "tokens_used": 6685, "full_tokens": 6685}
-{"id": "test/geometry/615.json", "dataset": "math500", "rule": "full", "answer": "106", "tokens_used": 4535, "full_tokens": 4535}
+{"id": "test/precalculus/807.json", "dataset": "math500", "rule": "full", "answer": "\\left(3, \\frac{\\pi}{2}\\right)", "tokens_used": 1289, "full_tokens": 1289, "gold": "\\left( 3, \\frac{\\pi}{2} \\right)"}
+{"id": "test/intermediate_algebra/1994.json", "dataset": "math500", "rule": "full", "answer": "p - q", "tokens_used": 16384, "full_tokens": 16384, "gold": "p - q"}
+{"id": "test/algebra/2584.json", "dataset": "math500", "rule": "full", "answer": "\\dfrac{14}{3}", "tokens_used": 2094, "full_tokens": 2094, "gold": "\\frac{14}{3}"}
+{"id": "test/number_theory/572.json", "dataset": "math500", "rule": "full", "answer": "9", "tokens_used": 1977, "full_tokens": 1977, "gold": "9"}
+{"id": "test/algebra/1349.json", "dataset": "math500", "rule": "full", "answer": "Evelyn", "tokens_used": 12389, "full_tokens": 12389, "gold": "\\text{Evelyn}"}
+{"id": "test/prealgebra/1622.json", "dataset": "math500", "rule": "full", "answer": "42", "tokens_used": 1015, "full_tokens": 1015, "gold": "42"}
+{"id": "test/number_theory/515.json", "dataset": "math500", "rule": "full", "answer": "27", "tokens_used": 2672, "full_tokens": 2672, "gold": "27"}
+{"id": "test/precalculus/927.json", "dataset": "math500", "rule": "full", "answer": "90", "tokens_used": 2396, "full_tokens": 2396, "gold": "90^\\circ"}
+{"id": "test/algebra/2036.json", "dataset": "math500", "rule": "full", "answer": "3\\sqrt{13}", "tokens_used": 1888, "full_tokens": 1888, "gold": "3\\sqrt{13}"}
+{"id": "test/prealgebra/1139.json", "dataset": "math500", "rule": "full", "answer": "2", "tokens_used": 16384, "full_tokens": 16384, "gold": "4"}
+{"id": "test/number_theory/1032.json", "dataset": "math500", "rule": "full", "answer": "2220", "tokens_used": 6956, "full_tokens": 6956, "gold": "2220"}
+{"id": "test/intermediate_algebra/1197.json", "dataset": "math500", "rule": "full", "answer": "\\dfrac{1}{9}", "tokens_used": 13972, "full_tokens": 13972, "gold": "\\frac{3}{56}"}
+{"id": "test/number_theory/737.json", "dataset": "math500", "rule": "full", "answer": "284", "tokens_used": 3244, "full_tokens": 3244, "gold": "284"}
+{"id": "test/geometry/248.json", "dataset": "math500", "rule": "full", "answer": "5", "tokens_used": 769, "full_tokens": 769, "gold": "5"}
+{"id": "test/precalculus/1303.json", "dataset": "math500", "rule": "full", "answer": "\\sqrt{51}", "tokens_used": 1237, "full_tokens": 1237, "gold": "\\sqrt{51}"}
+{"id": "test/precalculus/990.json", "dataset": "math500", "rule": "full", "answer": "6 - 5i", "tokens_used": 3715, "full_tokens": 3715, "gold": "6 - 5i"}
+{"id": "test/intermediate_algebra/134.json", "dataset": "math500", "rule": "full", "answer": "-50", "tokens_used": 4011, "full_tokens": 4011, "gold": "-50"}
+{"id": "test/precalculus/1199.json", "dataset": "math500", "rule": "full", "answer": "\\pi", "tokens_used": 6884, "full_tokens": 6884, "gold": "\\pi"}
+{"id": "test/geometry/434.json", "dataset": "math500", "rule": "full", "answer": "124^\\circ", "tokens_used": 14066, "full_tokens": 14066, "gold": "28"}
+{"id": "test/intermediate_algebra/1000.json", "dataset": "math500", "rule": "full", "answer": "3", "tokens_used": 4494, "full_tokens": 4494, "gold": "3"}
+{"id": "test/algebra/1098.json", "dataset": "math500", "rule": "full", "answer": "6 + 9i", "tokens_used": 2005, "full_tokens": 2005, "gold": "6+9i"}
+{"id": "test/intermediate_algebra/607.json", "dataset": "math500", "rule": "full", "answer": "13536", "tokens_used": 9570, "full_tokens": 9570, "gold": "13535"}
+{"id": "test/algebra/1837.json", "dataset": "math500", "rule": "full", "answer": "5", "tokens_used": 1839, "full_tokens": 1839, "gold": "5"}
+{"id": "test/algebra/2193.json", "dataset": "math500", "rule": "full", "answer": "5", "tokens_used": 1861, "full_tokens": 1861, "gold": "x=5"}
+{"id": "test/algebra/2427.json", "dataset": "math500", "rule": "full", "answer": "10", "tokens_used": 4569, "full_tokens": 4569, "gold": "10"}
+{"id": "test/intermediate_algebra/1388.json", "dataset": "math500", "rule": "full", "answer": "1", "tokens_used": 3164, "full_tokens": 3164, "gold": "1,-2"}
+{"id": "test/counting_and_probability/525.json", "dataset": "math500", "rule": "full", "answer": "96", "tokens_used": 11542, "full_tokens": 11542, "gold": "144"}
+{"id": "test/prealgebra/1840.json", "dataset": "math500", "rule": "full", "answer": "78", "tokens_used": 1169, "full_tokens": 1169, "gold": "78"}
+{"id": "test/precalculus/779.json", "dataset": "math500", "rule": "full", "answer": "-2 + 7i", "tokens_used": 3462, "full_tokens": 3462, "gold": "-2 + 7i"}
+{"id": "test/counting_and_probability/666.json", "dataset": "math500", "rule": "full", "answer": "225", "tokens_used": 1846, "full_tokens": 1846, "gold": "225"}
+{"id": "test/number_theory/864.json", "dataset": "math500", "rule": "full", "answer": "52_8", "tokens_used": 2165, "full_tokens": 2165, "gold": "52_8"}
+{"id": "test/prealgebra/1302.json", "dataset": "math500", "rule": "full", "answer": "11\\sqrt{2}", "tokens_used": 1529, "full_tokens": 1529, "gold": "11\\sqrt2"}
+{"id": "test/counting_and_probability/134.json", "dataset": "math500", "rule": "full", "answer": "240", "tokens_used": 10819, "full_tokens": 10819, "gold": "720"}
+{"id": "test/algebra/1072.json", "dataset": "math500", "rule": "full", "answer": "\\dfrac{243}{625}", "tokens_used": 3408, "full_tokens": 3408, "gold": "\\frac{243}{625}"}
+{"id": "test/counting_and_probability/119.json", "dataset": "math500", "rule": "full", "answer": "-125", "tokens_used": 3837, "full_tokens": 3837, "gold": "-125"}
+{"id": "test/number_theory/627.json", "dataset": "math500", "rule": "full", "answer": "3", "tokens_used": 2063, "full_tokens": 2063, "gold": "3"}
+{"id": "test/intermediate_algebra/428.json", "dataset": "math500", "rule": "full", "answer": "7", "tokens_used": 2663, "full_tokens": 2663, "gold": "3, 5, 7"}
+{"id": "test/geometry/967.json", "dataset": "math500", "rule": "full", "answer": "72", "tokens_used": 1167, "full_tokens": 1167, "gold": "72"}
+{"id": "test/algebra/24.json", "dataset": "math500", "rule": "full", "answer": "2000", "tokens_used": 957, "full_tokens": 957, "gold": "2000"}
+{"id": "test/number_theory/45.json", "dataset": "math500", "rule": "full", "answer": "23", "tokens_used": 4042, "full_tokens": 4042, "gold": "23"}
+{"id": "test/prealgebra/930.json", "dataset": "math500", "rule": "full", "answer": "12", "tokens_used": 865, "full_tokens": 865, "gold": "12"}
+{"id": "test/geometry/627.json", "dataset": "math500", "rule": "full", "answer": "17", "tokens_used": 13058, "full_tokens": 13058, "gold": "17"}
+{"id": "test/algebra/2214.json", "dataset": "math500", "rule": "full", "answer": "4", "tokens_used": 1303, "full_tokens": 1303, "gold": "4"}
+{"id": "test/intermediate_algebra/1454.json", "dataset": "math500", "rule": "full", "answer": "101", "tokens_used": 16384, "full_tokens": 16384, "gold": "70 \\sqrt{2}"}
+{"id": "test/prealgebra/1558.json", "dataset": "math500", "rule": "full", "answer": "1.25", "tokens_used": 1885, "full_tokens": 1885, "gold": "1.25"}
+{"id": "test/geometry/178.json", "dataset": "math500", "rule": "full", "answer": "2", "tokens_used": 1449, "full_tokens": 1449, "gold": "2"}
+{"id": "test/precalculus/285.json", "dataset": "math500", "rule": "full", "answer": "6", "tokens_used": 3290, "full_tokens": 3290, "gold": "6"}
+{"id": "test/algebra/305.json", "dataset": "math500", "rule": "full", "answer": "5", "tokens_used": 1000, "full_tokens": 1000, "gold": "5"}
+{"id": "test/algebra/1265.json", "dataset": "math500", "rule": "full", "answer": "\\dfrac{3}{2}", "tokens_used": 1092, "full_tokens": 1092, "gold": "\\frac{3}{2}"}
+{"id": "test/prealgebra/1388.json", "dataset": "math500", "rule": "full", "answer": "83", "tokens_used": 2618, "full_tokens": 2618, "gold": "83"}
+{"id": "test/number_theory/1055.json", "dataset": "math500", "rule": "full", "answer": "203", "tokens_used": 5785, "full_tokens": 5785, "gold": "203"}
+{"id": "test/intermediate_algebra/1217.json", "dataset": "math500", "rule": "full", "answer": "x^5 - x^4 + x^3 - x^2 + x - 1", "tokens_used": 15499, "full_tokens": 15499, "gold": "x^5 - x^4 + x^3 - x^2 + x - 1"}
+{"id": "test/prealgebra/951.json", "dataset": "math500", "rule": "full", "answer": "12", "tokens_used": 1828, "full_tokens": 1828, "gold": "12"}
+{"id": "test/precalculus/1105.json", "dataset": "math500", "rule": "full", "answer": "-\\dfrac{\\pi}{6}", "tokens_used": 1324, "full_tokens": 1324, "gold": "-\\frac{\\pi}{6}"}
+{"id": "test/prealgebra/572.json", "dataset": "math500", "rule": "full", "answer": "0.15", "tokens_used": 1479, "full_tokens": 1479, "gold": "0.15"}
+{"id": "test/algebra/187.json", "dataset": "math500", "rule": "full", "answer": "3", "tokens_used": 2181, "full_tokens": 2181, "gold": "3"}
+{"id": "test/algebra/769.json", "dataset": "math500", "rule": "full", "answer": "11", "tokens_used": 1289, "full_tokens": 1289, "gold": "11"}
+{"id": "test/intermediate_algebra/1168.json", "dataset": "math500", "rule": "full", "answer": "16", "tokens_used": 2231, "full_tokens": 2231, "gold": "16"}
+{"id": "test/algebra/722.json", "dataset": "math500", "rule": "full", "answer": "9901", "tokens_used": 4878, "full_tokens": 4878, "gold": "9901"}
+{"id": "test/prealgebra/1247.json", "dataset": "math500", "rule": "full", "answer": "5", "tokens_used": 1048, "full_tokens": 1048, "gold": "5"}
+{"id": "test/intermediate_algebra/956.json", "dataset": "math500", "rule": "full", "answer": "(6, 31, -1)", "tokens_used": 4930, "full_tokens": 4930, "gold": "(6,31,-1)"}
+{"id": "test/intermediate_algebra/1247.json", "dataset": "math500", "rule": "full", "answer": "-256", "tokens_used": 4028, "full_tokens": 4028, "gold": "-256"}
+{"id": "test/precalculus/675.json", "dataset": "math500", "rule": "full", "answer": "4", "tokens_used": 4616, "full_tokens": 4616, "gold": "4"}
+{"id": "test/intermediate_algebra/279.json", "dataset": "math500", "rule": "full", "answer": "10", "tokens_used": 8813, "full_tokens": 8813, "gold": "10"}
+{"id": "test/precalculus/1146.json", "dataset": "math500", "rule": "full", "answer": "\\dfrac{35}{64}", "tokens_used": 7726, "full_tokens": 7726, "gold": "\\frac{35}{64}"}
+{"id": "test/prealgebra/1747.json", "dataset": "math500", "rule": "full", "answer": "1", "tokens_used": 1025, "full_tokens": 1025, "gold": "1"}
+{"id": "test/algebra/2046.json", "dataset": "math500", "rule": "full", "answer": "x^3 + 6x^2 - 3x + 6", "tokens_used": 2921, "full_tokens": 2921, "gold": "x^3+3x-6"}
+{"id": "test/prealgebra/1233.json", "dataset": "math500", "rule": "full", "answer": "10\\%", "tokens_used": 2086, "full_tokens": 2086, "gold": "10"}
+{"id": "test/precalculus/1313.json", "dataset": "math500", "rule": "full", "answer": "46", "tokens_used": 3660, "full_tokens": 3660, "gold": "46"}
+{"id": "test/intermediate_algebra/207.json", "dataset": "math500", "rule": "full", "answer": "-1", "tokens_used": 4476, "full_tokens": 4476, "gold": "-1"}
+{"id": "test/number_theory/46.json", "dataset": "math500", "rule": "full", "answer": "40_9", "tokens_used": 1567, "full_tokens": 1567, "gold": "40_9"}
+{"id": "test/number_theory/516.json", "dataset": "math500", "rule": "full", "answer": "2516", "tokens_used": 16384, "full_tokens": 16384, "gold": "2516_8"}
+{"id": "test/geometry/456.json", "dataset": "math500", "rule": "full", "answer": "3", "tokens_used": 1638, "full_tokens": 1638, "gold": "3"}
+{"id": "test/algebra/2253.json", "dataset": "math500", "rule": "full", "answer": "\\dfrac{3\\sqrt{3}}{4}", "tokens_used": 2041, "full_tokens": 2041, "gold": "\\frac{3\\sqrt{3}}{4}"}
+{"id": "test/precalculus/24313.json", "dataset": "math500", "rule": "full", "answer": "\\cot x", "tokens_used": 1297, "full_tokens": 1297, "gold": "\\cot x"}
+{"id": "test/counting_and_probability/1114.json", "dataset": "math500", "rule": "full", "answer": "\\dfrac{11}{36}", "tokens_used": 2783, "full_tokens": 2783, "gold": "\\frac{11}{36}"}
+{"id": "test/intermediate_algebra/623.json", "dataset": "math500", "rule": "full", "answer": "0", "tokens_used": 7371, "full_tokens": 7371, "gold": "0"}
+{"id": "test/algebra/1004.json", "dataset": "math500", "rule": "full", "answer": "4", "tokens_used": 1381, "full_tokens": 1381, "gold": "4"}
+{"id": "test/intermediate_algebra/47.json", "dataset": "math500", "rule": "full", "answer": "(-2, 1)", "tokens_used": 2883, "full_tokens": 2883, "gold": "(-2,1)"}
+{"id": "test/prealgebra/192.json", "dataset": "math500", "rule": "full", "answer": "2", "tokens_used": 2470, "full_tokens": 2470, "gold": "2"}
+{"id": "test/intermediate_algebra/1849.json", "dataset": "math500", "rule": "full", "answer": "9", "tokens_used": 16384, "full_tokens": 16384, "gold": "501"}
+{"id": "test/algebra/1035.json", "dataset": "math500", "rule": "full", "answer": "3", "tokens_used": 1282, "full_tokens": 1282, "gold": "3"}
+{"id": "test/algebra/2700.json", "dataset": "math500", "rule": "full", "answer": "\\dfrac{3}{2}", "tokens_used": 11134, "full_tokens": 11134, "gold": "\\frac{3}{2}"}
+{"id": "test/intermediate_algebra/2046.json", "dataset": "math500", "rule": "full", "answer": "2", "tokens_used": 2382, "full_tokens": 2382, "gold": "2"}
+{"id": "test/algebra/893.json", "dataset": "math500", "rule": "full", "answer": "-1", "tokens_used": 2394, "full_tokens": 2394, "gold": "-1"}
+{"id": "test/geometry/353.json", "dataset": "math500", "rule": "full", "answer": "\\sqrt{5}", "tokens_used": 1674, "full_tokens": 1674, "gold": "\\sqrt{5}"}
+{"id": "test/prealgebra/307.json", "dataset": "math500", "rule": "full", "answer": "240", "tokens_used": 1722, "full_tokens": 1722, "gold": "240"}
+{"id": "test/algebra/567.json", "dataset": "math500", "rule": "full", "answer": "1", "tokens_used": 1742, "full_tokens": 1742, "gold": "1"}
+{"id": "test/algebra/892.json", "dataset": "math500", "rule": "full", "answer": "2", "tokens_used": 4296, "full_tokens": 4296, "gold": "2"}
+{"id": "test/number_theory/357.json", "dataset": "math500", "rule": "full", "answer": "21", "tokens_used": 2125, "full_tokens": 2125, "gold": "21"}
+{"id": "test/prealgebra/1761.json", "dataset": "math500", "rule": "full", "answer": "\\dfrac{3}{2}", "tokens_used": 1255, "full_tokens": 1255, "gold": "\\frac{3}{2}"}
+{"id": "test/algebra/2023.json", "dataset": "math500", "rule": "full", "answer": "1", "tokens_used": 1000, "full_tokens": 1000, "gold": "1"}
+{"id": "test/counting_and_probability/377.json", "dataset": "math500", "rule": "full", "answer": "\\dfrac{448}{15625}", "tokens_used": 3848, "full_tokens": 3848, "gold": "\\frac{448}{15625}"}
+{"id": "test/algebra/873.json", "dataset": "math500", "rule": "full", "answer": "33", "tokens_used": 1637, "full_tokens": 1637, "gold": "33"}
+{"id": "test/prealgebra/1646.json", "dataset": "math500", "rule": "full", "answer": "130", "tokens_used": 3709, "full_tokens": 3709, "gold": "80"}
+{"id": "test/precalculus/34.json", "dataset": "math500", "rule": "full", "answer": "-4", "tokens_used": 1362, "full_tokens": 1362, "gold": "-4"}
+{"id": "test/intermediate_algebra/662.json", "dataset": "math500", "rule": "full", "answer": "1 - \\sqrt{19}", "tokens_used": 5680, "full_tokens": 5680, "gold": "1 \\pm \\sqrt{19}"}
+{"id": "test/prealgebra/105.json", "dataset": "math500", "rule": "full", "answer": "E", "tokens_used": 2106, "full_tokens": 2106, "gold": "\\text{east}"}
+{"id": "test/prealgebra/1924.json", "dataset": "math500", "rule": "full", "answer": "2k + 2", "tokens_used": 1034, "full_tokens": 1034, "gold": "2k+2"}
+{"id": "test/precalculus/1300.json", "dataset": "math500", "rule": "full", "answer": "\\begin{pmatrix} -\\dfrac{1}{3} \\\\ \\dfrac{2}{3} \\\\ \\dfrac{5}{3} \\end{pmatrix}", "tokens_used": 2374, "full_tokens": 2374, "gold": "\\begin{pmatrix} -1/3 \\\\ 2/3 \\\\ 5/3 \\end{pmatrix}"}
+{"id": "test/geometry/183.json", "dataset": "math500", "rule": "full", "answer": "105^\\circ", "tokens_used": 16384, "full_tokens": 16384, "gold": "145^\\circ"}
+{"id": "test/intermediate_algebra/582.json", "dataset": "math500", "rule": "full", "answer": "850", "tokens_used": 10208, "full_tokens": 10208, "gold": "850"}
+{"id": "test/intermediate_algebra/431.json", "dataset": "math500", "rule": "full", "answer": "(a + 5)(b + 2)", "tokens_used": 795, "full_tokens": 795, "gold": "(a+5)(b+2)"}
+{"id": "test/intermediate_algebra/558.json", "dataset": "math500", "rule": "full", "answer": "[1, 4]", "tokens_used": 16384, "full_tokens": 16384, "gold": "(3,4]"}
+{"id": "test/intermediate_algebra/362.json", "dataset": "math500", "rule": "full", "answer": "40", "tokens_used": 16384, "full_tokens": 16384, "gold": "40"}
+{"id": "test/prealgebra/1804.json", "dataset": "math500", "rule": "full", "answer": "29", "tokens_used": 1700, "full_tokens": 1700, "gold": "29"}
+{"id": "test/intermediate_algebra/515.json", "dataset": "math500", "rule": "full", "answer": "\\dfrac{4}{3}", "tokens_used": 1143, "full_tokens": 1143, "gold": "\\frac43"}
+{"id": "test/number_theory/914.json", "dataset": "math500", "rule": "full", "answer": "9", "tokens_used": 1627, "full_tokens": 1627, "gold": "9"}
+{"id": "test/intermediate_algebra/894.json", "dataset": "math500", "rule": "full", "answer": "2", "tokens_used": 8610, "full_tokens": 8610, "gold": "2"}
+{"id": "test/precalculus/44.json", "dataset": "math500", "rule": "full", "answer": "120", "tokens_used": 3068, "full_tokens": 3068, "gold": "120^\\circ"}
+{"id": "test/intermediate_algebra/345.json", "dataset": "math500", "rule": "full", "answer": "1", "tokens_used": 16384, "full_tokens": 16384, "gold": "504"}
+{"id": "test/counting_and_probability/23957.json", "dataset": "math500", "rule": "full", "answer": "210", "tokens_used": 1861, "full_tokens": 1861, "gold": "210"}
+{"id": "test/algebra/2058.json", "dataset": "math500", "rule": "full", "answer": "13", "tokens_used": 5254, "full_tokens": 5254, "gold": "13"}
+{"id": "test/algebra/2593.json", "dataset": "math500", "rule": "full", "answer": "8000", "tokens_used": 2923, "full_tokens": 2923, "gold": "8000"}
+{"id": "test/intermediate_algebra/1898.json", "dataset": "math500", "rule": "full", "answer": "-5", "tokens_used": 2007, "full_tokens": 2007, "gold": "-5"}
+{"id": "test/counting_and_probability/1060.json", "dataset": "math500", "rule": "full", "answer": "1260", "tokens_used": 3000, "full_tokens": 3000, "gold": "1260"}
+{"id": "test/algebra/2157.json", "dataset": "math500", "rule": "full", "answer": "2", "tokens_used": 1584, "full_tokens": 1584, "gold": "2"}
+{"id": "test/algebra/2251.json", "dataset": "math500", "rule": "full", "answer": "3", "tokens_used": 1247, "full_tokens": 1247, "gold": "3"}
+{"id": "test/intermediate_algebra/232.json", "dataset": "math500", "rule": "full", "answer": "81", "tokens_used": 8209, "full_tokens": 8209, "gold": "81"}
+{"id": "test/prealgebra/1733.json", "dataset": "math500", "rule": "full", "answer": "3", "tokens_used": 9673, "full_tokens": 9673, "gold": "-9"}
+{"id": "test/intermediate_algebra/128.json", "dataset": "math500", "rule": "full", "answer": "B", "tokens_used": 16384, "full_tokens": 16384, "gold": "\\text{even}"}
+{"id": "test/prealgebra/505.json", "dataset": "math500", "rule": "full", "answer": "6", "tokens_used": 1075, "full_tokens": 1075, "gold": "6"}
+{"id": "test/algebra/1332.json", "dataset": "math500", "rule": "full", "answer": "9", "tokens_used": 1296, "full_tokens": 1296, "gold": "9"}
+{"id": "test/geometry/283.json", "dataset": "math500", "rule": "full", "answer": "8", "tokens_used": 8532, "full_tokens": 8532, "gold": "8"}
+{"id": "test/algebra/972.json", "dataset": "math500", "rule": "full", "answer": "\\dfrac{11}{2}", "tokens_used": 1969, "full_tokens": 1969, "gold": "\\frac{11}{2}"}
+{"id": "test/algebra/2232.json", "dataset": "math500", "rule": "full", "answer": "-3", "tokens_used": 2238, "full_tokens": 2238, "gold": "-3"}
+{"id": "test/intermediate_algebra/1063.json", "dataset": "math500", "rule": "full", "answer": "1 + 274i", "tokens_used": 7867, "full_tokens": 7867, "gold": "1+274i"}
+{"id": "test/number_theory/847.json", "dataset": "math500", "rule": "full", "answer": "4210", "tokens_used": 1798, "full_tokens": 1798, "gold": "4210_{5}"}
+{"id": "test/algebra/661.json", "dataset": "math500", "rule": "full", "answer": "36", "tokens_used": 8336, "full_tokens": 8336, "gold": "36"}
+{"id": "test/geometry/1140.json", "dataset": "math500", "rule": "full", "answer": "\\dfrac{3840}{289}", "tokens_used": 7532, "full_tokens": 7532, "gold": "\\frac{3840}{289}"}
+{"id": "test/number_theory/753.json", "dataset": "math500", "rule": "full", "answer": "13", "tokens_used": 5110, "full_tokens": 5110, "gold": "13"}
+{"id": "test/algebra/246.json", "dataset": "math500", "rule": "full", "answer": "8", "tokens_used": 2973, "full_tokens": 2973, "gold": "8"}
+{"id": "test/prealgebra/1686.json", "dataset": "math500", "rule": "full", "answer": "4", "tokens_used": 2196, "full_tokens": 2196, "gold": "4"}
+{"id": "test/prealgebra/1807.json", "dataset": "math500", "rule": "full", "answer": "120", "tokens_used": 1315, "full_tokens": 1315, "gold": "120"}
+{"id": "test/intermediate_algebra/1126.json", "dataset": "math500", "rule": "full", "answer": "16", "tokens_used": 3171, "full_tokens": 3171, "gold": "16"}
+{"id": "test/prealgebra/1297.json", "dataset": "math500", "rule": "full", "answer": "9", "tokens_used": 2044, "full_tokens": 2044, "gold": "9"}
+{"id": "test/intermediate_algebra/2022.json", "dataset": "math500", "rule": "full", "answer": "64", "tokens_used": 5311, "full_tokens": 5311, "gold": "64"}
+{"id": "test/number_theory/1257.json", "dataset": "math500", "rule": "full", "answer": "204_5", "tokens_used": 3146, "full_tokens": 3146, "gold": "204_5"}
+{"id": "test/counting_and_probability/430.json", "dataset": "math500", "rule": "full", "answer": "\\dfrac{1}{30}", "tokens_used": 15985, "full_tokens": 15985, "gold": "\\frac{1}{3}"}
+{"id": "test/intermediate_algebra/1151.json", "dataset": "math500", "rule": "full", "answer": "1", "tokens_used": 6335, "full_tokens": 6335, "gold": "1"}
+{"id": "test/number_theory/156.json", "dataset": "math500", "rule": "full", "answer": "13", "tokens_used": 2611, "full_tokens": 2611, "gold": "13"}
+{"id": "test/number_theory/612.json", "dataset": "math500", "rule": "full", "answer": "2", "tokens_used": 958, "full_tokens": 958, "gold": "2"}
+{"id": "test/counting_and_probability/159.json", "dataset": "math500", "rule": "full", "answer": "28800", "tokens_used": 3465, "full_tokens": 3465, "gold": "28800"}
+{"id": "test/precalculus/477.json", "dataset": "math500", "rule": "full", "answer": "3\\sqrt{5}", "tokens_used": 2668, "full_tokens": 2668, "gold": "3 \\sqrt{5}"}
+{"id": "test/precalculus/43.json", "dataset": "math500", "rule": "full", "answer": "(15, -29)", "tokens_used": 2289, "full_tokens": 2289, "gold": "(15,-29)"}
+{"id": "test/intermediate_algebra/1408.json", "dataset": "math500", "rule": "full", "answer": "1", "tokens_used": 16384, "full_tokens": 16384, "gold": "-2"}
+{"id": "test/algebra/1519.json", "dataset": "math500", "rule": "full", "answer": "\\dfrac{\\sqrt{3}}{3}", "tokens_used": 1371, "full_tokens": 1371, "gold": "\\frac{\\sqrt{3}}{3}"}
+{"id": "test/intermediate_algebra/966.json", "dataset": "math500", "rule": "full", "answer": "16", "tokens_used": 6641, "full_tokens": 6641, "gold": "16"}
+{"id": "test/algebra/988.json", "dataset": "math500", "rule": "full", "answer": "11", "tokens_used": 1140, "full_tokens": 1140, "gold": "11"}
+{"id": "test/number_theory/931.json", "dataset": "math500", "rule": "full", "answer": "49", "tokens_used": 1914, "full_tokens": 1914, "gold": "49"}
+{"id": "test/intermediate_algebra/964.json", "dataset": "math500", "rule": "full", "answer": "1", "tokens_used": 4091, "full_tokens": 4091, "gold": "1"}
+{"id": "test/precalculus/986.json", "dataset": "math500", "rule": "full", "answer": "144", "tokens_used": 3901, "full_tokens": 3901, "gold": "144"}
+{"id": "test/geometry/172.json", "dataset": "math500", "rule": "full", "answer": "16", "tokens_used": 6964, "full_tokens": 6964, "gold": "8"}
+{"id": "test/counting_and_probability/230.json", "dataset": "math500", "rule": "full", "answer": "\\dfrac{2}{21}", "tokens_used": 2460, "full_tokens": 2460, "gold": "\\frac{2}{21}"}
+{"id": "test/geometry/880.json", "dataset": "math500", "rule": "full", "answer": "2\\sqrt{41}", "tokens_used": 12979, "full_tokens": 12979, "gold": "2\\sqrt{113}"}
+{"id": "test/counting_and_probability/803.json", "dataset": "math500", "rule": "full", "answer": "\\dfrac{1}{4}", "tokens_used": 3223, "full_tokens": 3223, "gold": "\\frac{1}{4}"}
+{"id": "test/precalculus/117.json", "dataset": "math500", "rule": "full", "answer": "30", "tokens_used": 12148, "full_tokens": 12148, "gold": "30^\\circ"}
+{"id": "test/intermediate_algebra/1410.json", "dataset": "math500", "rule": "full", "answer": "\\dfrac{6}{5}", "tokens_used": 4923, "full_tokens": 4923, "gold": "\\frac65"}
+{"id": "test/algebra/2570.json", "dataset": "math500", "rule": "full", "answer": "2093", "tokens_used": 16384, "full_tokens": 16384, "gold": "2107"}
+{"id": "test/algebra/621.json", "dataset": "math500", "rule": "full", "answer": "3.21", "tokens_used": 1754, "full_tokens": 1754, "gold": "3.21"}
+{"id": "test/number_theory/521.json", "dataset": "math500", "rule": "full", "answer": "18", "tokens_used": 2239, "full_tokens": 2239, "gold": "18"}
+{"id": "test/algebra/1255.json", "dataset": "math500", "rule": "full", "answer": "6", "tokens_used": 1188, "full_tokens": 1188, "gold": "6"}
+{"id": "test/prealgebra/1655.json", "dataset": "math500", "rule": "full", "answer": "\\dfrac{17}{50}", "tokens_used": 1725, "full_tokens": 1725, "gold": "\\dfrac{17}{50}"}
+{"id": "test/algebra/2517.json", "dataset": "math500", "rule": "full", "answer": "-\\dfrac{35}{9}", "tokens_used": 16384, "full_tokens": 16384, "gold": "-\\frac{35}{9}"}
+{"id": "test/precalculus/697.json", "dataset": "math500", "rule": "full", "answer": "-\\sqrt{3}", "tokens_used": 11857, "full_tokens": 11857, "gold": "-\\sqrt{3}"}
+{"id": "test/prealgebra/1356.json", "dataset": "math500", "rule": "full", "answer": "\\dfrac{4}{9}", "tokens_used": 2392, "full_tokens": 2392, "gold": "\\frac{4}{9}"}
+{"id": "test/prealgebra/1003.json", "dataset": "math500", "rule": "full", "answer": "26.25", "tokens_used": 16384, "full_tokens": 16384, "gold": "\\frac{270}7\\text{ degrees}"}
+{"id": "test/algebra/478.json", "dataset": "math500", "rule": "full", "answer": "65", "tokens_used": 1024, "full_tokens": 1024, "gold": "65"}
+{"id": "test/counting_and_probability/181.json", "dataset": "math500", "rule": "full", "answer": "19", "tokens_used": 15118, "full_tokens": 15118, "gold": "19"}
+{"id": "test/geometry/802.json", "dataset": "math500", "rule": "full", "answer": "12", "tokens_used": 1723, "full_tokens": 1723, "gold": "12"}
+{"id": "test/algebra/297.json", "dataset": "math500", "rule": "full", "answer": "1736", "tokens_used": 14765, "full_tokens": 14765, "gold": "1736"}
+{"id": "test/prealgebra/1272.json", "dataset": "math500", "rule": "full", "answer": "\\dfrac{13}{15}", "tokens_used": 1179, "full_tokens": 1179, "gold": "\\frac{13}{15}"}
+{"id": "test/algebra/841.json", "dataset": "math500", "rule": "full", "answer": "350", "tokens_used": 1562, "full_tokens": 1562, "gold": "350"}
+{"id": "test/algebra/686.json", "dataset": "math500", "rule": "full", "answer": "4", "tokens_used": 4526, "full_tokens": 4526, "gold": "4"}
+{"id": "test/algebra/351.json", "dataset": "math500", "rule": "full", "answer": "2", "tokens_used": 1821, "full_tokens": 1821, "gold": "2"}
+{"id": "test/intermediate_algebra/991.json", "dataset": "math500", "rule": "full", "answer": "3", "tokens_used": 2388, "full_tokens": 2388, "gold": "3"}
+{"id": "test/number_theory/598.json", "dataset": "math500", "rule": "full", "answer": "0.0000672", "tokens_used": 16384, "full_tokens": 16384, "gold": ".0000672"}
+{"id": "test/geometry/65.json", "dataset": "math500", "rule": "full", "answer": "30", "tokens_used": 3544, "full_tokens": 3544, "gold": "30^\\circ"}
+{"id": "test/prealgebra/1113.json", "dataset": "math500", "rule": "full", "answer": "60", "tokens_used": 2206, "full_tokens": 2206, "gold": "60"}
+{"id": "test/precalculus/659.json", "dataset": "math500", "rule": "full", "answer": "5x - 7y + 11z + 4 = 0", "tokens_used": 1912, "full_tokens": 1912, "gold": "5x - 7y + 11z + 4 = 0"}
+{"id": "test/prealgebra/1908.json", "dataset": "math500", "rule": "full", "answer": "2", "tokens_used": 1695, "full_tokens": 1695, "gold": "3"}
+{"id": "test/algebra/1275.json", "dataset": "math500", "rule": "full", "answer": "\\dfrac{\\sqrt{3}}{3}", "tokens_used": 1151, "full_tokens": 1151, "gold": "\\frac{\\sqrt{3}}{3}"}
+{"id": "test/prealgebra/1922.json", "dataset": "math500", "rule": "full", "answer": "1251", "tokens_used": 1551, "full_tokens": 1551, "gold": "1251"}
+{"id": "test/algebra/1082.json", "dataset": "math500", "rule": "full", "answer": "23", "tokens_used": 2743, "full_tokens": 2743, "gold": "23"}
+{"id": "test/intermediate_algebra/183.json", "dataset": "math500", "rule": "full", "answer": "[2, +\\infty)", "tokens_used": 16384, "full_tokens": 16384, "gold": "(2,\\infty)"}
+{"id": "test/algebra/1214.json", "dataset": "math500", "rule": "full", "answer": "1", "tokens_used": 1159, "full_tokens": 1159, "gold": "1"}
+{"id": "test/number_theory/978.json", "dataset": "math500", "rule": "full", "answer": "7", "tokens_used": 2814, "full_tokens": 2814, "gold": "7"}
+{"id": "test/algebra/2199.json", "dataset": "math500", "rule": "full", "answer": "7", "tokens_used": 2563, "full_tokens": 2563, "gold": "7"}
+{"id": "test/algebra/733.json", "dataset": "math500", "rule": "full", "answer": "6", "tokens_used": 3737, "full_tokens": 3737, "gold": "6"}
+{"id": "test/geometry/702.json", "dataset": "math500", "rule": "full", "answer": "160", "tokens_used": 6901, "full_tokens": 6901, "gold": "160"}
+{"id": "test/counting_and_probability/51.json", "dataset": "math500", "rule": "full", "answer": "\\dfrac{13}{18}", "tokens_used": 2440, "full_tokens": 2440, "gold": "\\frac{13}{18}"}
+{"id": "test/algebra/109.json", "dataset": "math500", "rule": "full", "answer": "0", "tokens_used": 1513, "full_tokens": 1513, "gold": "0"}
+{"id": "test/geometry/221.json", "dataset": "math500", "rule": "full", "answer": "30", "tokens_used": 2690, "full_tokens": 2690, "gold": "30"}
+{"id": "test/intermediate_algebra/1422.json", "dataset": "math500", "rule": "full", "answer": "4", "tokens_used": 1135, "full_tokens": 1135, "gold": "4"}
+{"id": "test/intermediate_algebra/2196.json", "dataset": "math500", "rule": "full", "answer": "1", "tokens_used": 16384, "full_tokens": 16384, "gold": "\\frac{1}{4}"}
+{"id": "test/intermediate_algebra/591.json", "dataset": "math500", "rule": "full", "answer": "24", "tokens_used": 1497, "full_tokens": 1497, "gold": "24"}
+{"id": "test/algebra/1937.json", "dataset": "math500", "rule": "full", "answer": "1600", "tokens_used": 5529, "full_tokens": 5529, "gold": "1600"}
+{"id": "test/number_theory/838.json", "dataset": "math500", "rule": "full", "answer": "6", "tokens_used": 8578, "full_tokens": 8578, "gold": "6"}
+{"id": "test/counting_and_probability/508.json", "dataset": "math500", "rule": "full", "answer": "10080", "tokens_used": 1976, "full_tokens": 1976, "gold": "10,\\!080"}
+{"id": "test/prealgebra/1907.json", "dataset": "math500", "rule": "full", "answer": "17", "tokens_used": 1368, "full_tokens": 1368, "gold": "17"}
+{"id": "test/prealgebra/2086.json", "dataset": "math500", "rule": "full", "answer": "40", "tokens_used": 3129, "full_tokens": 3129, "gold": "40"}
+{"id": "test/number_theory/149.json", "dataset": "math500", "rule": "full", "answer": "66", "tokens_used": 1870, "full_tokens": 1870, "gold": "66"}
+{"id": "test/algebra/291.json", "dataset": "math500", "rule": "full", "answer": "\\dfrac{2}{3}", "tokens_used": 2919, "full_tokens": 2919, "gold": "\\frac{2}{3}"}
+{"id": "test/intermediate_algebra/1555.json", "dataset": "math500", "rule": "full", "answer": "12", "tokens_used": 2526, "full_tokens": 2526, "gold": "12"}
+{"id": "test/intermediate_algebra/1510.json", "dataset": "math500", "rule": "full", "answer": "1", "tokens_used": 16384, "full_tokens": 16384, "gold": "0"}
+{"id": "test/precalculus/263.json", "dataset": "math500", "rule": "full", "answer": "\\begin{pmatrix} -2 \\\\ -14 \\\\ -7 \\end{pmatrix}", "tokens_used": 2956, "full_tokens": 2956, "gold": "\\begin{pmatrix} -2 \\\\ -14 \\\\ -7 \\end{pmatrix}"}
+{"id": "test/precalculus/541.json", "dataset": "math500", "rule": "full", "answer": "\\left( \\dfrac{3}{2}, -13 \\right)", "tokens_used": 1985, "full_tokens": 1985, "gold": "\\left( \\frac{3}{2}, -13 \\right)"}
+{"id": "test/counting_and_probability/389.json", "dataset": "math500", "rule": "full", "answer": "28", "tokens_used": 1590, "full_tokens": 1590, "gold": "28"}
+{"id": "test/number_theory/1201.json", "dataset": "math500", "rule": "full", "answer": "1", "tokens_used": 2735, "full_tokens": 2735, "gold": "1"}
+{"id": "test/number_theory/234.json", "dataset": "math500", "rule": "full", "answer": "16", "tokens_used": 1392, "full_tokens": 1392, "gold": "16"}
+{"id": "test/prealgebra/378.json", "dataset": "math500", "rule": "full", "answer": "12", "tokens_used": 9798, "full_tokens": 9798, "gold": "10"}
+{"id": "test/prealgebra/1555.json", "dataset": "math500", "rule": "full", "answer": "5", "tokens_used": 2086, "full_tokens": 2086, "gold": "5"}
+{"id": "test/algebra/2102.json", "dataset": "math500", "rule": "full", "answer": "56", "tokens_used": 1113, "full_tokens": 1113, "gold": "56"}
+{"id": "test/intermediate_algebra/102.json", "dataset": "math500", "rule": "full", "answer": "2", "tokens_used": 16384, "full_tokens": 16384, "gold": "2"}
+{"id": "test/counting_and_probability/765.json", "dataset": "math500", "rule": "full", "answer": "300", "tokens_used": 16384, "full_tokens": 16384, "gold": "110"}
+{"id": "test/algebra/907.json", "dataset": "math500", "rule": "full", "answer": "2", "tokens_used": 1225, "full_tokens": 1225, "gold": "2"}
+{"id": "test/prealgebra/1436.json", "dataset": "math500", "rule": "full", "answer": "6", "tokens_used": 2319, "full_tokens": 2319, "gold": "6"}
+{"id": "test/number_theory/417.json", "dataset": "math500", "rule": "full", "answer": "11111111100", "tokens_used": 16384, "full_tokens": 16384, "gold": "11,\\! 111,\\! 111,\\! 100"}
+{"id": "test/algebra/864.json", "dataset": "math500", "rule": "full", "answer": "(-1, 6)", "tokens_used": 2549, "full_tokens": 2549, "gold": "(-1,6)"}
+{"id": "test/counting_and_probability/282.json", "dataset": "math500", "rule": "full", "answer": "B", "tokens_used": 16384, "full_tokens": 16384, "gold": "\\frac{1}{2}"}
+{"id": "test/prealgebra/1961.json", "dataset": "math500", "rule": "full", "answer": "\\dfrac{16}{27}", "tokens_used": 1560, "full_tokens": 1560, "gold": "\\frac{16}{27}"}
+{"id": "test/number_theory/89.json", "dataset": "math500", "rule": "full", "answer": "900", "tokens_used": 2571, "full_tokens": 2571, "gold": "900"}
+{"id": "test/geometry/547.json", "dataset": "math500", "rule": "full", "answer": "150", "tokens_used": 9335, "full_tokens": 9335, "gold": "54"}
+{"id": "test/number_theory/183.json", "dataset": "math500", "rule": "full", "answer": "14", "tokens_used": 4750, "full_tokens": 4750, "gold": "14"}
+{"id": "test/precalculus/190.json", "dataset": "math500", "rule": "full", "answer": "\\dfrac{9}{256}", "tokens_used": 11761, "full_tokens": 11761, "gold": "\\frac{9}{256}"}
+{"id": "test/algebra/2159.json", "dataset": "math500", "rule": "full", "answer": "11", "tokens_used": 2122, "full_tokens": 2122, "gold": "11"}
+{"id": "test/counting_and_probability/71.json", "dataset": "math500", "rule": "full", "answer": "3", "tokens_used": 1803, "full_tokens": 1803, "gold": "3"}
+{"id": "test/precalculus/819.json", "dataset": "math500", "rule": "full", "answer": "C", "tokens_used": 960, "full_tokens": 960, "gold": "\\text{(C)}"}
+{"id": "test/precalculus/1056.json", "dataset": "math500", "rule": "full", "answer": "288\\pi", "tokens_used": 3110, "full_tokens": 3110, "gold": "288 \\pi"}
+{"id": "test/prealgebra/2057.json", "dataset": "math500", "rule": "full", "answer": "90", "tokens_used": 1334, "full_tokens": 1334, "gold": "90"}
+{"id": "test/intermediate_algebra/986.json", "dataset": "math500", "rule": "full", "answer": "\\dfrac{16}{5}", "tokens_used": 2343, "full_tokens": 2343, "gold": "\\frac{16}{5}"}
+{"id": "test/algebra/1578.json", "dataset": "math500", "rule": "full", "answer": "10", "tokens_used": 1898, "full_tokens": 1898, "gold": "10"}
+{"id": "test/intermediate_algebra/1354.json", "dataset": "math500", "rule": "full", "answer": "998", "tokens_used": 16384, "full_tokens": 16384, "gold": "\\frac{1997}{2}"}
+{"id": "test/precalculus/441.json", "dataset": "math500", "rule": "full", "answer": "30", "tokens_used": 1296, "full_tokens": 1296, "gold": "30^\\circ"}
+{"id": "test/intermediate_algebra/1837.json", "dataset": "math500", "rule": "full", "answer": "34", "tokens_used": 2265, "full_tokens": 2265, "gold": "34"}
+{"id": "test/prealgebra/153.json", "dataset": "math500", "rule": "full", "answer": "\\dfrac{5}{9}", "tokens_used": 2409, "full_tokens": 2409, "gold": "\\frac 59"}
+{"id": "test/precalculus/989.json", "dataset": "math500", "rule": "full", "answer": "4", "tokens_used": 16384, "full_tokens": 16384, "gold": "12"}
+{"id": "test/intermediate_algebra/337.json", "dataset": "math500", "rule": "full", "answer": "22", "tokens_used": 2011, "full_tokens": 2011, "gold": "22"}
+{"id": "test/algebra/975.json", "dataset": "math500", "rule": "full", "answer": "-4", "tokens_used": 2437, "full_tokens": 2437, "gold": "-4"}
+{"id": "test/geometry/229.json", "dataset": "math500", "rule": "full", "answer": "10", "tokens_used": 16384, "full_tokens": 16384, "gold": "16"}
+{"id": "test/prealgebra/874.json", "dataset": "math500", "rule": "full", "answer": "52", "tokens_used": 4988, "full_tokens": 4988, "gold": "116"}
+{"id": "test/algebra/1143.json", "dataset": "math500", "rule": "full", "answer": "17", "tokens_used": 3052, "full_tokens": 3052, "gold": "17"}
+{"id": "test/algebra/2626.json", "dataset": "math500", "rule": "full", "answer": "26511", "tokens_used": 5004, "full_tokens": 5004, "gold": "\\$32,\\!348"}
+{"id": "test/geometry/254.json", "dataset": "math500", "rule": "full", "answer": "3", "tokens_used": 1287, "full_tokens": 1287, "gold": "3"}
+{"id": "test/prealgebra/1251.json", "dataset": "math500", "rule": "full", "answer": "8", "tokens_used": 1969, "full_tokens": 1969, "gold": "8"}
+{"id": "test/intermediate_algebra/1210.json", "dataset": "math500", "rule": "full", "answer": "-13x + 3", "tokens_used": 7691, "full_tokens": 7691, "gold": "-13x+3"}
+{"id": "test/algebra/1787.json", "dataset": "math500", "rule": "full", "answer": "12", "tokens_used": 16384, "full_tokens": 16384, "gold": "8"}
+{"id": "test/intermediate_algebra/1123.json", "dataset": "math500", "rule": "full", "answer": "\\dfrac{10}{11}", "tokens_used": 1803, "full_tokens": 1803, "gold": "\\frac{10}{11}"}
+{"id": "test/precalculus/920.json", "dataset": "math500", "rule": "full", "answer": "0", "tokens_used": 16384, "full_tokens": 16384, "gold": "\\begin{pmatrix} -1 & 0 \\\\ 0 & -1 \\end{pmatrix}"}
+{"id": "test/number_theory/1065.json", "dataset": "math500", "rule": "full", "answer": "17", "tokens_used": 2257, "full_tokens": 2257, "gold": "17"}
+{"id": "test/algebra/1934.json", "dataset": "math500", "rule": "full", "answer": "13", "tokens_used": 1353, "full_tokens": 1353, "gold": "13"}
+{"id": "test/counting_and_probability/894.json", "dataset": "math500", "rule": "full", "answer": "540", "tokens_used": 3327, "full_tokens": 3327, "gold": "540"}
+{"id": "test/algebra/2064.json", "dataset": "math500", "rule": "full", "answer": "81", "tokens_used": 2607, "full_tokens": 2607, "gold": "81"}
+{"id": "test/prealgebra/1458.json", "dataset": "math500", "rule": "full", "answer": "\\dfrac{1}{8}", "tokens_used": 888, "full_tokens": 888, "gold": "\\frac{1}{8}"}
+{"id": "test/counting_and_probability/1009.json", "dataset": "math500", "rule": "full", "answer": "28", "tokens_used": 2765, "full_tokens": 2765, "gold": "28"}
+{"id": "test/precalculus/452.json", "dataset": "math500", "rule": "full", "answer": "E", "tokens_used": 1399, "full_tokens": 1399, "gold": "\\text{(E)}"}
+{"id": "test/prealgebra/1995.json", "dataset": "math500", "rule": "full", "answer": "\\dfrac{8}{21}", "tokens_used": 3682, "full_tokens": 3682, "gold": "\\frac{8}{21}"}
+{"id": "test/geometry/473.json", "dataset": "math500", "rule": "full", "answer": "864", "tokens_used": 1081, "full_tokens": 1081, "gold": "864 \\mbox{ inches}^2"}
+{"id": "test/algebra/694.json", "dataset": "math500", "rule": "full", "answer": "16", "tokens_used": 2254, "full_tokens": 2254, "gold": "16"}
+{"id": "test/intermediate_algebra/149.json", "dataset": "math500", "rule": "full", "answer": "22", "tokens_used": 1538, "full_tokens": 1538, "gold": "22"}
+{"id": "test/precalculus/580.json", "dataset": "math500", "rule": "full", "answer": "120", "tokens_used": 1945, "full_tokens": 1945, "gold": "120^\\circ"}
+{"id": "test/geometry/347.json", "dataset": "math500", "rule": "full", "answer": "76", "tokens_used": 3854, "full_tokens": 3854, "gold": "76^\\circ"}
+{"id": "test/prealgebra/1317.json", "dataset": "math500", "rule": "full", "answer": "4", "tokens_used": 1150, "full_tokens": 1150, "gold": "4"}
+{"id": "test/geometry/483.json", "dataset": "math500", "rule": "full", "answer": "15", "tokens_used": 1192, "full_tokens": 1192, "gold": "15"}
+{"id": "test/geometry/826.json", "dataset": "math500", "rule": "full", "answer": "5", "tokens_used": 16384, "full_tokens": 16384, "gold": "1\\frac{4}{5}"}
+{"id": "test/algebra/524.json", "dataset": "math500", "rule": "full", "answer": "4005", "tokens_used": 1415, "full_tokens": 1415, "gold": "4005"}
+{"id": "test/prealgebra/1742.json", "dataset": "math500", "rule": "full", "answer": "\\dfrac{33}{100}", "tokens_used": 1638, "full_tokens": 1638, "gold": "\\dfrac{33}{100}"}
+{"id": "test/geometry/226.json", "dataset": "math500", "rule": "full", "answer": "180", "tokens_used": 3639, "full_tokens": 3639, "gold": "180^\\circ"}
+{"id": "test/number_theory/466.json", "dataset": "math500", "rule": "full", "answer": "1", "tokens_used": 2580, "full_tokens": 2580, "gold": "1"}
+{"id": "test/counting_and_probability/913.json", "dataset": "math500", "rule": "full", "answer": "6", "tokens_used": 2797, "full_tokens": 2797, "gold": "6"}
+{"id": "test/algebra/2551.json", "dataset": "math500", "rule": "full", "answer": "10", "tokens_used": 1792, "full_tokens": 1792, "gold": "10"}
+{"id": "test/number_theory/634.json", "dataset": "math500", "rule": "full", "answer": "333", "tokens_used": 2972, "full_tokens": 2972, "gold": "333"}
+{"id": "test/number_theory/533.json", "dataset": "math500", "rule": "full", "answer": "1030", "tokens_used": 2099, "full_tokens": 2099, "gold": "1030"}
+{"id": "test/prealgebra/993.json", "dataset": "math500", "rule": "full", "answer": "1250", "tokens_used": 2162, "full_tokens": 2162, "gold": "1250"}
+{"id": "test/geometry/686.json", "dataset": "math500", "rule": "full", "answer": "18 + 2\\pi", "tokens_used": 5861, "full_tokens": 5861, "gold": "18+2\\pi"}
+{"id": "test/algebra/346.json", "dataset": "math500", "rule": "full", "answer": "7", "tokens_used": 2041, "full_tokens": 2041, "gold": "7"}
+{"id": "test/algebra/1282.json", "dataset": "math500", "rule": "full", "answer": "11", "tokens_used": 2886, "full_tokens": 2886, "gold": "11"}
+{"id": "test/prealgebra/1834.json", "dataset": "math500", "rule": "full", "answer": "\\sqrt{53}", "tokens_used": 1512, "full_tokens": 1512, "gold": "\\sqrt{53}"}
+{"id": "test/number_theory/691.json", "dataset": "math500", "rule": "full", "answer": "255", "tokens_used": 1507, "full_tokens": 1507, "gold": "255"}
+{"id": "test/prealgebra/1512.json", "dataset": "math500", "rule": "full", "answer": "7\\pi", "tokens_used": 3349, "full_tokens": 3349, "gold": "7\\pi"}
+{"id": "test/number_theory/1287.json", "dataset": "math500", "rule": "full", "answer": "8", "tokens_used": 3030, "full_tokens": 3030, "gold": "8"}
+{"id": "test/prealgebra/260.json", "dataset": "math500", "rule": "full", "answer": "36", "tokens_used": 5504, "full_tokens": 5504, "gold": "36^\\circ"}
+{"id": "test/algebra/1184.json", "dataset": "math500", "rule": "full", "answer": "129", "tokens_used": 2749, "full_tokens": 2749, "gold": "129"}
+{"id": "test/prealgebra/1787.json", "dataset": "math500", "rule": "full", "answer": "1", "tokens_used": 1112, "full_tokens": 1112, "gold": "1"}
+{"id": "test/precalculus/768.json", "dataset": "math500", "rule": "full", "answer": "3 + 2\\sqrt{2}", "tokens_used": 3469, "full_tokens": 3469, "gold": "3 \\pm 2 \\sqrt{2}"}
+{"id": "test/intermediate_algebra/1411.json", "dataset": "math500", "rule": "full", "answer": "108", "tokens_used": 16384, "full_tokens": 16384, "gold": "440"}
+{"id": "test/intermediate_algebra/960.json", "dataset": "math500", "rule": "full", "answer": "1", "tokens_used": 16384, "full_tokens": 16384, "gold": "\\frac{17}{21}"}
+{"id": "test/number_theory/631.json", "dataset": "math500", "rule": "full", "answer": "36", "tokens_used": 2755, "full_tokens": 2755, "gold": "36"}
+{"id": "test/precalculus/1172.json", "dataset": "math500", "rule": "full", "answer": "7", "tokens_used": 3415, "full_tokens": 3415, "gold": "7"}
+{"id": "test/intermediate_algebra/1300.json", "dataset": "math500", "rule": "full", "answer": "16", "tokens_used": 4425, "full_tokens": 4425, "gold": "16"}
+{"id": "test/algebra/634.json", "dataset": "math500", "rule": "full", "answer": "4", "tokens_used": 1708, "full_tokens": 1708, "gold": "4"}
+{"id": "test/counting_and_probability/25149.json", "dataset": "math500", "rule": "full", "answer": "63", "tokens_used": 1999, "full_tokens": 1999, "gold": "63"}
+{"id": "test/intermediate_algebra/90.json", "dataset": "math500", "rule": "full", "answer": "898", "tokens_used": 3852, "full_tokens": 3852, "gold": "898"}
+{"id": "test/algebra/2486.json", "dataset": "math500", "rule": "full", "answer": "\\left( \\frac{3}{5}, \\frac{8}{3} \\right]", "tokens_used": 3204, "full_tokens": 3204, "gold": "\\left(\\frac{3}{5},\\frac{8}{3}\\right]"}
+{"id": "test/number_theory/488.json", "dataset": "math500", "rule": "full", "answer": "58", "tokens_used": 12958, "full_tokens": 12958, "gold": "58"}
+{"id": "test/precalculus/1201.json", "dataset": "math500", "rule": "full", "answer": "7", "tokens_used": 16384, "full_tokens": 16384, "gold": "11"}
+{"id": "test/intermediate_algebra/754.json", "dataset": "math500", "rule": "full", "answer": "B", "tokens_used": 7359, "full_tokens": 7359, "gold": "\\text{(B)}"}
+{"id": "test/number_theory/1172.json", "dataset": "math500", "rule": "full", "answer": "103", "tokens_used": 2232, "full_tokens": 2232, "gold": "103"}
+{"id": "test/precalculus/881.json", "dataset": "math500", "rule": "full", "answer": "\\begin{pmatrix} -18 \\\\ -49 \\\\ 96 \\end{pmatrix}", "tokens_used": 2230, "full_tokens": 2230, "gold": "\\begin{pmatrix} -18 \\\\ -49 \\\\ 96 \\end{pmatrix}"}
+{"id": "test/geometry/1097.json", "dataset": "math500", "rule": "full", "answer": "63", "tokens_used": 4269, "full_tokens": 4269, "gold": "63"}
+{"id": "test/counting_and_probability/339.json", "dataset": "math500", "rule": "full", "answer": "12", "tokens_used": 2514, "full_tokens": 2514, "gold": "12"}
+{"id": "test/prealgebra/1044.json", "dataset": "math500", "rule": "full", "answer": "5.1", "tokens_used": 9898, "full_tokens": 9898, "gold": "5.4 \\text{ cents}"}
+{"id": "test/prealgebra/465.json", "dataset": "math500", "rule": "full", "answer": "6", "tokens_used": 12949, "full_tokens": 12949, "gold": "5"}
+{"id": "test/geometry/965.json", "dataset": "math500", "rule": "full", "answer": "28", "tokens_used": 9728, "full_tokens": 9728, "gold": "28"}
+{"id": "test/intermediate_algebra/446.json", "dataset": "math500", "rule": "full", "answer": "9", "tokens_used": 4807, "full_tokens": 4807, "gold": "9"}
+{"id": "test/algebra/2257.json", "dataset": "math500", "rule": "full", "answer": "\\dfrac{9}{19}", "tokens_used": 1260, "full_tokens": 1260, "gold": "\\frac9{19}"}
+{"id": "test/intermediate_algebra/1544.json", "dataset": "math500", "rule": "full", "answer": "4", "tokens_used": 7395, "full_tokens": 7395, "gold": "6"}
+{"id": "test/precalculus/695.json", "dataset": "math500", "rule": "full", "answer": "(-\\infty, 0]", "tokens_used": 5322, "full_tokens": 5322, "gold": "(-\\infty, 0]"}
+{"id": "test/geometry/711.json", "dataset": "math500", "rule": "full", "answer": "1", "tokens_used": 16384, "full_tokens": 16384, "gold": "1+2\\sqrt{3}"}
+{"id": "test/number_theory/203.json", "dataset": "math500", "rule": "full", "answer": "15", "tokens_used": 8525, "full_tokens": 8525, "gold": "14"}
+{"id": "test/algebra/1842.json", "dataset": "math500", "rule": "full", "answer": "49", "tokens_used": 2632, "full_tokens": 2632, "gold": "49"}
+{"id": "test/number_theory/911.json", "dataset": "math500", "rule": "full", "answer": "3", "tokens_used": 16384, "full_tokens": 16384, "gold": "3"}
+{"id": "test/intermediate_algebra/1714.json", "dataset": "math500", "rule": "full", "answer": "(5, \\infty)", "tokens_used": 1028, "full_tokens": 1028, "gold": "(5,\\infty)"}
+{"id": "test/prealgebra/1423.json", "dataset": "math500", "rule": "full", "answer": "12\\pi", "tokens_used": 851, "full_tokens": 851, "gold": "12\\pi"}
+{"id": "test/geometry/1108.json", "dataset": "math500", "rule": "full", "answer": "(2, 4)", "tokens_used": 2572, "full_tokens": 2572, "gold": "(2,4)"}
+{"id": "test/algebra/791.json", "dataset": "math500", "rule": "full", "answer": "41", "tokens_used": 2043, "full_tokens": 2043, "gold": "41"}
+{"id": "test/algebra/276.json", "dataset": "math500", "rule": "full", "answer": "12", "tokens_used": 1444, "full_tokens": 1444, "gold": "12"}
+{"id": "test/intermediate_algebra/2152.json", "dataset": "math500", "rule": "full", "answer": "0", "tokens_used": 12842, "full_tokens": 12842, "gold": "0"}
+{"id": "test/algebra/2735.json", "dataset": "math500", "rule": "full", "answer": "\\dfrac{9a + 11}{20}", "tokens_used": 1894, "full_tokens": 1894, "gold": "\\frac{11+9a}{20}"}
+{"id": "test/algebra/425.json", "dataset": "math500", "rule": "full", "answer": "-128", "tokens_used": 2382, "full_tokens": 2382, "gold": "-128"}
+{"id": "test/geometry/947.json", "dataset": "math500", "rule": "full", "answer": "-\\dfrac{24}{25}", "tokens_used": 10169, "full_tokens": 10169, "gold": "-\\frac{24}{25}"}
+{"id": "test/prealgebra/954.json", "dataset": "math500", "rule": "full", "answer": "10", "tokens_used": 13093, "full_tokens": 13093, "gold": "10"}
+{"id": "test/algebra/1936.json", "dataset": "math500", "rule": "full", "answer": "-1", "tokens_used": 1947, "full_tokens": 1947, "gold": "-1"}
+{"id": "test/counting_and_probability/870.json", "dataset": "math500", "rule": "full", "answer": "\\dfrac{1}{3}", "tokens_used": 5954, "full_tokens": 5954, "gold": "\\frac{1}{3}"}
+{"id": "test/geometry/465.json", "dataset": "math500", "rule": "full", "answer": "200", "tokens_used": 9157, "full_tokens": 9157, "gold": "120"}
+{"id": "test/geometry/73.json", "dataset": "math500", "rule": "full", "answer": "4", "tokens_used": 2855, "full_tokens": 2855, "gold": "4"}
+{"id": "test/precalculus/742.json", "dataset": "math500", "rule": "full", "answer": "-\\dfrac{9}{100}", "tokens_used": 4340, "full_tokens": 4340, "gold": "\\frac{9}{100}"}
+{"id": "test/intermediate_algebra/117.json", "dataset": "math500", "rule": "full", "answer": "15", "tokens_used": 9166, "full_tokens": 9166, "gold": "15"}
+{"id": "test/algebra/2176.json", "dataset": "math500", "rule": "full", "answer": "3", "tokens_used": 4375, "full_tokens": 4375, "gold": "3"}
+{"id": "test/prealgebra/1973.json", "dataset": "math500", "rule": "full", "answer": "4", "tokens_used": 617, "full_tokens": 617, "gold": "4"}
+{"id": "test/counting_and_probability/216.json", "dataset": "math500", "rule": "full", "answer": "1940", "tokens_used": 2379, "full_tokens": 2379, "gold": "1940"}
+{"id": "test/algebra/509.json", "dataset": "math500", "rule": "full", "answer": "\\dfrac{13}{6}", "tokens_used": 2187, "full_tokens": 2187, "gold": "\\frac{13}{6}"}
+{"id": "test/intermediate_algebra/190.json", "dataset": "math500", "rule": "full", "answer": "2", "tokens_used": 7599, "full_tokens": 7599, "gold": "2"}
+{"id": "test/intermediate_algebra/776.json", "dataset": "math500", "rule": "full", "answer": "3", "tokens_used": 13180, "full_tokens": 13180, "gold": "3"}
+{"id": "test/algebra/1457.json", "dataset": "math500", "rule": "full", "answer": "-120", "tokens_used": 1340, "full_tokens": 1340, "gold": "-120"}
+{"id": "test/number_theory/483.json", "dataset": "math500", "rule": "full", "answer": "3", "tokens_used": 1715, "full_tokens": 1715, "gold": "3"}
+{"id": "test/algebra/2592.json", "dataset": "math500", "rule": "full", "answer": "26000", "tokens_used": 2877, "full_tokens": 2877, "gold": "26000"}
+{"id": "test/prealgebra/1730.json", "dataset": "math500", "rule": "full", "answer": "6", "tokens_used": 2045, "full_tokens": 2045, "gold": "6"}
+{"id": "test/number_theory/368.json", "dataset": "math500", "rule": "full", "answer": "4343_6", "tokens_used": 2795, "full_tokens": 2795, "gold": "4343_6"}
+{"id": "test/intermediate_algebra/1566.json", "dataset": "math500", "rule": "full", "answer": "2k", "tokens_used": 2847, "full_tokens": 2847, "gold": "2k"}
+{"id": "test/precalculus/801.json", "dataset": "math500", "rule": "full", "answer": "113^\\circ", "tokens_used": 16384, "full_tokens": 16384, "gold": "55^\\circ"}
+{"id": "test/algebra/858.json", "dataset": "math500", "rule": "full", "answer": "-2", "tokens_used": 1652, "full_tokens": 1652, "gold": "-2"}
+{"id": "test/prealgebra/1238.json", "dataset": "math500", "rule": "full", "answer": "2", "tokens_used": 2387, "full_tokens": 2387, "gold": "2"}
+{"id": "test/counting_and_probability/737.json", "dataset": "math500", "rule": "full", "answer": "58500", "tokens_used": 1308, "full_tokens": 1308, "gold": "58,500"}
+{"id": "test/intermediate_algebra/1572.json", "dataset": "math500", "rule": "full", "answer": "5", "tokens_used": 1026, "full_tokens": 1026, "gold": "5"}
+{"id": "test/algebra/1529.json", "dataset": "math500", "rule": "full", "answer": "1", "tokens_used": 1033, "full_tokens": 1033, "gold": "1"}
+{"id": "test/algebra/1338.json", "dataset": "math500", "rule": "full", "answer": "66", "tokens_used": 1934, "full_tokens": 1934, "gold": "66"}
+{"id": "test/algebra/1547.json", "dataset": "math500", "rule": "full", "answer": "6r^2 - 4r - 24", "tokens_used": 1974, "full_tokens": 1974, "gold": "6r^2-4r-24"}
+{"id": "test/counting_and_probability/116.json", "dataset": "math500", "rule": "full", "answer": "4495", "tokens_used": 1759, "full_tokens": 1759, "gold": "4495"}
+{"id": "test/counting_and_probability/238.json", "dataset": "math500", "rule": "full", "answer": "5071", "tokens_used": 16384, "full_tokens": 16384, "gold": "10080"}
+{"id": "test/number_theory/686.json", "dataset": "math500", "rule": "full", "answer": "4", "tokens_used": 2480, "full_tokens": 2480, "gold": "4"}
+{"id": "test/precalculus/826.json", "dataset": "math500", "rule": "full", "answer": "-\\dfrac{1}{16}", "tokens_used": 16384, "full_tokens": 16384, "gold": "\\frac{1}{16}"}
+{"id": "test/precalculus/1281.json", "dataset": "math500", "rule": "full", "answer": "11(\\sqrt{5} + 1)", "tokens_used": 11345, "full_tokens": 11345, "gold": "11 \\sqrt{5} + 11"}
+{"id": "test/counting_and_probability/1014.json", "dataset": "math500", "rule": "full", "answer": "480", "tokens_used": 2357, "full_tokens": 2357, "gold": "480"}
+{"id": "test/algebra/529.json", "dataset": "math500", "rule": "full", "answer": "81", "tokens_used": 1819, "full_tokens": 1819, "gold": "81"}
+{"id": "test/intermediate_algebra/1166.json", "dataset": "math500", "rule": "full", "answer": "100", "tokens_used": 7516, "full_tokens": 7516, "gold": "100"}
+{"id": "test/algebra/1078.json", "dataset": "math500", "rule": "full", "answer": "[-\\sqrt{3}, \\sqrt{3})", "tokens_used": 5022, "full_tokens": 5022, "gold": "(-\\sqrt{3}, \\sqrt{3})"}
+{"id": "test/prealgebra/1353.json", "dataset": "math500", "rule": "full", "answer": "4", "tokens_used": 2170, "full_tokens": 2170, "gold": "4"}
+{"id": "test/intermediate_algebra/860.json", "dataset": "math500", "rule": "full", "answer": "\\text{ellipse}", "tokens_used": 3274, "full_tokens": 3274, "gold": "\\text{ellipse}"}
+{"id": "test/intermediate_algebra/1407.json", "dataset": "math500", "rule": "full", "answer": "6", "tokens_used": 8056, "full_tokens": 8056, "gold": "6"}
+{"id": "test/precalculus/96.json", "dataset": "math500", "rule": "full", "answer": "\\dfrac{7}{4}", "tokens_used": 1859, "full_tokens": 1859, "gold": "\\frac{7}{4}"}
+{"id": "test/intermediate_algebra/1405.json", "dataset": "math500", "rule": "full", "answer": "16\\sqrt{3}", "tokens_used": 7404, "full_tokens": 7404, "gold": "16 \\sqrt{3}"}
+{"id": "test/counting_and_probability/14.json", "dataset": "math500", "rule": "full", "answer": "\\dfrac{1}{4}", "tokens_used": 2334, "full_tokens": 2334, "gold": "\\frac14"}
+{"id": "test/algebra/251.json", "dataset": "math500", "rule": "full", "answer": "2", "tokens_used": 2198, "full_tokens": 2198, "gold": "2"}
+{"id": "test/intermediate_algebra/690.json", "dataset": "math500", "rule": "full", "answer": "(1, -16, -4, 43)", "tokens_used": 1763, "full_tokens": 1763, "gold": "(1,-16,-4,43)"}
+{"id": "test/number_theory/820.json", "dataset": "math500", "rule": "full", "answer": "8", "tokens_used": 11624, "full_tokens": 11624, "gold": "8"}
+{"id": "test/number_theory/109.json", "dataset": "math500", "rule": "full", "answer": "4", "tokens_used": 2571, "full_tokens": 2571, "gold": "4"}
+{"id": "test/algebra/1199.json", "dataset": "math500", "rule": "full", "answer": "1", "tokens_used": 1305, "full_tokens": 1305, "gold": "1"}
+{"id": "test/geometry/106.json", "dataset": "math500", "rule": "full", "answer": "31", "tokens_used": 934, "full_tokens": 934, "gold": "31"}
+{"id": "test/prealgebra/1187.json", "dataset": "math500", "rule": "full", "answer": "189", "tokens_used": 3002, "full_tokens": 3002, "gold": "21"}
+{"id": "test/precalculus/1289.json", "dataset": "math500", "rule": "full", "answer": "-41", "tokens_used": 2609, "full_tokens": 2609, "gold": "-41"}
+{"id": "test/intermediate_algebra/955.json", "dataset": "math500", "rule": "full", "answer": "17", "tokens_used": 14716, "full_tokens": 14716, "gold": "17"}
+{"id": "test/geometry/846.json", "dataset": "math500", "rule": "full", "answer": "90^\\circ", "tokens_used": 6420, "full_tokens": 6420, "gold": "90^\\circ"}
+{"id": "test/algebra/2264.json", "dataset": "math500", "rule": "full", "answer": "1 + 2i", "tokens_used": 3431, "full_tokens": 3431, "gold": "1+2i"}
+{"id": "test/algebra/1303.json", "dataset": "math500", "rule": "full", "answer": "4", "tokens_used": 1389, "full_tokens": 1389, "gold": "4"}
+{"id": "test/number_theory/427.json", "dataset": "math500", "rule": "full", "answer": "25", "tokens_used": 1569, "full_tokens": 1569, "gold": "25"}
+{"id": "test/geometry/538.json", "dataset": "math500", "rule": "full", "answer": "(8, -2)", "tokens_used": 2469, "full_tokens": 2469, "gold": "(8,-2)"}
+{"id": "test/number_theory/1185.json", "dataset": "math500", "rule": "full", "answer": "6", "tokens_used": 3980, "full_tokens": 3980, "gold": "6"}
+{"id": "test/prealgebra/1743.json", "dataset": "math500", "rule": "full", "answer": "3", "tokens_used": 2325, "full_tokens": 2325, "gold": "3"}
+{"id": "test/prealgebra/1865.json", "dataset": "math500", "rule": "full", "answer": "12", "tokens_used": 3666, "full_tokens": 3666, "gold": "12"}
+{"id": "test/intermediate_algebra/1992.json", "dataset": "math500", "rule": "full", "answer": "(0, 9) \\cup (9, 36)", "tokens_used": 5033, "full_tokens": 5033, "gold": "(0,9) \\cup (9,36)"}
+{"id": "test/counting_and_probability/188.json", "dataset": "math500", "rule": "full", "answer": "0", "tokens_used": 16384, "full_tokens": 16384, "gold": "\\frac{1}{2}"}
+{"id": "test/intermediate_algebra/1111.json", "dataset": "math500", "rule": "full", "answer": "\\dfrac{20000}{\\pi}", "tokens_used": 2213, "full_tokens": 2213, "gold": "\\frac{20000}{\\pi}"}
+{"id": "test/algebra/101.json", "dataset": "math500", "rule": "full", "answer": "[-2, 7]", "tokens_used": 1867, "full_tokens": 1867, "gold": "x \\in [-2,7]"}
+{"id": "test/prealgebra/1298.json", "dataset": "math500", "rule": "full", "answer": "15x - 80", "tokens_used": 1805, "full_tokens": 1805, "gold": "15x - 80"}
+{"id": "test/prealgebra/2066.json", "dataset": "math500", "rule": "full", "answer": "23", "tokens_used": 2250, "full_tokens": 2250, "gold": "22"}
+{"id": "test/algebra/170.json", "dataset": "math500", "rule": "full", "answer": "11", "tokens_used": 2010, "full_tokens": 2010, "gold": "11"}
+{"id": "test/algebra/849.json", "dataset": "math500", "rule": "full", "answer": "18", "tokens_used": 16384, "full_tokens": 16384, "gold": "18"}
+{"id": "test/algebra/1031.json", "dataset": "math500", "rule": "full", "answer": "\\frac{11}{2}", "tokens_used": 2026, "full_tokens": 2026, "gold": "\\frac{11}{2}"}
+{"id": "test/geometry/795.json", "dataset": "math500", "rule": "full", "answer": "\\dfrac{\\sqrt{21}}{5}", "tokens_used": 1642, "full_tokens": 1642, "gold": "\\frac{\\sqrt{21}}{5}"}
+{"id": "test/algebra/853.json", "dataset": "math500", "rule": "full", "answer": "12", "tokens_used": 2107, "full_tokens": 2107, "gold": "12"}
+{"id": "test/algebra/2277.json", "dataset": "math500", "rule": "full", "answer": "0", "tokens_used": 2629, "full_tokens": 2629, "gold": "0"}
+{"id": "test/precalculus/902.json", "dataset": "math500", "rule": "full", "answer": "10", "tokens_used": 16384, "full_tokens": 16384, "gold": "\\sqrt{66}"}
+{"id": "test/algebra/518.json", "dataset": "math500", "rule": "full", "answer": "\\dfrac{3}{4}", "tokens_used": 1198, "full_tokens": 1198, "gold": "\\frac 34"}
+{"id": "test/intermediate_algebra/1791.json", "dataset": "math500", "rule": "full", "answer": "-\\dfrac{3}{8}", "tokens_used": 3776, "full_tokens": 3776, "gold": "-\\frac{3}{8}"}
+{"id": "test/algebra/114.json", "dataset": "math500", "rule": "full", "answer": "4", "tokens_used": 3265, "full_tokens": 3265, "gold": "4"}
+{"id": "test/prealgebra/631.json", "dataset": "math500", "rule": "full", "answer": "2", "tokens_used": 10777, "full_tokens": 10777, "gold": "2"}
+{"id": "test/prealgebra/977.json", "dataset": "math500", "rule": "full", "answer": "23", "tokens_used": 2773, "full_tokens": 2773, "gold": "23"}
+{"id": "test/prealgebra/1991.json", "dataset": "math500", "rule": "full", "answer": "Navin \\text{ and } Ian", "tokens_used": 11236, "full_tokens": 11236, "gold": "\\text{Navin}"}
+{"id": "test/prealgebra/1784.json", "dataset": "math500", "rule": "full", "answer": "326.5", "tokens_used": 1368, "full_tokens": 1368, "gold": "326.5"}
+{"id": "test/geometry/817.json", "dataset": "math500", "rule": "full", "answer": "14(\\sqrt{2} - 1)", "tokens_used": 7867, "full_tokens": 7867, "gold": "\\frac{14}{3}"}
+{"id": "test/intermediate_algebra/1806.json", "dataset": "math500", "rule": "full", "answer": "\\dfrac{13}{4}", "tokens_used": 8674, "full_tokens": 8674, "gold": "\\frac{13}{4}"}
+{"id": "test/precalculus/1291.json", "dataset": "math500", "rule": "full", "answer": "1 - 12i", "tokens_used": 16384, "full_tokens": 16384, "gold": "1 - 12i"}
+{"id": "test/number_theory/928.json", "dataset": "math500", "rule": "full", "answer": "3", "tokens_used": 5190, "full_tokens": 5190, "gold": "3"}
+{"id": "test/counting_and_probability/761.json", "dataset": "math500", "rule": "full", "answer": "3", "tokens_used": 814, "full_tokens": 814, "gold": "3"}
+{"id": "test/prealgebra/1572.json", "dataset": "math500", "rule": "full", "answer": "60", "tokens_used": 1565, "full_tokens": 1565, "gold": "60"}
+{"id": "test/number_theory/132.json", "dataset": "math500", "rule": "full", "answer": "0", "tokens_used": 1972, "full_tokens": 1972, "gold": "0"}
+{"id": "test/algebra/1960.json", "dataset": "math500", "rule": "full", "answer": "9", "tokens_used": 2989, "full_tokens": 2989, "gold": "9"}
+{"id": "test/precalculus/398.json", "dataset": "math500", "rule": "full", "answer": "\\begin{pmatrix} \\dfrac{1}{5} \\\\ -\\dfrac{18}{5} \\end{pmatrix}", "tokens_used": 4572, "full_tokens": 4572, "gold": "\\begin{pmatrix} 1/5 \\\\ -18/5 \\end{pmatrix}"}
+{"id": "test/intermediate_algebra/1797.json", "dataset": "math500", "rule": "full", "answer": "2\\sqrt{5}", "tokens_used": 3097, "full_tokens": 3097, "gold": "2 \\sqrt{5}"}
+{"id": "test/prealgebra/65.json", "dataset": "math500", "rule": "full", "answer": "6", "tokens_used": 1405, "full_tokens": 1405, "gold": "6"}
+{"id": "test/prealgebra/1227.json", "dataset": "math500", "rule": "full", "answer": "60", "tokens_used": 1323, "full_tokens": 1323, "gold": "60"}
+{"id": "test/intermediate_algebra/2146.json", "dataset": "math500", "rule": "full", "answer": "406", "tokens_used": 10414, "full_tokens": 10414, "gold": "406"}
+{"id": "test/algebra/2680.json", "dataset": "math500", "rule": "full", "answer": "5r^5", "tokens_used": 2038, "full_tokens": 2038, "gold": "5r^5"}
+{"id": "test/algebra/2391.json", "dataset": "math500", "rule": "full", "answer": "10", "tokens_used": 1376, "full_tokens": 1376, "gold": "10"}
+{"id": "test/number_theory/769.json", "dataset": "math500", "rule": "full", "answer": "9", "tokens_used": 2693, "full_tokens": 2693, "gold": "9"}
+{"id": "test/precalculus/681.json", "dataset": "math500", "rule": "full", "answer": "\\dfrac{1}{8}", "tokens_used": 5204, "full_tokens": 5204, "gold": "\\frac{1}{8}"}
+{"id": "test/algebra/776.json", "dataset": "math500", "rule": "full", "answer": "-2", "tokens_used": 2029, "full_tokens": 2029, "gold": "-2"}
+{"id": "test/algebra/1796.json", "dataset": "math500", "rule": "full", "answer": "2\\sqrt{5}", "tokens_used": 1910, "full_tokens": 1910, "gold": "2\\sqrt{5}"}
+{"id": "test/precalculus/145.json", "dataset": "math500", "rule": "full", "answer": "\\begin{pmatrix} 7 \\\\ 44 \\\\ -65 \\end{pmatrix}", "tokens_used": 8875, "full_tokens": 8875, "gold": "\\begin{pmatrix} -7 \\\\ 16 \\\\ 5 \\end{pmatrix}"}
+{"id": "test/precalculus/625.json", "dataset": "math500", "rule": "full", "answer": "\\begin{pmatrix} \\dfrac{16}{49} \\\\ \\dfrac{48}{49} \\\\ \\dfrac{24}{49} \\end{pmatrix}", "tokens_used": 1606, "full_tokens": 1606, "gold": "\\begin{pmatrix} 16/49 \\\\ 48/49 \\\\ 24/49 \\end{pmatrix}"}
+{"id": "test/precalculus/1202.json", "dataset": "math500", "rule": "full", "answer": "108", "tokens_used": 16384, "full_tokens": 16384, "gold": "27"}
+{"id": "test/intermediate_algebra/2015.json", "dataset": "math500", "rule": "full", "answer": "2", "tokens_used": 16384, "full_tokens": 16384, "gold": "\\{1\\pm\\sqrt{5},-2\\}"}
+{"id": "test/number_theory/1002.json", "dataset": "math500", "rule": "full", "answer": "1440", "tokens_used": 4206, "full_tokens": 4206, "gold": "1440"}
+{"id": "test/algebra/1339.json", "dataset": "math500", "rule": "full", "answer": "600", "tokens_used": 1228, "full_tokens": 1228, "gold": "600"}
+{"id": "test/precalculus/1133.json", "dataset": "math500", "rule": "full", "answer": "3R^2", "tokens_used": 16384, "full_tokens": 16384, "gold": "3R^2"}
+{"id": "test/geometry/843.json", "dataset": "math500", "rule": "full", "answer": "6\\sqrt{2}", "tokens_used": 1248, "full_tokens": 1248, "gold": "6\\sqrt{2}"}
+{"id": "test/algebra/2743.json", "dataset": "math500", "rule": "full", "answer": "29", "tokens_used": 1354, "full_tokens": 1354, "gold": "29"}
+{"id": "test/intermediate_algebra/121.json", "dataset": "math500", "rule": "full", "answer": "64", "tokens_used": 4300, "full_tokens": 4300, "gold": "64"}
+{"id": "test/intermediate_algebra/1014.json", "dataset": "math500", "rule": "full", "answer": "50", "tokens_used": 3984, "full_tokens": 3984, "gold": "50"}
+{"id": "test/prealgebra/2019.json", "dataset": "math500", "rule": "full", "answer": "4.5", "tokens_used": 1848, "full_tokens": 1848, "gold": "4.5"}
+{"id": "test/precalculus/499.json", "dataset": "math500", "rule": "full", "answer": "\\left[ \\dfrac{\\pi^2}{8}, \\dfrac{5\\pi^2}{4} \\right]", "tokens_used": 3909, "full_tokens": 3909, "gold": "\\left[ \\frac{\\pi^2}{8}, \\frac{5 \\pi^2}{4} \\right]"}
+{"id": "test/intermediate_algebra/1462.json", "dataset": "math500", "rule": "full", "answer": "331", "tokens_used": 10089, "full_tokens": 10089, "gold": "331"}
+{"id": "test/number_theory/410.json", "dataset": "math500", "rule": "full", "answer": "0.35625", "tokens_used": 2498, "full_tokens": 2498, "gold": ".35625"}
+{"id": "test/prealgebra/1640.json", "dataset": "math500", "rule": "full", "answer": "32", "tokens_used": 2593, "full_tokens": 2593, "gold": "32"}
+{"id": "test/algebra/2043.json", "dataset": "math500", "rule": "full", "answer": "(-\\infty, 2) \\cup (3, \\infty)", "tokens_used": 1274, "full_tokens": 1274, "gold": "(-\\infty, 2) \\cup (3, \\infty)"}
+{"id": "test/counting_and_probability/10.json", "dataset": "math500", "rule": "full", "answer": "4", "tokens_used": 4312, "full_tokens": 4312, "gold": "4"}
+{"id": "test/algebra/1553.json", "dataset": "math500", "rule": "full", "answer": "3", "tokens_used": 2726, "full_tokens": 2726, "gold": "3"}
+{"id": "test/number_theory/255.json", "dataset": "math500", "rule": "full", "answer": "4", "tokens_used": 2058, "full_tokens": 2058, "gold": "4"}
+{"id": "test/intermediate_algebra/199.json", "dataset": "math500", "rule": "full", "answer": "x^8 + x^7 + x^6 + x^5 + x^4 + x^3 + x^2 + x + 1", "tokens_used": 4165, "full_tokens": 4165, "gold": "x^8 + x^7 + x^6 + x^5 + x^4 + x^3 + x^2 + x + 1"}
+{"id": "test/algebra/2080.json", "dataset": "math500", "rule": "full", "answer": "14", "tokens_used": 1753, "full_tokens": 1753, "gold": "14"}
+{"id": "test/prealgebra/2037.json", "dataset": "math500", "rule": "full", "answer": "550", "tokens_used": 3412, "full_tokens": 3412, "gold": "550"}
+{"id": "test/algebra/1343.json", "dataset": "math500", "rule": "full", "answer": "256", "tokens_used": 2319, "full_tokens": 2319, "gold": "256"}
+{"id": "test/algebra/668.json", "dataset": "math500", "rule": "full", "answer": "45", "tokens_used": 1585, "full_tokens": 1585, "gold": "45"}
+{"id": "test/counting_and_probability/731.json", "dataset": "math500", "rule": "full", "answer": "\\dfrac{a^2 b^2}{2(a^2 + b^2)}", "tokens_used": 16384, "full_tokens": 16384, "gold": "\\frac{1}{2}"}
+{"id": "test/intermediate_algebra/1779.json", "dataset": "math500", "rule": "full", "answer": "15", "tokens_used": 8841, "full_tokens": 8841, "gold": "15"}
+{"id": "test/algebra/2430.json", "dataset": "math500", "rule": "full", "answer": "8", "tokens_used": 2499, "full_tokens": 2499, "gold": "8"}
+{"id": "test/prealgebra/996.json", "dataset": "math500", "rule": "full", "answer": "9", "tokens_used": 1146, "full_tokens": 1146, "gold": "9"}
+{"id": "test/number_theory/1000.json", "dataset": "math500", "rule": "full", "answer": "44", "tokens_used": 2230, "full_tokens": 2230, "gold": "44"}
+{"id": "test/algebra/2789.json", "dataset": "math500", "rule": "full", "answer": "47", "tokens_used": 3050, "full_tokens": 3050, "gold": "47"}
+{"id": "test/number_theory/13.json", "dataset": "math500", "rule": "full", "answer": "64", "tokens_used": 2171, "full_tokens": 2171, "gold": "64"}
+{"id": "test/number_theory/459.json", "dataset": "math500", "rule": "full", "answer": "\\dfrac{639}{40}", "tokens_used": 2617, "full_tokens": 2617, "gold": "\\frac{639}{40}"}
+{"id": "test/algebra/1814.json", "dataset": "math500", "rule": "full", "answer": "143", "tokens_used": 1513, "full_tokens": 1513, "gold": "143"}
+{"id": "test/algebra/2476.json", "dataset": "math500", "rule": "full", "answer": "10", "tokens_used": 1340, "full_tokens": 1340, "gold": "10"}
+{"id": "test/precalculus/323.json", "dataset": "math500", "rule": "full", "answer": "y = 2x + 3", "tokens_used": 2804, "full_tokens": 2804, "gold": "y = 2x + 3"}
+{"id": "test/counting_and_probability/190.json", "dataset": "math500", "rule": "full", "answer": "6", "tokens_used": 1508, "full_tokens": 1508, "gold": "6"}
+{"id": "test/intermediate_algebra/1102.json", "dataset": "math500", "rule": "full", "answer": "1, -2", "tokens_used": 2151, "full_tokens": 2151, "gold": "-2,1"}
+{"id": "test/number_theory/342.json", "dataset": "math500", "rule": "full", "answer": "0", "tokens_used": 887, "full_tokens": 887, "gold": "0"}
+{"id": "test/prealgebra/805.json", "dataset": "math500", "rule": "full", "answer": "41", "tokens_used": 4589, "full_tokens": 4589, "gold": "41"}
+{"id": "test/algebra/2780.json", "dataset": "math500", "rule": "full", "answer": "18.90", "tokens_used": 3295, "full_tokens": 3295, "gold": "\\$18.90"}
+{"id": "test/prealgebra/914.json", "dataset": "math500", "rule": "full", "answer": "40", "tokens_used": 7634, "full_tokens": 7634, "gold": "75^\\circ"}
+{"id": "test/algebra/824.json", "dataset": "math500", "rule": "full", "answer": "12", "tokens_used": 1862, "full_tokens": 1862, "gold": "12"}
+{"id": "test/number_theory/679.json", "dataset": "math500", "rule": "full", "answer": "59", "tokens_used": 6682, "full_tokens": 6682, "gold": "59"}
+{"id": "test/algebra/1425.json", "dataset": "math500", "rule": "full", "answer": "2", "tokens_used": 715, "full_tokens": 715, "gold": "2"}
+{"id": "test/intermediate_algebra/834.json", "dataset": "math500", "rule": "full", "answer": "9", "tokens_used": 1999, "full_tokens": 1999, "gold": "9"}
+{"id": "test/number_theory/72.json", "dataset": "math500", "rule": "full", "answer": "121", "tokens_used": 2928, "full_tokens": 2928, "gold": "121"}
+{"id": "test/precalculus/703.json", "dataset": "math500", "rule": "full", "answer": "9\\pi", "tokens_used": 5384, "full_tokens": 5384, "gold": "8 \\pi"}
+{"id": "test/prealgebra/1114.json", "dataset": "math500", "rule": "full", "answer": "15", "tokens_used": 3070, "full_tokens": 3070, "gold": "15\\mbox{ cm}^2"}
+{"id": "test/algebra/224.json", "dataset": "math500", "rule": "full", "answer": "8", "tokens_used": 1311, "full_tokens": 1311, "gold": "8"}
+{"id": "test/algebra/435.json", "dataset": "math500", "rule": "full", "answer": "25", "tokens_used": 1545, "full_tokens": 1545, "gold": "25"}
+{"id": "test/intermediate_algebra/158.json", "dataset": "math500", "rule": "full", "answer": "27648", "tokens_used": 2877, "full_tokens": 2877, "gold": "27648"}
+{"id": "test/prealgebra/846.json", "dataset": "math500", "rule": "full", "answer": "84", "tokens_used": 2860, "full_tokens": 2860, "gold": "84"}
+{"id": "test/algebra/2470.json", "dataset": "math500", "rule": "full", "answer": "137 \\dfrac{1}{2}", "tokens_used": 1654, "full_tokens": 1654, "gold": "137 \\frac{1}{2}"}
+{"id": "test/prealgebra/1930.json", "dataset": "math500", "rule": "full", "answer": "6.5", "tokens_used": 16384, "full_tokens": 16384, "gold": "7"}
+{"id": "test/intermediate_algebra/752.json", "dataset": "math500", "rule": "full", "answer": "3", "tokens_used": 1477, "full_tokens": 1477, "gold": "3"}
+{"id": "test/counting_and_probability/1003.json", "dataset": "math500", "rule": "full", "answer": "29", "tokens_used": 6789, "full_tokens": 6789, "gold": "29"}
+{"id": "test/prealgebra/1252.json", "dataset": "math500", "rule": "full", "answer": "200", "tokens_used": 1572, "full_tokens": 1572, "gold": "200"}
+{"id": "test/number_theory/22.json", "dataset": "math500", "rule": "full", "answer": "2", "tokens_used": 3366, "full_tokens": 3366, "gold": "2"}
+{"id": "test/intermediate_algebra/1279.json", "dataset": "math500", "rule": "full", "answer": "\\dfrac{2}{1005}", "tokens_used": 11401, "full_tokens": 11401, "gold": "\\frac{2}{1005}"}
+{"id": "test/number_theory/1128.json", "dataset": "math500", "rule": "full", "answer": "2", "tokens_used": 1549, "full_tokens": 1549, "gold": "2"}
+{"id": "test/precalculus/1252.json", "dataset": "math500", "rule": "full", "answer": "1", "tokens_used": 2723, "full_tokens": 2723, "gold": "1"}
+{"id": "test/intermediate_algebra/1467.json", "dataset": "math500", "rule": "full", "answer": "\\dfrac{64n^4 + 1}{64(n - 1)^4 + 1}", "tokens_used": 15696, "full_tokens": 15696, "gold": "8n^2 + 4n + 1"}
+{"id": "test/number_theory/1090.json", "dataset": "math500", "rule": "full", "answer": "202", "tokens_used": 5913, "full_tokens": 5913, "gold": "202"}
+{"id": "test/precalculus/1082.json", "dataset": "math500", "rule": "full", "answer": "\\dfrac{8}{15}", "tokens_used": 2457, "full_tokens": 2457, "gold": "\\frac{8}{15}"}
+{"id": "test/intermediate_algebra/101.json", "dataset": "math500", "rule": "full", "answer": "10", "tokens_used": 4915, "full_tokens": 4915, "gold": "10"}
+{"id": "test/counting_and_probability/199.json", "dataset": "math500", "rule": "full", "answer": "13", "tokens_used": 6658, "full_tokens": 6658, "gold": "13"}
+{"id": "test/geometry/477.json", "dataset": "math500", "rule": "full", "answer": "216", "tokens_used": 2621, "full_tokens": 2621, "gold": "216"}
+{"id": "test/number_theory/239.json", "dataset": "math500", "rule": "full", "answer": "2", "tokens_used": 2799, "full_tokens": 2799, "gold": "2"}
+{"id": "test/prealgebra/1203.json", "dataset": "math500", "rule": "full", "answer": "36", "tokens_used": 2765, "full_tokens": 2765, "gold": "\\$36"}
+{"id": "test/intermediate_algebra/1365.json", "dataset": "math500", "rule": "full", "answer": "15", "tokens_used": 4278, "full_tokens": 4278, "gold": "15"}
+{"id": "test/intermediate_algebra/1350.json", "dataset": "math500", "rule": "full", "answer": "16", "tokens_used": 16045, "full_tokens": 16045, "gold": "14"}
+{"id": "test/prealgebra/1128.json", "dataset": "math500", "rule": "full", "answer": "16", "tokens_used": 6399, "full_tokens": 6399, "gold": "64"}
+{"id": "test/precalculus/356.json", "dataset": "math500", "rule": "full", "answer": "y = -2x", "tokens_used": 1805, "full_tokens": 1805, "gold": "y = -2x"}
+{"id": "test/algebra/2779.json", "dataset": "math500", "rule": "full", "answer": "20", "tokens_used": 4850, "full_tokens": 4850, "gold": "20"}
+{"id": "test/intermediate_algebra/1930.json", "dataset": "math500", "rule": "full", "answer": "[0, \\frac{1}{2}]", "tokens_used": 16384, "full_tokens": 16384, "gold": "\\frac{1}{4}"}
+{"id": "test/intermediate_algebra/1981.json", "dataset": "math500", "rule": "full", "answer": "(2, 12) \\cup (12, 102)", "tokens_used": 2196, "full_tokens": 2196, "gold": "(2,12) \\cup (12,102)"}
+{"id": "test/intermediate_algebra/1232.json", "dataset": "math500", "rule": "full", "answer": "\\dfrac{5}{13}", "tokens_used": 3916, "full_tokens": 3916, "gold": "\\frac{5}{13}"}
+{"id": "test/geometry/561.json", "dataset": "math500", "rule": "full", "answer": "3\\sqrt{2} + 3", "tokens_used": 16384, "full_tokens": 16384, "gold": "\\frac{7}{2}"}
+{"id": "test/intermediate_algebra/1508.json", "dataset": "math500", "rule": "full", "answer": "-1", "tokens_used": 6685, "full_tokens": 6685, "gold": "-1"}
+{"id": "test/geometry/615.json", "dataset": "math500", "rule": "full", "answer": "106", "tokens_used": 4535, "full_tokens": 4535, "gold": "106^\\circ"}

@@ -39,7 +39,7 @@ results/       outputs of baselines, extensions and scoring; plot and analysis s
 
 ## Pipeline
 
-Run from the repo root, in this order:
+Run from `code/`, in this order:
 
 1. `scripts/make_splits.py`: download datasets and build train/dev/test splits (`data/`)
 2. `scripts/sample_inputs.py`: pick the questions to generate traces for (`data/trace_inputs/`)

@@ -120,16 +120,16 @@ python eval/score.py --pred results/token_probe_linear_tuned_forced/token_probe_
     --out results/token_probe_linear_tuned_forced/token_probe_gsm8k_test_tau0.95.metrics.json
 ```
 
-Example output format (the numbers are placeholders, not results):
+Example output:
 
 ```
 n                1319
-accuracy         x.xxxx
-avg_tokens       x.xxxx
-token_reduction  x.xxxx
-roc_auc          x.xxxx
-ece              x.xxxx
-brier            x.xxxx
+accuracy         0.8522
+avg_tokens       1462.5656
+token_reduction  0.3787
+roc_auc          0.7942
+ece              0.0308
+brier            0.1827
 ```
 
 ## Results

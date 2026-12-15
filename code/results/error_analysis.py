@@ -31,9 +31,9 @@ How each system's stops are obtained:
 Gold answers and per-chunk text/answers come from the labeled data (Drive). Correctness uses
 eval/score.py's judge (math-verify is_correct).
 
-Run (from the repo root):
-    .venv/bin/python results/error_analysis.py
-    .venv/bin/python results/error_analysis.py --dump-sample   # print the 30-trace premature sample
+Run (from code/):
+    python results/error_analysis.py
+    python results/error_analysis.py --dump-sample   # print the 30-trace premature sample
 Writes results/error_analysis.json (numbers, examples, suspects, sample labels).
 """
 import argparse
