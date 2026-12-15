@@ -31,9 +31,10 @@ scripts/       make_splits.py, sample_inputs.py, generate_traces.py, label_chunk
 eval/          score.py, scoring.md
 baselines/     simple-baseline.py/.md (stopping rules), strong-baseline.py/.md (probe)
 extensions/    token-probe.py/.md (Extension 1: probe every 8 tokens, stops mid-chunk)
-reports/       milestone write-ups (milestone3.md)
+               sae-probe.py/.md (Extension 2: probe on SAE features of MLP outputs)
 pilot/         pilot traces, script, Colab notebook, labeling hand-check (see pilot/README.md)
-results/       outputs of baselines, extensions and scoring; plot_tradeoff.py and figures/
+results/       outputs of baselines, extensions and scoring; plot and analysis scripts
+               (error_analysis.py/.md, rebuild_token_preds.py), figures/
 ```
 
 ## Pipeline
@@ -143,8 +144,10 @@ python eval/score.py --pred results/simple/first_gsm8k_test.jsonl --gold "$D/lab
 python results/plot_tradeoff.py
 ```
 
-Per-question predictions (`results/**/*.jsonl`) are not in git; rerun the commands above or get
-`results.zip` from the shared Milestone 2 folder. Summaries and `*.metrics.json` are tracked.
+Test predictions for every method in the report (at each method's dev-picked tau, with gold answers)
+are in `../output/`; see `../output/README.md`. Other per-question files (`results/**/*.jsonl`, every
+tau) are not in git; rerun the commands above to regenerate them. Summaries and `*.metrics.json`
+are tracked.
 
 ## Extension 1: token-level probe
 
@@ -175,6 +178,36 @@ hours on a Mac). The forced run reuses the config `--tune` picked; see
 python extensions/token-probe.py --data "$D" --probe linear --tune --out-dir results/token_probe_linear_tuned
 python extensions/token-probe.py --data "$D" --probe linear --lr 1e-4 --weight-decay 1e-4 --alpha 0.5 \
     --tau 0.9 0.95 0.975 0.99 --force --backend mlx --out-dir results/token_probe_linear_tuned_forced
+```
+
+## Extension 2: SAE-feature probe
+
+Replaces the probe's input with sparse autoencoder features (EleutherAI's pretrained TopK SAEs for
+this model, 65,536 latents, 32 active) at layers 8, 16 and 24. Each SAE is trained on its layer's
+MLP output, so we extract MLP outputs at chunk ends. The SAE probe is an L1 logistic regression on
+the latents, compared with the same probe on the raw MLP output; tuning, tau and evaluation are
+the strong baseline's. Details, results and the top features: `extensions/sae-probe.md`.
+
+Extract MLP outputs (once per file; all 7 are already in `cis530/mlp/`, about 390 MB and 5 hours
+of MPS time on an M4):
+
+```bash
+python scripts/extract_hidden.py --mlp-layers 8 16 24 --device mps \
+    --traces "$D/labeled/gsm8k_train.jsonl" --out-dir "$D/mlp/gsm8k_train"
+```
+
+Check SAE reconstruction, encode, then train and evaluate (about 1 to 2 minutes per probe on CPU).
+Same for layers 8 and 16. `--save-preds` writes the test predictions at the dev-picked tau
+(the files in `../output/sae/`).
+
+```bash
+python extensions/sae-probe.py check  --data "$D" --layers 8 16 24 --names gsm8k_train math_train \
+    --out results/sae/reconstruction_train.json
+python extensions/sae-probe.py encode --data "$D" --layers 8 16 24
+python extensions/sae-probe.py train  --data "$D" --layer 24 --features sae --tune --save-preds \
+    --out-dir results/sae/sae_L24_preds
+python extensions/sae-probe.py train  --data "$D" --layer 24 --features mlp --trainer sklearn --tune \
+    --save-preds --out-dir results/sae/mlp_sk_L24_preds
 ```
 
 ## Large files
