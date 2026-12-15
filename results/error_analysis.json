@@ -1,0 +1,859 @@
+{
+  "systems": {
+    "baseline": "probe_linear tau 0.85",
+    "token": "token chunk-end tau 0.7 (rebuilt)"
+  },
+  "sets": {
+    "gsm8k_test": {
+      "n": 1319,
+      "full_accuracy": 0.8476118271417741,
+      "baseline": {
+        "accuracy": 0.8430629264594389,
+        "token_reduction": 0.4726764508001555,
+        "categories": {
+          "correct_early": {
+            "count": 1032,
+            "pct": 78.24109173616377,
+            "tokens_saved_pct": 65.25140239518691,
+            "mean_tokens_saved": 1069.4350775193798
+          },
+          "premature": {
+            "count": 23,
+            "pct": 1.7437452615617892,
+            "tokens_saved_pct": 83.01817514228016,
+            "mean_tokens_saved": 2359.304347826087
+          },
+          "wrong_full_fired": {
+            "count": 106,
+            "pct": 8.036391205458681,
+            "tokens_saved_pct": 64.09944732931491,
+            "mean_tokens_saved": 1810.8396226415093
+          },
+          "wrong_full_ran": {
+            "count": 78,
+            "pct": 5.913570887035633,
+            "tokens_saved_pct": 0.0,
+            "mean_tokens_saved": 0.0
+          },
+          "rescued": {
+            "count": 17,
+            "pct": 1.288855193328279,
+            "tokens_saved_pct": 90.48240997549152,
+            "mean_tokens_saved": 6927.705882352941
+          },
+          "ran_full_correct": {
+            "count": 63,
+            "pct": 4.776345716451858,
+            "tokens_saved_pct": 0.0,
+            "mean_tokens_saved": 0.0
+          },
+          "premature_split": {
+            "at_first_scored_chunk": 19,
+            "later_chunk": 4,
+            "next_chunk_already_correct": 17,
+            "next_chunk_still_wrong": 6,
+            "stopped_at_last_scored_chunk": 0,
+            "flag_extraction": 1,
+            "flag_grading": 0
+          },
+          "rescued_full_trace_truncated": 2
+        }
+      },
+      "token": {
+        "accuracy": 0.846095526914329,
+        "token_reduction": 0.5678084638154642,
+        "summary_accuracy": 0.844579226686884,
+        "summary_token_reduction": 0.5665118283365416,
+        "categories": {
+          "correct_early": {
+            "count": 1082,
+            "pct": 82.03184230477635,
+            "tokens_saved_pct": 63.71651082763636,
+            "mean_tokens_saved": 1089.2255083179298
+          },
+          "premature": {
+            "count": 25,
+            "pct": 1.8953752843062925,
+            "tokens_saved_pct": 81.51832359801824,
+            "mean_tokens_saved": 3382.88
+          },
+          "wrong_full_fired": {
+            "count": 150,
+            "pct": 11.372251705837757,
+            "tokens_saved_pct": 61.463929290428155,
+            "mean_tokens_saved": 2283.68
+          },
+          "wrong_full_ran": {
+            "count": 28,
+            "pct": 2.122820318423048,
+            "tokens_saved_pct": 0.0,
+            "mean_tokens_saved": 0.0
+          },
+          "rescued": {
+            "count": 23,
+            "pct": 1.7437452615617892,
+            "tokens_saved_pct": 91.23144712430427,
+            "mean_tokens_saved": 6841.565217391304
+          },
+          "ran_full_correct": {
+            "count": 11,
+            "pct": 0.8339651250947687,
+            "tokens_saved_pct": 0.0,
+            "mean_tokens_saved": 0.0
+          },
+          "premature_split": {
+            "at_first_scored_chunk": 11,
+            "later_chunk": 14,
+            "next_chunk_already_correct": 13,
+            "next_chunk_still_wrong": 12,
+            "stopped_at_last_scored_chunk": 0,
+            "flag_extraction": 2,
+            "flag_grading": 0
+          },
+          "rescued_full_trace_truncated": 2
+        }
+      },
+      "head_to_head": {
+        "both": 1096,
+        "only_token": 20,
+        "only_baseline": 16,
+        "neither": 187,
+        "reasons": {
+          "only_token": {
+            "winner stopped earlier on a right chunk; loser ran full and ended wrong": 6,
+            "loser stopped earlier on a wrong chunk; winner waited": 13,
+            "winner stopped earlier on a right chunk; loser waited into a wrong chunk": 1
+          },
+          "only_baseline": {
+            "loser stopped earlier on a wrong chunk; winner waited": 6,
+            "winner stopped earlier on a right chunk; loser waited into a wrong chunk": 3,
+            "loser stopped earlier on a wrong chunk; winner waited to the end": 7
+          }
+        }
+      }
+    },
+    "math500_test": {
+      "n": 500,
+      "full_accuracy": 0.852,
+      "baseline": {
+        "accuracy": 0.826,
+        "token_reduction": 0.36526821806610477,
+        "categories": {
+          "correct_early": {
+            "count": 378,
+            "pct": 75.6,
+            "tokens_saved_pct": 61.321051670976765,
+            "mean_tokens_saved": 1839.8862433862435
+          },
+          "premature": {
+            "count": 19,
+            "pct": 3.8,
+            "tokens_saved_pct": 66.85818585826522,
+            "mean_tokens_saved": 4434.105263157895
+          },
+          "wrong_full_fired": {
+            "count": 16,
+            "pct": 3.2,
+            "tokens_saved_pct": 48.57974131115398,
+            "mean_tokens_saved": 4800.4375
+          },
+          "wrong_full_ran": {
+            "count": 52,
+            "pct": 10.4,
+            "tokens_saved_pct": 0.0,
+            "mean_tokens_saved": 0.0
+          },
+          "rescued": {
+            "count": 6,
+            "pct": 1.2,
+            "tokens_saved_pct": 68.94561512240472,
+            "mean_tokens_saved": 5933.0
+          },
+          "ran_full_correct": {
+            "count": 29,
+            "pct": 5.8,
+            "tokens_saved_pct": 0.0,
+            "mean_tokens_saved": 0.0
+          },
+          "premature_split": {
+            "at_first_scored_chunk": 13,
+            "later_chunk": 6,
+            "next_chunk_already_correct": 6,
+            "next_chunk_still_wrong": 8,
+            "stopped_at_last_scored_chunk": 5,
+            "flag_extraction": 4,
+            "flag_grading": 0
+          },
+          "rescued_full_trace_truncated": 1
+        }
+      },
+      "token": {
+        "accuracy": 0.826,
+        "token_reduction": 0.3773739486250597,
+        "summary_accuracy": 0.824,
+        "summary_token_reduction": 0.3789948972259628,
+        "categories": {
+          "correct_early": {
+            "count": 392,
+            "pct": 78.4,
+            "tokens_saved_pct": 54.44374194489702,
+            "mean_tokens_saved": 1713.436224489796
+          },
+          "premature": {
+            "count": 19,
+            "pct": 3.8,
+            "tokens_saved_pct": 74.41759329379391,
+            "mean_tokens_saved": 5223.684210526316
+          },
+          "wrong_full_fired": {
+            "count": 25,
+            "pct": 5.0,
+            "tokens_saved_pct": 49.89867136596564,
+            "mean_tokens_saved": 4303.96
+          },
+          "wrong_full_ran": {
+            "count": 43,
+            "pct": 8.6,
+            "tokens_saved_pct": 0.0,
+            "mean_tokens_saved": 0.0
+          },
+          "rescued": {
+            "count": 6,
+            "pct": 1.2,
+            "tokens_saved_pct": 74.0123065320604,
+            "mean_tokens_saved": 7196.833333333333
+          },
+          "ran_full_correct": {
+            "count": 15,
+            "pct": 3.0,
+            "tokens_saved_pct": 0.0,
+            "mean_tokens_saved": 0.0
+          },
+          "premature_split": {
+            "at_first_scored_chunk": 11,
+            "later_chunk": 8,
+            "next_chunk_already_correct": 7,
+            "next_chunk_still_wrong": 10,
+            "stopped_at_last_scored_chunk": 2,
+            "flag_extraction": 2,
+            "flag_grading": 0
+          },
+          "rescued_full_trace_truncated": 2
+        }
+      },
+      "head_to_head": {
+        "both": 405,
+        "only_token": 8,
+        "only_baseline": 8,
+        "neither": 79,
+        "reasons": {
+          "only_baseline": {
+            "winner stopped earlier on a right chunk; loser waited into a wrong chunk": 2,
+            "loser stopped earlier on a wrong chunk; winner waited": 1,
+            "loser stopped earlier on a wrong chunk; winner waited to the end": 4,
+            "winner stopped earlier on a right chunk; loser ran full and ended wrong": 1
+          },
+          "only_token": {
+            "loser stopped earlier on a wrong chunk; winner waited": 5,
+            "winner stopped earlier on a right chunk; loser ran full and ended wrong": 2,
+            "loser stopped earlier on a wrong chunk; winner waited to the end": 1
+          }
+        }
+      }
+    },
+    "aime2024_test": {
+      "n": 30,
+      "full_accuracy": 0.3,
+      "baseline": {
+        "accuracy": 0.3,
+        "token_reduction": 0.014297981109091973,
+        "categories": {
+          "correct_early": {
+            "count": 5,
+            "pct": 16.666666666666668,
+            "tokens_saved_pct": 26.562085961100212,
+            "mean_tokens_saved": 1002.4
+          },
+          "premature": {
+            "count": 0,
+            "pct": 0.0,
+            "tokens_saved_pct": 0.0,
+            "mean_tokens_saved": 0.0
+          },
+          "wrong_full_fired": {
+            "count": 0,
+            "pct": 0.0,
+            "tokens_saved_pct": 0.0,
+            "mean_tokens_saved": 0.0
+          },
+          "wrong_full_ran": {
+            "count": 21,
+            "pct": 70.0,
+            "tokens_saved_pct": 0.0,
+            "mean_tokens_saved": 0.0
+          },
+          "rescued": {
+            "count": 0,
+            "pct": 0.0,
+            "tokens_saved_pct": 0.0,
+            "mean_tokens_saved": 0.0
+          },
+          "ran_full_correct": {
+            "count": 4,
+            "pct": 13.333333333333334,
+            "tokens_saved_pct": 0.0,
+            "mean_tokens_saved": 0.0
+          },
+          "premature_split": {
+            "at_first_scored_chunk": 0,
+            "later_chunk": 0,
+            "next_chunk_already_correct": 0,
+            "next_chunk_still_wrong": 0,
+            "stopped_at_last_scored_chunk": 0,
+            "flag_extraction": 0,
+            "flag_grading": 0
+          },
+          "rescued_full_trace_truncated": 0
+        }
+      },
+      "token": {
+        "accuracy": 0.3,
+        "token_reduction": 0.030273378996345635,
+        "summary_accuracy": 0.3,
+        "summary_token_reduction": 0.03036181423465012,
+        "categories": {
+          "correct_early": {
+            "count": 7,
+            "pct": 23.333333333333332,
+            "tokens_saved_pct": 18.090760425183973,
+            "mean_tokens_saved": 885.0
+          },
+          "premature": {
+            "count": 0,
+            "pct": 0.0,
+            "tokens_saved_pct": 0.0,
+            "mean_tokens_saved": 0.0
+          },
+          "wrong_full_fired": {
+            "count": 5,
+            "pct": 16.666666666666668,
+            "tokens_saved_pct": 12.077875912608349,
+            "mean_tokens_saved": 883.4
+          },
+          "wrong_full_ran": {
+            "count": 16,
+            "pct": 53.333333333333336,
+            "tokens_saved_pct": 0.0,
+            "mean_tokens_saved": 0.0
+          },
+          "rescued": {
+            "count": 0,
+            "pct": 0.0,
+            "tokens_saved_pct": 0.0,
+            "mean_tokens_saved": 0.0
+          },
+          "ran_full_correct": {
+            "count": 2,
+            "pct": 6.666666666666667,
+            "tokens_saved_pct": 0.0,
+            "mean_tokens_saved": 0.0
+          },
+          "premature_split": {
+            "at_first_scored_chunk": 0,
+            "later_chunk": 0,
+            "next_chunk_already_correct": 0,
+            "next_chunk_still_wrong": 0,
+            "stopped_at_last_scored_chunk": 0,
+            "flag_extraction": 0,
+            "flag_grading": 0
+          },
+          "rescued_full_trace_truncated": 0
+        }
+      },
+      "head_to_head": {
+        "both": 9,
+        "only_token": 0,
+        "only_baseline": 0,
+        "neither": 21,
+        "reasons": {}
+      }
+    }
+  },
+  "examples": {
+    "token_premature_top_score": [
+      {
+        "system": "token",
+        "id": "gsm8k-test-436",
+        "question": "Rory makes a cake that weighs 20 ounces. She cuts into 8 pieces. Rory and her mom each have a piece. How much does the remaining cake weigh?",
+        "gold": "15",
+        "stop_chunk": 0,
+        "n_chunks": 19,
+        "answer": "5",
+        "score": 0.981,
+        "tokens": "376/2213",
+        "full_answer": "15",
+        "snippet": "ing cake should weigh 5 ounces. Let me make sure I didn't miss anything here.  The total cake is 20 ounces, divided into 8 equal parts. Each part is 2.5 ounces. Two parts are gone, so 5 ounces remain. That makes sense.  ",
+        "flags": []
+      },
+      {
+        "system": "token",
+        "id": "gsm8k-test-593",
+        "question": "Mark plants a beanstalk below his second-story window, which is 20 feet off the ground. The beanstalk doubles its height every day. If the beanstalk starts out ",
+        "gold": "3",
+        "stop_chunk": 1,
+        "n_chunks": 47,
+        "answer": "4",
+        "score": 0.953,
+        "tokens": "445/6559",
+        "full_answer": "3",
+        "snippet": " 4   | 32            | | 5   | 64            |  Okay, so on day 3, it's 16 feet, which is less than 20. On day 4, it's 32 feet, which is more than 20. So, it takes 4 days for the beanstalk to be taller than the window.  ",
+        "flags": []
+      },
+      {
+        "system": "token",
+        "id": "test/algebra/1937.json",
+        "question": "$441+2(21)(19)+361=x$. Solve for $x$.",
+        "gold": "1600",
+        "stop_chunk": 0,
+        "n_chunks": 30,
+        "answer": "1599",
+        "score": 0.933,
+        "tokens": "759/5529",
+        "full_answer": "1600",
+        "snippet": " step by step too. 1238 plus 300 is 1538, and then plus 60 is 1598, and then plus 1 is 1599. So, 1238 plus 361 equals 1599.   Therefore, putting it all together, 441 plus 2(21)(19) plus 361 equals 1599. So, x is 1599.   ",
+        "flags": []
+      },
+      {
+        "system": "token",
+        "id": "gsm8k-test-15",
+        "question": "A merchant wants to make a choice of purchase between 2 purchase plans: jewelry worth $5,000 or electronic gadgets worth $8,000. His financial advisor speculate",
+        "gold": "125",
+        "stop_chunk": 0,
+        "n_chunks": 11,
+        "answer": "96",
+        "score": 0.924,
+        "tokens": "800/2130",
+        "full_answer": "125",
+        "snippet": "8,096 - $8,000 = $96.  Therefore, the profit from choosing the gadgets is $96, which is more than the $125 profit from choosing jewelry. Hence, the merchant should go with the electronic gadgets to maximize his profit.  ",
+        "flags": [
+          "extraction:last_number_is_gold"
+        ]
+      }
+    ],
+    "token_fixes": [
+      {
+        "baseline": {
+          "system": "baseline",
+          "id": "test/counting_and_probability/10.json",
+          "question": "$n$ fair 6-sided dice are simultaneously rolled. The probability that exactly two of them show a number other than 1 is $\\frac{25}{216}$. Find $n$.",
+          "gold": "4",
+          "stop_chunk": 0,
+          "n_chunks": 9,
+          "answer": "3",
+          "score": 0.853,
+          "tokens": "1509/4312",
+          "full_answer": "4",
+          "snippet": " n = 2:  Left-hand side: 2^(0) * 3^(0) = 1 * 1 = 1  Right-hand side: 2*(2 - 1) = 2*1 = 2  1 \u2260 2, so n=2 doesn't work.  n=3:  Left-hand side: 2^(1) * 3^(1) = 2 * 3 = 6  Right-hand side: 3*2 = 6  Hey, 6=6. So, n=3 works.  ",
+          "flags": []
+        },
+        "token": {
+          "system": "token",
+          "id": "test/counting_and_probability/10.json",
+          "question": "$n$ fair 6-sided dice are simultaneously rolled. The probability that exactly two of them show a number other than 1 is $\\frac{25}{216}$. Find $n$.",
+          "gold": "4",
+          "stop_chunk": 1,
+          "n_chunks": 9,
+          "answer": "4",
+          "score": 0.829,
+          "tokens": "1787/4312",
+          "full_answer": "4",
+          "snippet": "  Right side:4*(4-1)=4*3=12  36\u226012, so nope.  n=1: LHS=2^{-1} * 3^{-1}=1/6, RHS=1*0=0, not equal.  n=5: LHS=2^3 * 3^3=8*27=216; RHS=5*4=20, 216\u226020.  n=6: LHS=2^4 *3^4=16*81=1296; RHS=6*5=30, nope.  n=4: LHS=36, RHS=12.  ",
+          "flags": []
+        }
+      },
+      {
+        "baseline": {
+          "system": "baseline",
+          "id": "gsm8k-test-988",
+          "question": "Jessica makes $2,000.00 a month.  She sets 25% of her paycheck aside to put towards fancy shoes.  Each pair of shoes she buys costs $1,000.00.  How many shoes c",
+          "gold": "6",
+          "stop_chunk": 0,
+          "n_chunks": 4,
+          "answer": "500",
+          "score": 0.96,
+          "tokens": "285/2223",
+          "full_answer": "6",
+          "snippet": "double-check. 25% is the same as a quarter. So, 1/4 of $2,000. Yes, that's $500, not $600. Oh no, I made a mistake there. Let me correct that.  25% of $2,000 is calculated by multiplying 2,000 by 0.25. So, 2,000 * 0.25. ",
+          "flags": []
+        },
+        "token": {
+          "system": "token",
+          "id": "gsm8k-test-988",
+          "question": "Jessica makes $2,000.00 a month.  She sets 25% of her paycheck aside to put towards fancy shoes.  Each pair of shoes she buys costs $1,000.00.  How many shoes c",
+          "gold": "6",
+          "stop_chunk": 1,
+          "n_chunks": 4,
+          "answer": "6",
+          "score": 0.852,
+          "tokens": "575/2223",
+          "full_answer": "6",
+          "snippet": "$6,000. So, she saves $6,000 a year.  Each pair of shoes is $1,000. So, how many pairs can she buy with $6,000? That's simple division: 6,000 divided by 1,000. That equals 6. So, she can buy 6 pairs of shoes in a year.  ",
+          "flags": []
+        }
+      },
+      {
+        "baseline": {
+          "system": "baseline",
+          "id": "test/intermediate_algebra/2152.json",
+          "question": "Let $a,$ $b,$ and $c$ be distinct real numbers.  Find the degree of the polynomial \\[p(x) = \\frac{(x - b)(x - c)}{(a - b)(a - c)} + \\frac{(x - a)(x - c)}{(b - a",
+          "gold": "0",
+          "stop_chunk": 0,
+          "n_chunks": 19,
+          "answer": "2",
+          "score": 0.947,
+          "tokens": "1286/12842",
+          "full_answer": "0",
+          "snippet": ". So, \\( p(x) \\) is the Lagrange interpolating polynomial that goes through these three points. Since it's a quadratic polynomial (degree 2), the degree should be 2.  But just to make sure, let me think more carefully.  ",
+          "flags": []
+        },
+        "token": {
+          "system": "token",
+          "id": "test/intermediate_algebra/2152.json",
+          "question": "Let $a,$ $b,$ and $c$ be distinct real numbers.  Find the degree of the polynomial \\[p(x) = \\frac{(x - b)(x - c)}{(a - b)(a - c)} + \\frac{(x - a)(x - c)}{(b - a",
+          "gold": "0",
+          "stop_chunk": 12,
+          "n_chunks": 19,
+          "answer": "0",
+          "score": 0.795,
+          "tokens": "5279/12842",
+          "full_answer": "0",
+          "snippet": "he constant polynomial 1, which is a degree 0 polynomial. So, the answer should be 0.  But I'm a bit confused because initially, I thought of it as a quadratic. So, perhaps I should check the original expression again.  ",
+          "flags": []
+        }
+      },
+      {
+        "baseline": {
+          "system": "baseline",
+          "id": "gsm8k-test-1017",
+          "question": "Olivia uploaded 72 pictures to Facebook.  She put the same number of the pics into 8 albums.  3 of the albums were selfies only and 2 of the albums were portrai",
+          "gold": "45",
+          "stop_chunk": null,
+          "n_chunks": 24,
+          "answer": "18",
+          "score": null,
+          "tokens": "5273/5273",
+          "full_answer": "18",
+          "snippet": "(ran full)",
+          "flags": []
+        },
+        "token": {
+          "system": "token",
+          "id": "gsm8k-test-1017",
+          "question": "Olivia uploaded 72 pictures to Facebook.  She put the same number of the pics into 8 albums.  3 of the albums were selfies only and 2 of the albums were portrai",
+          "gold": "45",
+          "stop_chunk": 0,
+          "n_chunks": 24,
+          "answer": "45",
+          "score": 0.707,
+          "tokens": "498/5273",
+          "full_answer": "18",
+          "snippet": "trait pictures. To find the total number of selfie and portraits, I add those together: 27 + 18.  27 + 18: 20 + 10 is 30, and 7 + 8 is 15, so 30 + 15 is 45. So, she has 45 pictures that are either selfies or portraits.  ",
+          "flags": []
+        }
+      }
+    ],
+    "token_breaks": [
+      {
+        "baseline": {
+          "system": "baseline",
+          "id": "gsm8k-test-19",
+          "question": "Marissa is hiking a 12-mile trail. She took 1 hour to walk the first 4 miles, then another hour to walk the next two miles. If she wants her average speed to be",
+          "gold": "6",
+          "stop_chunk": 0,
+          "n_chunks": 12,
+          "answer": "6",
+          "score": 0.894,
+          "tokens": "400/2521",
+          "full_answer": "6",
+          "snippet": "12 miles. She's already done 4 + 2 = 6 miles. So, the remaining distance is 12 - 6 = 6 miles.  She needs to cover 6 miles in 1 hour. So, the speed required is:  Speed = Distance / Time Speed = 6 miles / 1 hour = 6 mph.  ",
+          "flags": []
+        },
+        "token": {
+          "system": "token",
+          "id": "gsm8k-test-19",
+          "question": "Marissa is hiking a 12-mile trail. She took 1 hour to walk the first 4 miles, then another hour to walk the next two miles. If she wants her average speed to be",
+          "gold": "6",
+          "stop_chunk": 2,
+          "n_chunks": 12,
+          "answer": "4",
+          "score": 0.787,
+          "tokens": "720/2521",
+          "full_answer": "6",
+          "snippet": "one 4 miles. Then, in the second hour, she's done another 4 miles, which brings her to 8 miles. Then, she needs to do 12 - 8 = 4 miles in the remaining 1 hour. So, 4 miles in 1 hour is 4 mph. So, that seems consistent.  ",
+          "flags": []
+        }
+      },
+      {
+        "baseline": {
+          "system": "baseline",
+          "id": "gsm8k-test-383",
+          "question": "Millie decides to open a lemonade stand. She spends $18 to buy enough supplies to make 3 pitchers of lemonade. Each pitcher holds 12 cups of lemonade. She sells",
+          "gold": "2",
+          "stop_chunk": 8,
+          "n_chunks": 12,
+          "answer": "2",
+          "score": 0.87,
+          "tokens": "1543/2308",
+          "full_answer": "2",
+          "snippet": "Alternatively, maybe the question is asking how much profit she makes per hour of running the stand, so that would be total profit divided by total hours, which is $18 / 9 = $2 per hour.  ",
+          "flags": []
+        },
+        "token": {
+          "system": "token",
+          "id": "gsm8k-test-383",
+          "question": "Millie decides to open a lemonade stand. She spends $18 to buy enough supplies to make 3 pitchers of lemonade. Each pitcher holds 12 cups of lemonade. She sells",
+          "gold": "2",
+          "stop_chunk": 1,
+          "n_chunks": 12,
+          "answer": "18",
+          "score": 0.712,
+          "tokens": "772/2308",
+          "full_answer": "2",
+          "snippet": ", wait, the problem says she sells each cup for $1, but she sells 4 cups per hour. So, is her revenue per hour $4? Then over 9 hours, she makes $36.  Yes, that seems correct. So, her total cost is $18, so profit is $18. ",
+          "flags": []
+        }
+      },
+      {
+        "baseline": {
+          "system": "baseline",
+          "id": "test/prealgebra/1733.json",
+          "question": "The expression $$1 + 2 + 3 - 4 + 5 + 6$$is equivalent to 13. If we add parentheses in various locations, we can change this value. For example, $1+2+3-(4+5)+6=1",
+          "gold": "-9",
+          "stop_chunk": 2,
+          "n_chunks": 71,
+          "answer": "-9",
+          "score": 0.867,
+          "tokens": "869/9673",
+          "full_answer": "3",
+          "snippet": "natively, group 1 + 2 + 3 - 4 + 5 + 6 as (1 + 2 + 3) - (4 + 5 + 6). Wait, that's the same as what I did before, which gave me -9.  But can I get even smaller? Maybe if I group more numbers in a way that subtracts more.  ",
+          "flags": []
+        },
+        "token": {
+          "system": "token",
+          "id": "test/prealgebra/1733.json",
+          "question": "The expression $$1 + 2 + 3 - 4 + 5 + 6$$is equivalent to 13. If we add parentheses in various locations, we can change this value. For example, $1+2+3-(4+5)+6=1",
+          "gold": "-9",
+          "stop_chunk": 32,
+          "n_chunks": 71,
+          "answer": "3",
+          "score": 0.744,
+          "tokens": "4114/9673",
+          "full_answer": "3",
+          "snippet": "Wait, another idea: group 1 + 2 + 3 - (4 + 5) + 6. That's 6 - 9 + 6 = -3 + 6 = 3.  ",
+          "flags": []
+        }
+      },
+      {
+        "baseline": {
+          "system": "baseline",
+          "id": "gsm8k-test-1187",
+          "question": "Jay is making snowballs to prepare for a snowball fight with his sister. He can build 20 snowballs in an hour, but 2 melt every 15 minutes. How long will it tak",
+          "gold": "5",
+          "stop_chunk": 3,
+          "n_chunks": 20,
+          "answer": "5",
+          "score": 0.886,
+          "tokens": "966/3371",
+          "full_answer": "5",
+          "snippet": ", first, in 15 minutes, he makes 5 snowballs and loses 2, so net 3. So, 3 per 15 minutes. 60 divided by 3 is 20, so 20 intervals of 15 minutes. 20 * 15 is 300 minutes. 300 divided by 60 is 5 hours. Yep, that's correct.  ",
+          "flags": []
+        },
+        "token": {
+          "system": "token",
+          "id": "gsm8k-test-1187",
+          "question": "Jay is making snowballs to prepare for a snowball fight with his sister. He can build 20 snowballs in an hour, but 2 melt every 15 minutes. How long will it tak",
+          "gold": "5",
+          "stop_chunk": 0,
+          "n_chunks": 20,
+          "answer": "300",
+          "score": 0.709,
+          "tokens": "482/3371",
+          "full_answer": "5",
+          "snippet": "hen, the total number of snowballs after n intervals is 3n. We need 3n = 60. So, n = 60 / 3 = 20. So, 20 intervals of 15 minutes each. That would be 20 * 15 = 300 minutes. That seems like a lot, but maybe it's correct.  ",
+          "flags": []
+        }
+      }
+    ]
+  },
+  "suspects": {
+    "flagged_wrong_stops": [
+      {
+        "id": "gsm8k-test-806",
+        "gold": "70",
+        "flags": {
+          "baseline": {
+            "answer": "0.7",
+            "cat": "premature",
+            "flags": [
+              "extraction:last_number_is_gold"
+            ]
+          },
+          "token": {
+            "answer": "0.7",
+            "cat": "premature",
+            "flags": [
+              "extraction:last_number_is_gold"
+            ]
+          }
+        }
+      },
+      {
+        "id": "test/precalculus/1300.json",
+        "gold": "\\begin{pmatrix} -1/3 \\\\ 2/3 \\\\ 5/3 \\end{pmatrix}",
+        "flags": {
+          "baseline": {
+            "answer": "\\begin{pmatrix} -\\dfrac{1}{3} \\\\ \\dfrac{2}{3} \\\\ \\dfrac{",
+            "cat": "premature",
+            "flags": [
+              "extraction:boxed_gold_in_chunk",
+              "extraction:answer_cut_off"
+            ]
+          },
+          "token": {
+            "answer": "\\begin{pmatrix} -\\dfrac{1}{3} \\\\ \\dfrac{2}{3} \\\\ \\dfrac{",
+            "cat": "premature",
+            "flags": [
+              "extraction:boxed_gold_in_chunk",
+              "extraction:answer_cut_off"
+            ]
+          }
+        }
+      },
+      {
+        "id": "test/precalculus/398.json",
+        "gold": "\\begin{pmatrix} 1/5 \\\\ -18/5 \\end{pmatrix}",
+        "flags": {
+          "baseline": {
+            "answer": "\\begin{pmatrix} \\dfrac{1}{5} \\\\ -\\dfrac{18}{5} \\end{pm",
+            "cat": "premature",
+            "flags": [
+              "extraction:boxed_gold_in_chunk",
+              "extraction:answer_cut_off"
+            ]
+          }
+        }
+      },
+      {
+        "id": "test/precalculus/625.json",
+        "gold": "\\begin{pmatrix} 16/49 \\\\ 48/49 \\\\ 24/49 \\end{pmatrix}",
+        "flags": {
+          "baseline": {
+            "answer": "\\begin{pmatrix} \\dfrac{16}{49} \\\\ \\dfrac{48}{49} \\\\ \\",
+            "cat": "premature",
+            "flags": [
+              "extraction:boxed_gold_in_chunk"
+            ]
+          },
+          "token": {
+            "answer": "\\begin{pmatrix} \\dfrac{16}{49} \\\\ \\dfrac{48}{49} \\\\ \\",
+            "cat": "premature",
+            "flags": [
+              "extraction:boxed_gold_in_chunk"
+            ]
+          }
+        }
+      },
+      {
+        "id": "test/intermediate_algebra/199.json",
+        "gold": "x^8 + x^7 + x^6 + x^5 + x^4 + x^3 + x^2 + x + 1",
+        "flags": {
+          "baseline": {
+            "answer": "x^8 + x^7 + x^6 + x^5 + x^4 + x^3 + x^2 + x",
+            "cat": "premature",
+            "flags": [
+              "extraction:boxed_gold_in_chunk"
+            ]
+          }
+        }
+      },
+      {
+        "id": "gsm8k-test-15",
+        "gold": "125",
+        "flags": {
+          "token": {
+            "answer": "96",
+            "cat": "premature",
+            "flags": [
+              "extraction:last_number_is_gold"
+            ]
+          }
+        }
+      },
+      {
+        "id": "gsm8k-test-129",
+        "gold": "10000",
+        "flags": {
+          "token": {
+            "answer": "-10000",
+            "cat": "wrong_full_fired",
+            "flags": [
+              "extraction:last_number_is_gold"
+            ]
+          }
+        }
+      }
+    ],
+    "full_answer_numeric_equal_but_judged_wrong": []
+  },
+  "premature_sample": {
+    "n": 30,
+    "of": 44,
+    "seed": 0,
+    "patterns": {
+      "intermediate": "a stated intermediate quantity (not what was asked) taken as the answer",
+      "wrong_calc": "a wrong final answer from a calculation or reasoning slip, fixed later",
+      "misread": "misread the question or answered a different question, fixed later",
+      "format": "right value, wrong form (unit, percent, fraction vs decimal, unsimplified)",
+      "extraction": "chunk text supports the gold but the extracted answer is something else"
+    },
+    "counts": {
+      "format": 4,
+      "wrong_calc": 14,
+      "intermediate": 5,
+      "extraction": 3,
+      "misread": 4
+    },
+    "labels": {
+      "gsm8k-test-806": "format",
+      "test/counting_and_probability/199.json": "wrong_calc",
+      "gsm8k-test-1116": "wrong_calc",
+      "gsm8k-test-436": "intermediate",
+      "test/intermediate_algebra/1992.json": "wrong_calc",
+      "test/intermediate_algebra/199.json": "extraction",
+      "test/algebra/1937.json": "wrong_calc",
+      "gsm8k-test-546": "misread",
+      "test/intermediate_algebra/1779.json": "wrong_calc",
+      "gsm8k-test-740": "intermediate",
+      "gsm8k-test-265": "intermediate",
+      "test/precalculus/1300.json": "extraction",
+      "gsm8k-test-162": "misread",
+      "gsm8k-test-175": "wrong_calc",
+      "gsm8k-test-1187": "format",
+      "test/precalculus/881.json": "format",
+      "gsm8k-test-1164": "intermediate",
+      "test/number_theory/928.json": "misread",
+      "test/prealgebra/1113.json": "wrong_calc",
+      "test/prealgebra/954.json": "wrong_calc",
+      "gsm8k-test-494": "misread",
+      "test/number_theory/598.json": "wrong_calc",
+      "test/precalculus/625.json": "extraction",
+      "test/intermediate_algebra/1232.json": "wrong_calc",
+      "test/number_theory/679.json": "intermediate",
+      "test/intermediate_algebra/102.json": "wrong_calc",
+      "test/precalculus/398.json": "format",
+      "gsm8k-test-19": "wrong_calc",
+      "gsm8k-test-386": "wrong_calc",
+      "test/intermediate_algebra/117.json": "wrong_calc"
+    }
+  }
+}

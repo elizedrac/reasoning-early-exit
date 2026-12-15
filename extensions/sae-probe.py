@@ -327,6 +327,13 @@ def cmd_train(args):
             if args.write_preds:
                 with open(os.path.join(args.out_dir, f"sae_{name}_tau{tau}.jsonl"), "w") as f:
                     f.writelines(json.dumps(x) + "\n" for x in preds)
+            if args.save_preds and tau == best_tau:
+                # Dev-picked tau only, with each row's gold answer, plus score.py's metrics next to it.
+                base = os.path.join(args.out_dir, f"probe_{name}_tau{tau}.jsonl")
+                with open(base, "w") as f:
+                    f.writelines(json.dumps({**x, "gold": golds[x["id"]]}) + "\n" for x in preds)
+                with open(base + ".metrics.json", "w") as f:
+                    json.dump(m, f, indent=2)
             mark = "  <- dev-picked" if tau == best_tau else ""
             print(f"  tau {tau:<5}  acc {m['accuracy']:.4f}  tokens {m['avg_tokens']:8.1f}  "
                   f"reduction {m['token_reduction']:.3f}{mark}")
@@ -380,6 +387,9 @@ def main():
     t.add_argument("--tau", type=float, nargs="+", default=strong.TAUS)
     t.add_argument("--max-drop", type=float, default=0.01)
     t.add_argument("--write-preds", action="store_true", help="also write per-tau predictions for eval/score.py")
+    t.add_argument("--save-preds", action="store_true",
+                   help="also write test predictions (with gold) and score.py metrics at the dev-picked tau only, "
+                        "as probe_<set>_tau<tau>.jsonl and .metrics.json")
     t.add_argument("--out-dir", required=True)
     b = sub.choices["baseline"]
     b.add_argument("--alphas", type=float, nargs="+", required=True)
