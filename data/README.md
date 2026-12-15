@@ -8,11 +8,15 @@ See `data.md` for sources, split rules, and the record format, and `stats.json` 
 `sae/`) are in our shared Google Drive folder `cis530/`:
 https://drive.google.com/drive/folders/18DVAybJqtRB1nY4T9GCLUxQTWRpEX7S-
 
+To use it, download the folder (or sync it with Google Drive for desktop) and pass its path to the
+code with `--data <path to cis530>` (see `code/README.md`).
+
 ## Regenerating the splits
 
-From the repo root:
+From the `code/` folder (`code/data` links to this folder):
 
 ```bash
+cd code
 pip install datasets
 python scripts/make_splits.py --out data --seed 0
 ```
@@ -24,5 +28,6 @@ This downloads the datasets from Hugging Face and rewrites `data/{gsm8k,math,aim
 `data/trace_inputs/` holds the subsampled question sets used for trace generation. Rebuild with:
 
 ```bash
+cd code
 python scripts/sample_inputs.py
 ```
